@@ -1,0 +1,77 @@
+% !TEX encoding = UTF-8 Unicode 
+%
+% Use:
+% magister / inzynier - for master thesis or engineering thesis
+% druk / archiwum - for print version or archive version
+% en - to translate template into english
+% examples:
+%\documentclass[inzynier,druk,en] - master thesis, print version, english
+%\documentclass[magister,druk,en]{dyplom}
+%\documentclass[magister,druk]{dyplom}
+%\documentclass[11pt]{article}
+\documentclass[magister,druk]{dyplom}
+
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+
+% Maximum section's depth.
+\setcounter{secnumdepth}{4}
+
+% Listings settings
+\setminted{breaklines, 
+frame=lines,           
+framesep=3mm,          
+baselinestretch=1.1,   
+fontsize=\small,       
+% linenos              % line numbering
+}
+\usepackage{lipsum}
+
+% \faculty{Faculty of \dots}                   % Uncomment if applicable
+\fieldofstudy{Informatyka}      %(TEL)                    
+\author{Jan Hordyński}
+\title{Projekt systemu monitorującego okna \\ w inteligentnym budynku}
+\supervisor{dr Piotr Ciskowski}
+% \consultant{Consultant's name}               % Uncomment if applicable
+ \specialisation{Telekomunikacja mobilna (TEM)}                         % Uncomment if applicable
+\keywords{wizja komputerowa, konwolucyjne sieci neuronowe, handel al-gorytmiczny, prognozowanie finansowe}	% 3-5 keywords  
+
+\begin{document}
+
+\maketitle
+
+\input{abstract}
+
+\tableofcontents
+
+\input{introduction}
+
+\input{chapter2}
+
+\input{chapter3}
+
+\input{chapter4}
+
+\input{chapter5}
+
+\input{chapter6}
+
+\input{summary}
+
+% Bibliography
+\bibliographystyle{unsrt}
+\bibliography{bibliography}
+
+% Lists of figures, listings, tables
+\listoffigures
+\listoflistings
+%\listoftables
+
+% Appendices - comment out if not applicable
+%\appendixpage
+%\appendix
+%\input{appendix1}
+
+\end{document}

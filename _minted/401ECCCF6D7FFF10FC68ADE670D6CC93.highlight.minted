@@ -1,0 +1,8 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+
+\PYG{n+nd}{@mqtt}\PYG{o}{.}\PYG{n}{on\PYGZus{}connect}\PYG{p}{()}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{handle\PYGZus{}connect}\PYG{p}{(}\PYG{n}{client}\PYG{p}{,} \PYG{n}{userdata}\PYG{p}{,} \PYG{n}{flags}\PYG{p}{,} \PYG{n}{rc}\PYG{p}{):}
+    \PYG{k}{for} \PYG{n}{topic} \PYG{o+ow}{in} \PYG{n}{topics}\PYG{p}{:}
+        \PYG{n}{mqtt}\PYG{o}{.}\PYG{n}{subscribe}\PYG{p}{(}\PYG{n}{topic}\PYG{p}{)}
+
+\end{MintedVerbatim}

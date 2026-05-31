@@ -1,0 +1,33 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1.}{\ignorespaces Schemat elektryczny}}{5}{figure.1.1}%
+\contentsline {figure}{\numberline {1.2.}{\ignorespaces Uproszczony schemat działań podejmowanych po zmianie stanu kontaktronu}}{8}{figure.1.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1.}{\ignorespaces Wiadomości MQTT}}{12}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2.}{\ignorespaces Proces logowania od strony serwera}}{13}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3.}{\ignorespaces Baza użytkowników}}{14}{figure.2.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1.}{\ignorespaces Zawartość aplikacji}}{15}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2.}{\ignorespaces Login page}}{16}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3.}{\ignorespaces Strona główna}}{18}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4.}{\ignorespaces Schemat kroków podejmowanych po otrzymaniu wiadomości}}{19}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5.}{\ignorespaces Interfejs "szuflady"}}{20}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6.}{\ignorespaces Historia wiadomości}}{21}{figure.3.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1.}{\ignorespaces Schemat blokowy komunikacji między urządzeniami}}{22}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2.}{\ignorespaces Schemat blokowy komunikacji MQTT między urządzeniami}}{24}{figure.4.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1.}{\ignorespaces Zbudowany moduł monitorujący}}{25}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2.}{\ignorespaces Aplikacje serwerowe uruchomione w dockerze}}{26}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3.}{\ignorespaces Podgląd użytkowników}}{26}{figure.5.3}%
+\contentsline {figure}{\numberline {5.4.}{\ignorespaces Podgląd wiadomości MQTT}}{26}{figure.5.4}%
+\contentsline {figure}{\numberline {5.5.}{\ignorespaces Poprawne logowanie}}{27}{figure.5.5}%
+\contentsline {figure}{\numberline {5.6.}{\ignorespaces Strona główna}}{27}{figure.5.6}%
+\contentsline {figure}{\numberline {5.7.}{\ignorespaces Interfejs szufladowy}}{27}{figure.5.7}%
+\contentsline {figure}{\numberline {5.8.}{\ignorespaces Historia wiadomości}}{27}{figure.5.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

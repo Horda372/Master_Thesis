@@ -1,0 +1,1243 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.24)  30 MAY 2026 16:59
+entering extended mode
+ \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**e:/Studia/WSB/Sem3/Master_Thesis/thesis.tex
+(e:/Studia/WSB/Sem3/Master_Thesis/thesis.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(dyplom.cls
+Document Class: dyplom 
+(E:\Apps\Latex\MikTeX\tex/latex/mwcls\mwrep.cls
+Document Class: mwrep 2025/09/14 v0.77 A LaTeX document class (MW)
+*** Beta version. Formatting may change
+*** in future versions of this class.
+(E:\Apps\Latex\MikTeX\tex/latex/mwcls\mw12.clo
+File: mw12.clo 2025/09/14 v0.77 A document class size option (MW)
+)
+\@parindent=\dimen148
+\c@part=\count275
+\c@chapter=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen149
+) (E:\Apps\Latex\MikTeX\tex/latex/polski\polski.sty
+Package: polski 2021/08/25 v1.3.6 Polish language package
+ (E:\Apps\Latex\MikTeX\tex/latex/base\ot4enc.def
+File: ot4enc.def 2025/07/18 v2.1d Standard LaTeX file
+Now handling font encoding OT4 ...
+... no UTF-8 mapping file for font encoding OT4
+)) (E:\Apps\Latex\MikTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen150
+\ar@mcellbox=\box53
+\extrarowheight=\dimen151
+\NC@list=\toks17
+\extratabsurround=\skip51
+\backup@length=\skip52
+\ar@cellbox=\box54
+) (E:\Apps\Latex\MikTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+) (E:\Apps\Latex\MikTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (E:\Apps\Latex\MikTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen152
+\Gin@req@width=\dimen153
+) (E:\Apps\Latex\MikTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+LaTeX Font Info:    Trying to load font information for OT4+cmr on input line 49.
+ (E:\Apps\Latex\MikTeX\tex/latex/polski\ot4cmr.fd
+File: ot4cmr.fd 2008/02/24 v1.2.1 Font defs for fonts PL (MW)
+) (E:\Apps\Latex\MikTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+ (E:\Apps\Latex\MikTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (E:\Apps\Latex\MikTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count284
+\Gm@cntv=\count285
+\c@Gm@tempcnt=\count286
+\Gm@bindingoffset=\dimen154
+\Gm@wd@mp=\dimen155
+\Gm@odd@mp=\dimen156
+\Gm@even@mp=\dimen157
+\Gm@layoutwidth=\dimen158
+\Gm@layoutheight=\dimen159
+\Gm@layouthoffset=\dimen160
+\Gm@layoutvoffset=\dimen161
+\Gm@dimlist=\toks19
+ (E:\Apps\Latex\MikTeX\tex/latex/geometry\geometry.cfg)) (E:\Apps\Latex\MikTeX\tex/latex/tex-gyre\tgtermes.sty
+Package: tgtermes 2009/09/27 v1.2 TeX Gyre Termes as default roman family
+ (E:\Apps\Latex\MikTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+ (E:\Apps\Latex\MikTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (E:\Apps\Latex\MikTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))) (E:\Apps\Latex\MikTeX\tex/latex/textpos\textpos.sty
+Package: textpos 2022/07/23 v1.10.1
+Package textpos Info: choosing support for LaTeX3 on input line 60.
+\TP@textbox=\box55
+\TP@holdbox=\box56
+\TPHorizModule=\dimen162
+\TPVertModule=\dimen163
+\TP@margin=\dimen164
+\TP@absmargin=\dimen165
+
+Grid set 16 x 16 = 37.34424pt x 52.81541pt
+\TPboxrulesize=\dimen166
+\TP@ox=\dimen167
+\TP@oy=\dimen168
+\TP@tbargs=\toks20
+TextBlockOrigin set to 0pt x 0pt
+) (E:\Apps\Latex\MikTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (E:\Apps\Latex\MikTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+ (E:\Apps\Latex\MikTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count287
+)
+\MT@toks=\toks21
+\MT@tempbox=\box57
+\MT@count=\count288
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks22
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen169
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count289
+ (E:\Apps\Latex\MikTeX\tex/latex/microtype\microtype-pdftex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip53
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (E:\Apps\Latex\MikTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (E:\Apps\Latex\MikTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks23
+\inpenc@posthook=\toks24
+) (E:\Apps\Latex\MikTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+qtm on input line 116.
+ (E:\Apps\Latex\MikTeX\tex/latex/tex-gyre\t1qtm.fd
+File: t1qtm.fd 2009/09/25 v1.2 font definition file for T1/qtm
+)) (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrextend.sty
+Package: scrextend 2026/02/02 v3.49.2 KOMA-Script package (extend other classes with features of KOMA-Script classes)
+ (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrkbase.sty
+Package: scrkbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-dependent basics and keyval usage)
+ (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrbase.sty
+Package: scrbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-independent basics and keyval usage)
+ (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrlfile.sty
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+ (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrlfile-hook.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hooks)
+ (E:\Apps\Latex\MikTeX\tex/latex/koma-script\scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line 370.
+))) (E:\Apps\Latex\MikTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip54
+
+For additional information on amsmath, use the `?' option.
+(E:\Apps\Latex\MikTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (E:\Apps\Latex\MikTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks25
+\ex@=\dimen170
+)) (E:\Apps\Latex\MikTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen171
+) (E:\Apps\Latex\MikTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count290
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count291
+\leftroot@=\count292
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count293
+\DOTSCASE@=\count294
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box58
+\strutbox@=\box59
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen172
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count295
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count296
+\dotsspace@=\muskip17
+\c@parentequation=\count297
+\dspbrk@lvl=\count298
+\tag@help=\toks26
+\row@=\count299
+\column@=\count300
+\maxfields@=\count301
+\andhelp@=\toks27
+\eqnshift@=\dimen173
+\alignsep@=\dimen174
+\tagshift@=\dimen175
+\tagwidth@=\dimen176
+\totwidth@=\dimen177
+\lineht@=\dimen178
+\@envbody=\toks28
+\multlinegap=\skip55
+\multlinetaggap=\skip56
+\mathdisplay@stack=\toks29
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+) (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+) (E:\Apps\Latex\MikTeX\tex/latex/amscls\amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks30
+\thm@bodyfont=\toks31
+\thm@headfont=\toks32
+\thm@notefont=\toks33
+\thm@headpunct=\toks34
+\thm@preskip=\skip57
+\thm@postskip=\skip58
+\thm@headsep=\skip59
+\dth@everypar=\toks35
+) (E:\Apps\Latex\MikTeX\tex/latex/tools\enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks36
+) (E:\Apps\Latex\MikTeX\tex/latex/tools\afterpage.sty
+Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
+\AP@output=\toks37
+\AP@partial=\box60
+\AP@footins=\box61
+) (E:\Apps\Latex\MikTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip60
+\multirow@cntb=\count302
+\multirow@dima=\skip61
+\bigstrutjot=\dimen179
+) (E:\Apps\Latex\MikTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip62
+\enit@outerparindent=\dimen180
+\enit@toks=\toks38
+\enit@inbox=\box62
+\enit@count@id=\count303
+\enitdp@description=\count304
+) (E:\Apps\Latex\MikTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count305
+\float@exts=\toks39
+\float@box=\box63
+\@float@everytoks=\toks40
+\@floatcapt=\box64
+) (E:\Apps\Latex\MikTeX\tex/latex/xstring\xstring.sty (E:\Apps\Latex\MikTeX\tex/generic/xstring\xstring.tex
+\xs_counta=\count306
+\xs_countb=\count307
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+) (E:\Apps\Latex\MikTeX\tex/latex/xifthen\xifthen.sty
+Package: xifthen 2015/11/05 v1.4.0 Extended ifthen features
+ (E:\Apps\Latex\MikTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count308
+\calc@Bcount=\count309
+\calc@Adimen=\dimen181
+\calc@Bdimen=\dimen182
+\calc@Askip=\skip63
+\calc@Bskip=\skip64
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count310
+\calc@Cskip=\skip65
+) (E:\Apps\Latex\MikTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (E:\Apps\Latex\MikTeX\tex/latex/ifmtarg\ifmtarg.sty
+Package: ifmtarg 2018/04/16 v1.2b check for an empty argument
+)) (E:\Apps\Latex\MikTeX\tex/latex/stackengine\stackengine.sty
+Package: stackengine 2021/07/22 v4.11\ Stacking text and objects in convenient ways
+ (E:\Apps\Latex\MikTeX\tex/latex/listofitems\listofitems.sty (E:\Apps\Latex\MikTeX\tex/generic/listofitems\listofitems.tex
+\loi_cnt_foreach_nest=\count311
+\loi_nestcnt=\count312
+)
+Package: listofitems 2024/03/09 v1.65 Grab items in lists using user-specified sep char (CT)
+)
+\c@@stackindex=\count313
+\@boxshift=\skip66
+\stack@tmplength=\skip67
+\temp@stkl=\skip68
+\@stackedboxwidth=\skip69
+\@addedbox=\box65
+\@anchorbox=\box66
+\@insetbox=\box67
+\se@backgroundbox=\box68
+\stackedbox=\box69
+\@centerbox=\box70
+\c@ROWcellindex@=\count314
+) (E:\Apps\Latex\MikTeX\tex/latex/pgf/frontendlayer\tikz.sty (E:\Apps\Latex\MikTeX\tex/latex/pgf/basiclayer\pgf.sty (E:\Apps\Latex\MikTeX\tex/latex/pgf/utilities\pgfrcs.sty (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks41
+\pgfutil@tempdima=\dimen183
+\pgfutil@tempdimb=\dimen184
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box71
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (E:\Apps\Latex\MikTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+ (E:\Apps\Latex\MikTeX\tex/latex/pgf/basiclayer\pgfcore.sty (E:\Apps\Latex\MikTeX\tex/latex/pgf/systemlayer\pgfsys.sty (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks42
+\pgfkeys@temptoks=\toks43
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks44
+))
+\pgf@x=\dimen185
+\pgf@y=\dimen186
+\pgf@xa=\dimen187
+\pgf@ya=\dimen188
+\pgf@xb=\dimen189
+\pgf@yb=\dimen190
+\pgf@xc=\dimen191
+\pgf@yc=\dimen192
+\pgf@xd=\dimen193
+\pgf@yd=\dimen194
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count315
+\c@pgf@countb=\count316
+\c@pgf@countc=\count317
+\c@pgf@countd=\count318
+\t@pgf@toka=\toks45
+\t@pgf@tokb=\toks46
+\t@pgf@tokc=\toks47
+\pgf@sys@id@count=\count319
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count320
+\pgfsyssoftpath@bigbuffer@items=\count321
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmath.code.tex (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen195
+\pgfmath@count=\count322
+\pgfmath@box=\box72
+\pgfmath@toks=\toks48
+\pgfmath@stack@operand=\toks49
+\pgfmath@stack@operation=\toks50
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count323
+)) (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfint.code.tex) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen196
+\pgf@picmaxx=\dimen197
+\pgf@picminy=\dimen198
+\pgf@picmaxy=\dimen199
+\pgf@pathminx=\dimen256
+\pgf@pathmaxx=\dimen257
+\pgf@pathminy=\dimen258
+\pgf@pathmaxy=\dimen259
+\pgf@xx=\dimen260
+\pgf@xy=\dimen261
+\pgf@yx=\dimen262
+\pgf@yy=\dimen263
+\pgf@zx=\dimen264
+\pgf@zy=\dimen265
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen266
+\pgf@path@lasty=\dimen267
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen268
+\pgf@shorten@start@additional=\dimen269
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box73
+\pgf@hbox=\box74
+\pgf@layerbox@main=\box75
+\pgf@picture@serial@count=\count324
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen270
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen271
+\pgf@pt@y=\dimen272
+\pgf@pt@temp=\dimen273
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen274
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen275
+\pgf@sys@shading@range@num=\count325
+\pgf@shadingcount=\count326
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box76
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (E:\Apps\Latex\MikTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box77
+) (E:\Apps\Latex\MikTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (E:\Apps\Latex\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen276
+\pgf@nodesepend=\dimen277
+) (E:\Apps\Latex\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (E:\Apps\Latex\MikTeX\tex/latex/pgf/utilities\pgffor.sty (E:\Apps\Latex\MikTeX\tex/latex/pgf/utilities\pgfkeys.sty (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (E:\Apps\Latex\MikTeX\tex/latex/pgf/math\pgfmath.sty (E:\Apps\Latex\MikTeX\tex/generic/pgf/math\pgfmath.code.tex)) (E:\Apps\Latex\MikTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen278
+\pgffor@skip=\dimen279
+\pgffor@stack=\toks51
+\pgffor@toks=\toks52
+)) (E:\Apps\Latex\MikTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count327
+\pgfplotmarksize=\dimen280
+)
+\tikz@lastx=\dimen281
+\tikz@lasty=\dimen282
+\tikz@lastxsaved=\dimen283
+\tikz@lastysaved=\dimen284
+\tikz@lastmovetox=\dimen285
+\tikz@lastmovetoy=\dimen286
+\tikzleveldistance=\dimen287
+\tikzsiblingdistance=\dimen288
+\tikz@figbox=\box78
+\tikz@figbox@bg=\box79
+\tikz@tempbox=\box80
+\tikz@tempbox@bg=\box81
+\tikztreelevel=\count328
+\tikznumberofchildren=\count329
+\tikznumberofcurrentchild=\count330
+\tikz@fig@count=\count331
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count332
+\pgfmatrixcurrentcolumn=\count333
+\pgf@matrix@numberofcolumns=\count334
+)
+\tikz@expandcount=\count335
+ (E:\Apps\Latex\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (E:\Apps\Latex\MikTeX\tex/latex/arydshln\arydshln.sty
+Package: arydshln 2019/02/21 v1.76 
+\dashlinedash=\dimen289
+\dashlinegap=\dimen290
+\adl@box=\box82
+\adl@height=\dimen291
+\adl@heightsave=\dimen292
+\adl@depth=\dimen293
+\adl@depthsave=\dimen294
+\adl@finaldepth=\dimen295
+\adl@columns=\count336
+\adl@ncol=\count337
+\adl@currentcolumn=\count338
+\adl@currentcolumnsave=\count339
+\adl@totalheight=\count340
+\adl@totalheightsave=\count341
+\adl@dash=\count342
+\adl@gap=\count343
+\adl@cla=\count344
+\adl@clb=\count345
+\adl@everyvbox=\toks53
+\adl@LTpagetotal=\dimen296
+)
+==> First Aid for arydshln.sty applied!
+(E:\Apps\Latex\MikTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (E:\Apps\Latex\MikTeX\tex/latex/minted\minted.sty
+Package: minted 2026/03/03 v3.8.0 Yet another Pygments shim for LaTeX
+ (E:\Apps\Latex\MikTeX\tex/generic/catchfile\catchfile.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+ (E:\Apps\Latex\MikTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (E:\Apps\Latex\MikTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)) (E:\Apps\Latex\MikTeX\tex/latex/fvextra\fvextra.sty
+Package: fvextra 2026/02/25 v1.14.0 fvextra - extensions and patches for fancyvrb
+ (E:\Apps\Latex\MikTeX\tex/latex/fancyvrb\fancyvrb.sty
+Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
+\FV@CodeLineNo=\count346
+\FV@InFile=\read3
+\FV@TabBox=\box83
+\c@FancyVerbLine=\count347
+\FV@StepNumber=\count348
+\FV@OutFile=\write4
+) (E:\Apps\Latex\MikTeX\tex/latex/upquote\upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbatim
+ (E:\Apps\Latex\MikTeX\tex/latex/base\textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+)) (E:\Apps\Latex\MikTeX\tex/latex/lineno\lineno.sty
+Package: lineno 2026/03/08 line numbers on paragraphs v5.9
+\linenopenalty=\count349
+\output=\toks54
+\linenoprevgraf=\count350
+\linenumbersep=\dimen297
+\linenumberwidth=\dimen298
+\c@linenumber=\count351
+\c@pagewiselinenumber=\count352
+\c@LN@truepage=\count353
+\c@internallinenumber=\count354
+\c@internallinenumbers=\count355
+\quotelinenumbersep=\dimen299
+\bframerule=\dimen300
+\bframesep=\dimen301
+\bframebox=\box84
+\@LN@amsmath@ams@eqpen=\count356
+)
+\c@FancyVerbWriteLine=\count357
+\c@FancyVerbBufferLine=\count358
+\c@FV@TrueTabGroupLevel=\count359
+\c@FV@TrueTabCounter=\count360
+\FV@TabBox@Group=\box85
+\FV@bgcolorstructbox=\box86
+\FV@TmpLength=\skip70
+\c@FV@HighlightLinesStart=\count361
+\c@FV@HighlightLinesStop=\count362
+\FV@LoopCount=\count363
+\FV@NCharsBox=\box87
+\FV@BreakIndent=\dimen302
+\FV@BreakIndentNChars=\count364
+\FV@BreakSymbolSepLeft=\dimen303
+\FV@BreakSymbolSepLeftNChars=\count365
+\FV@BreakSymbolSepRight=\dimen304
+\FV@BreakSymbolSepRightNChars=\count366
+\FV@BreakSymbolIndentLeft=\dimen305
+\FV@BreakSymbolIndentLeftNChars=\count367
+\FV@BreakSymbolIndentRight=\dimen306
+\FV@BreakSymbolIndentRightNChars=\count368
+\c@FancyVerbLineBreakLast=\count369
+\FV@LineBox=\box88
+\FV@LineIndentBox=\box89
+\c@FV@BreakBufferDepth=\count370
+\FV@LineWidth=\dimen307
+) (E:\Apps\Latex\MikTeX\tex/latex/latex2pydata\latex2pydata.sty
+Package: latex2pydata 2026/02/25 v0.7.0 latex2pydata - write data to file in Python literal format
+) (E:\Apps\Latex\MikTeX\tex/latex/pgfopts\pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks55
+\pgfopts@list@add@b@toks=\toks56
+) (E:\Apps\Latex\MikTeX\tex/latex/tools\shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Unrestricted shell escape enabled on input line 75.
+)
+\c@minted@FancyVerbLineTemp=\count371
+\@float@every@listing=\toks57
+\c@listing=\count372
+) (E:\Apps\Latex\MikTeX\tex/latex/chngcntr\chngcntr.sty
+Package: chngcntr 2018/04/09 v1.1a change counter resetting
+Package chngcntr Info: \counterwithout already defined.
+(chngcntr)             Quitting chngcntr on input line 21.
+) (E:\Apps\Latex\MikTeX\tex/latex/appendix\appendix.sty
+Package: appendix 2020/02/08 v1.2c extra appendix facilities
+\c@@pps=\count373
+\c@@ppsavesec=\count374
+\c@@ppsaveapp=\count375
+) (E:\Apps\Latex\MikTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+ (E:\Apps\Latex\MikTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (E:\Apps\Latex\MikTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (E:\Apps\Latex\MikTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (E:\Apps\Latex\MikTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (E:\Apps\Latex\MikTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+ (E:\Apps\Latex\MikTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (E:\Apps\Latex\MikTeX\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count376
+) (E:\Apps\Latex\MikTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen308
+\Hy@linkcounter=\count377
+\Hy@pagecounter=\count378
+ (E:\Apps\Latex\MikTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (E:\Apps\Latex\MikTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count379
+ (E:\Apps\Latex\MikTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count380
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen309
+ (E:\Apps\Latex\MikTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (E:\Apps\Latex\MikTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count381
+\Field@Width=\dimen310
+\Fld@charsize=\dimen311
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count382
+\c@Item=\count383
+\c@Hfootnote=\count384
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (E:\Apps\Latex\MikTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count385
+\c@bookmark@seq@number=\count386
+ (E:\Apps\Latex\MikTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (E:\Apps\Latex\MikTeX\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip71
+)) (E:\Apps\Latex\MikTeX\tex/latex/lipsum\lipsum.sty (E:\Apps\Latex\MikTeX\tex/latex/l3packages/l3keys2e\l3keys2e.sty (E:\Apps\Latex\MikTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+ (E:\Apps\Latex\MikTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count387
+))
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
+\g__lipsum_par_int=\count388
+\l__lipsum_a_int=\count389
+\l__lipsum_b_int=\count390
+ (E:\Apps\Latex\MikTeX\tex/latex/lipsum\lipsum.ltd.tex)) (thesis.aux
+
+LaTeX Warning: Label `listing:myListing' multiply defined.
+
+
+LaTeX Warning: Label `listing:myListing' multiply defined.
+
+
+LaTeX Warning: Label `listing:myListing' multiply defined.
+
+
+LaTeX Warning: Label `listing:myListing' multiply defined.
+
+
+LaTeX Warning: Label `listing:myListing' multiply defined.
+
+
+LaTeX Warning: Label `rys:Ja.drawio' multiply defined.
+
+
+LaTeX Warning: Label `rys:MQTT Server' multiply defined.
+
+)
+\openout1 = `thesis.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT4/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+ (E:\Apps\Latex\MikTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count391
+\scratchdimen=\dimen312
+\scratchbox=\box90
+\nofMPsegments=\count392
+\nofMParguments=\count393
+\everyMPshowfont=\toks58
+\MPscratchCnt=\count394
+\MPscratchDim=\dimen313
+\MPnumerator=\count395
+\makeMPintoPDFobject=\count396
+\everyMPtoPDFconversion=\toks59
+) (E:\Apps\Latex\MikTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (E:\Apps\Latex\MikTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(99.58464pt, 426.79135pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=702.78308pt
+* \oddsidemargin=27.31465pt
+* \evensidemargin=27.31465pt
+* \topmargin=-32.1381pt
+* \headheight=14.5pt
+* \headsep=16.5pt
+* \topskip=12.0pt
+* \footskip=29.0pt
+* \marginparwidth=0.0pt
+* \marginparsep=0.0pt
+* \columnsep=25.6802pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Info: Redefining \microtypecontext on input line 41.
+Package microtype Info: Applying patch `item' on input line 41.
+Package microtype Info: Applying patch `toc' on input line 41.
+Package microtype Info: Applying patch `eqnum' on input line 41.
+Package microtype Info: Applying patch `footnote' on input line 41.
+Package microtype Info: Applying patch `verbatim' on input line 41.
+LaTeX Info: Redefining \microtypesetup on input line 41.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+(E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+Package hyperref Info: Link coloring OFF on input line 41.
+ (thesis.out) (thesis.out)
+\@outlinefile=\write5
+\openout5 = `thesis.out'.
+
+Package hyperref Info: Option `pageanchor' set `false' on input line 44.
+*geometry* verbose mode - [ newgeometry ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(56.9055pt, 483.69687pt, 56.9055pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69687pt
+* \textheight=702.78308pt
+* \oddsidemargin=-15.36449pt
+* \evensidemargin=-15.36449pt
+* \topmargin=-32.1381pt
+* \headheight=14.5pt
+* \headsep=16.5pt
+* \topskip=12.0pt
+* \footskip=29.0pt
+* \marginparwidth=0.0pt
+* \marginparsep=0.0pt
+* \columnsep=25.6802pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+ (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 44.
+ (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 44.
+ (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+Overfull \hbox (13.99158pt too wide) in paragraph at lines 44--44
+[][] 
+ []
+
+[1
+
+
+{C:/Users/hordy/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{E:/Apps/Latex/MikTeX/fonts/enc/dvips/tex-gyre/q-ec.enc}] [2
+
+] (abstract.tex
+Package hyperref Info: Option `pageanchor' set `true' on input line 10.
+
+Overfull \hbox (12.12936pt too wide) in paragraph at lines 10--10
+[]\T1/qtm/m/n/12 (-20) Po an-giel-sku MIKRO-ZARYS PRO-JEK-TU MA-GI-STER-SKIE-GO: CV-TRADINGZgodnie
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3
+
+
+
+
+]
+pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.10 }
+       [4]
+pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.10 }
+       [5
+
+]) (thesis.toc [1
+
+
+
+])
+\tf@toc=\write6
+\openout6 = `thesis.toc'.
+
+ (introduction.tex [2] [3
+
+]) (chapter2.tex [4]
+Rozdzia\PlPrIeC {\l } 1.
+<img/esp.png, id=319, 472.76625pt x 458.71375pt>
+File: img/esp.png Graphic file (type png)
+<use img/esp.png>
+Package pdftex.def Info: img/esp.png  used on input line 14.
+(pdftex.def)             Requested size: 320.0935pt x 310.58434pt.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 18.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5
+
+ <./img/esp.png>]
+Underfull \vbox (badness 4713) has occurred while \output is active []
+
+
+Underfull \vbox (badness 4713) has occurred while \output is active []
+
+ [6]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package hyperref Info: bookmark level for unknown listing defaults to 0 on input line 80.
+ [7]
+<UMLs/UML_ESP32.png, id=348, 406.51875pt x 642.14906pt>
+File: UMLs/UML_ESP32.png Graphic file (type png)
+<use UMLs/UML_ESP32.png>
+Package pdftex.def Info: UMLs/UML_ESP32.png  used on input line 89.
+(pdftex.def)             Requested size: 320.0935pt x 505.64607pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8 <./UMLs/UML_ESP32.png>]) (chapter3.tex [9]
+Rozdzia\PlPrIeC {\l } 2.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 13.
+
+[10
+
+]
+Overfull \hbox (11.52661pt too wide) in paragraph at lines 51--51
+[]\T1/cmtt/m/n/12 timestamp: czas odbioru wiadomo�ci, zapisany dla strefy czasowej UTC+1.[] 
+ []
+
+<img/MQTT Server.png, id=374, 608.2725pt x 322.95656pt>
+File: img/MQTT Server.png Graphic file (type png)
+<use img/MQTT Server.png>
+Package pdftex.def Info: img/MQTT Server.png  used on input line 60.
+(pdftex.def)             Requested size: 320.0935pt x 169.95389pt.
+[11]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Overfull \hbox (60.91455pt too wide) in paragraph at lines 84--84
+[]    \T1/cmtt/m/n/12 hashed_password = bcrypt.hashpw(password.encode(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 utf-8\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ), bcrypt.gensalt())[] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [12 <./img/MQTT Server.png>]
+<UMLs/LogowanieServer.png, id=393, 540.51938pt x 316.18124pt>
+File: UMLs/LogowanieServer.png Graphic file (type png)
+<use UMLs/LogowanieServer.png>
+Package pdftex.def Info: UMLs/LogowanieServer.png  used on input line 93.
+(pdftex.def)             Requested size: 426.79135pt x 249.65982pt.
+<img/Server users.png, id=394, 417.05812pt x 634.62094pt>
+File: img/Server users.png Graphic file (type png)
+<use img/Server users.png>
+Package pdftex.def Info: img/Server users.png  used on input line 101.
+(pdftex.def)             Requested size: 320.0935pt x 487.10059pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [13 <./UMLs/LogowanieServer.png>]) (chapter4.tex [14 <./img/Server users.png>]
+Rozdzia\PlPrIeC {\l } 3.
+<img/BudowaMobileApp.png, id=417, 201.75375pt x 296.60812pt>
+File: img/BudowaMobileApp.png Graphic file (type png)
+<use img/BudowaMobileApp.png>
+Package pdftex.def Info: img/BudowaMobileApp.png  used on input line 19.
+(pdftex.def)             Requested size: 200.59245pt x 294.90114pt.
+[15
+
+ <./img/BudowaMobileApp.png>]
+<img/Login_page.png, id=433, 630.10406pt x 682.80093pt>
+File: img/Login_page.png Graphic file (type png)
+<use img/Login_page.png>
+Package pdftex.def Info: img/Login_page.png  used on input line 28.
+(pdftex.def)             Requested size: 320.0935pt x 346.85901pt.
+ [16 <./img/Login_page.png>] [17]
+<img/Main_page_close_on.png, id=447, 631.60968pt x 473.51906pt>
+File: img/Main_page_close_on.png Graphic file (type png)
+<use img/Main_page_close_on.png>
+Package pdftex.def Info: img/Main_page_close_on.png  used on input line 87.
+(pdftex.def)             Requested size: 320.0935pt x 239.9742pt.
+ [18 <./img/Main_page_close_on.png>]
+<UMLs/ZmianaStanów.png, id=456, 919.18407pt x 595.47469pt>
+File: UMLs/ZmianaStanów.png Graphic file (type png)
+<use UMLs/ZmianaStanów.png>
+Package pdftex.def Info: UMLs/ZmianaStanów.png  used on input line 98.
+(pdftex.def)             Requested size: 426.79135pt x 276.49307pt.
+ [19 <./UMLs/ZmianaStanów.png>]
+<img/Drawer window.png, id=464, 630.85687pt x 418.56375pt>
+File: img/Drawer window.png Graphic file (type png)
+<use img/Drawer window.png>
+Package pdftex.def Info: img/Drawer window.png  used on input line 113.
+(pdftex.def)             Requested size: 320.0935pt x 212.37892pt.
+<img/Message_history.png, id=465, 633.86812pt x 481.8pt>
+File: img/Message_history.png Graphic file (type png)
+<use img/Message_history.png>
+Package pdftex.def Info: img/Message_history.png  used on input line 122.
+(pdftex.def)             Requested size: 320.0935pt x 243.30339pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [20 <./img/Drawer window.png>]
+Overfull \hbox (165.86392pt too wide) in paragraph at lines 150--150
+[]    \T1/cmtt/m/n/12 const timestamp = new Date().toLocaleTimeString([], { hour: \TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 2-digit\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 , minute: \TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 2-digit\TS1/cmtt/m/n/12 ' \T1/cmtt/m/n/12 });[] 
+ []
+
+
+Overfull \hbox (79.43503pt too wide) in paragraph at lines 150--150
+[]      \T1/cmtt/m/n/12 isSender: topic.includes(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 Window monitor\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ) || topic.includes(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 Window info\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ),[] 
+ []
+
+) (chapter5.tex [21 <./img/Message_history.png>]
+Rozdzia\PlPrIeC {\l } 4.
+<Protokół/Ja.drawio.pdf, id=480, 1064.97874pt x 412.54124pt>
+File: Protokół/Ja.drawio.pdf Graphic file (type pdf)
+<use Protokół/Ja.drawio.pdf>
+Package pdftex.def Info: Protokół/Ja.drawio.pdf  used on input line 10.
+(pdftex.def)             Requested size: 469.47308pt x 181.85863pt.
+
+Overfull \hbox (42.68173pt too wide) in paragraph at lines 10--11
+ [][] 
+ []
+
+[22
+
+ <./Protokół/Ja.drawio.pdf>]
+<Protokół/sasdsad.drawio.pdf, id=487, 1051.93pt x 575.14874pt>
+File: Protokół/sasdsad.drawio.pdf Graphic file (type pdf)
+<use Protokół/sasdsad.drawio.pdf>
+Package pdftex.def Info: Protokół/sasdsad.drawio.pdf  used on input line 46.
+(pdftex.def)             Requested size: 469.47308pt x 256.69073pt.
+
+Overfull \hbox (42.68173pt too wide) in paragraph at lines 46--47
+ [][] 
+ []
+
+
+Underfull \vbox (badness 1616) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1616) has occurred while \output is active []
+
+ [23]) (chapter6.tex [24 <./Protokół/sasdsad.drawio.pdf>]
+Rozdzia\PlPrIeC {\l } 5.
+<img/ESP32.png, id=498, 634.62094pt x 593.21625pt>
+File: img/ESP32.png Graphic file (type png)
+<use img/ESP32.png>
+Package pdftex.def Info: img/ESP32.png  used on input line 9.
+(pdftex.def)             Requested size: 320.0935pt x 299.2143pt.
+<img/Docker_server.png, id=499, 276.28218pt x 347.79938pt>
+File: img/Docker_server.png Graphic file (type png)
+<use img/Docker_server.png>
+Package pdftex.def Info: img/Docker_server.png  used on input line 19.
+(pdftex.def)             Requested size: 172.84813pt x 217.58635pt.
+File: img/Server users.png Graphic file (type png)
+<use img/Server users.png>
+Package pdftex.def Info: img/Server users.png  used on input line 24.
+(pdftex.def)             Requested size: 172.84813pt x 263.01418pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [25
+
+ <./img/ESP32.png>]
+File: img/MQTT Server.png Graphic file (type png)
+<use img/MQTT Server.png>
+Package pdftex.def Info: img/MQTT Server.png  used on input line 30.
+(pdftex.def)             Requested size: 320.0935pt x 169.95389pt.
+<img/Correct_Login.png, id=506, 629.35126pt x 563.85657pt>
+File: img/Correct_Login.png Graphic file (type png)
+<use img/Correct_Login.png>
+Package pdftex.def Info: img/Correct_Login.png  used on input line 39.
+(pdftex.def)             Requested size: 172.84813pt x 154.85884pt.
+<img/Main_page_open_off.png, id=507, 630.85687pt x 523.9575pt>
+File: img/Main_page_open_off.png Graphic file (type png)
+<use img/Main_page_open_off.png>
+Package pdftex.def Info: img/Main_page_open_off.png  used on input line 44.
+(pdftex.def)             Requested size: 172.84813pt x 143.55708pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [26 <./img/Docker_server.png>]
+File: img/Drawer window.png Graphic file (type png)
+<use img/Drawer window.png>
+Package pdftex.def Info: img/Drawer window.png  used on input line 53.
+(pdftex.def)             Requested size: 172.84813pt x 114.68066pt.
+File: img/Message_history.png Graphic file (type png)
+<use img/Message_history.png>
+Package pdftex.def Info: img/Message_history.png  used on input line 57.
+(pdftex.def)             Requested size: 172.84813pt x 131.38162pt.
+) (summary.tex [27 <./img/Correct_Login.png> <./img/Main_page_open_off.png>]) (thesis.bbl [28
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 21--25
+[]\T1/qtm/m/n/10.95 (+20) Espressif Sys-tems.  Esp32 wi-fi li-bra-ry.  []$\T1/cmtt/m/n/10.95 https : / / github . com / espressif /
+ []
+
+
+Underfull \hbox (badness 4531) in paragraph at lines 27--30
+[]\T1/qtm/m/n/10.95 (+20) Nick O'Leary.  Pub-subc-lient mqtt li-bra-ry.  []$\T1/cmtt/m/n/10.95 https : / / github . com / knolleary /
+ []
+
+
+Underfull \hbox (badness 1210) in paragraph at lines 56--59
+[]\T1/qtm/m/n/10.95 (+20) Mozilla Con-tri-bu-tors.  Ja-va-script ^^V dy-na-mic client-side scrip-ting.  []$\T1/cmtt/m/n/10.95 https : / / www .
+ []
+
+
+Underfull \hbox (badness 1270) in paragraph at lines 86--90
+\T1/qtm/m/n/10.95 (+20) in-di-ca-ting that this pac-ka-ge has built-in ty-pe dec-la-ra-tions.  []$\T1/cmtt/m/n/10.95 https : / / github . com /
+ []
+
+) [29
+
+] (thesis.lof)
+\tf@lof=\write7
+\openout7 = `thesis.lof'.
+
+ [30
+
+] (thesis.lop)
+\tf@lop=\write8
+\openout8 = `thesis.lop'.
+
+ [31
+
+]
+runsystem(latexminted cleantemp  --timestamp 20260530165928 2EF71E68B4AD97F630480BCEBC1842FB)...executed.
+
+ (thesis.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `thesis.out' has not changed.
+(rerunfilecheck)             Checksum: 1369BB8691A8E83A67613B9C48785B01;9132.
+ ) 
+Here is how much of TeX's memory you used:
+ 31158 strings out of 467871
+ 603820 string characters out of 5429920
+ 1252302 words of memory out of 5000000
+ 59201 multiletter control sequences out of 15000+600000
+ 676787 words of font info for 147 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 123i,9n,121p,3119b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tctt1200.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmb.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmr.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmri.pfb>
+Output written on thesis.pdf (36 pages, 1979053 bytes).
+PDF statistics:
+ 768 PDF objects out of 1000 (max. 8388607)
+ 146 named destinations out of 1000 (max. 500000)
+ 28690 words of extra memory for PDF output out of 29859 (max. 10000000)
+

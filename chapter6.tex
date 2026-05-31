@@ -1,0 +1,68 @@
+\chapter{Budowa prototypu}
+W tej części pracy pokazana zostanie wersja prototypowa projektu, zdjęcia oraz zrzuty ekranu z aplikacji. W pracy zostały zrealizowane wszystkie założenia początkowe z sekcji cel i zakres pracy. Niektóre aspekty projektu zostały dodatkowo rozbudowane o kolejne elementy. 
+
+\section{Wykonany prototyp}
+
+\subsection{Moduł monitorujący}
+
+\begin{figure}[H]
+\centering\includegraphics[width=.75\textwidth]{img/ESP32.png}
+\caption{Zbudowany moduł monitorujący}  \label{rys:ESP32}
+\end{figure}
+
+
+\subsection{Jednostka centralna}
+
+\begin{figure}[H] 
+	\centering
+	\begin{minipage}[b]{0.45\textwidth}
+		\centering\includegraphics[width=0.9\textwidth]{img/Docker_server.png} %
+		\caption{Aplikacje serwerowe uruchomione w dockerze}\label{Docker server}
+	\end{minipage}
+	\begin{minipage}[b]{0.45\textwidth}
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/Server users.png} 
+		\caption{Podgląd użytkowników}\label{Server users}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=.75\textwidth]{img/MQTT Server.png}
+\caption{Podgląd wiadomości MQTT}  \label{rys:MQTT Server}
+\end{figure}
+
+\subsection{Aplikacja mobilna}
+
+\begin{figure}[H] 
+	\centering
+	\begin{minipage}[b]{0.45\textwidth}
+		\centering\includegraphics[width=0.9\textwidth]{img/Correct_Login.png} %
+		\caption{Poprawne logowanie}\label{Correct login}
+	\end{minipage}
+	\begin{minipage}[b]{0.45\textwidth}
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/Main_page_open_off.png} 
+		\caption{Strona główna}\label{Main_page_open_off}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[H] 
+	\centering
+	\begin{minipage}[b]{0.45\textwidth}
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/Drawer window.png} 
+		\caption{Interfejs szufladowy}\label{Drawer window}
+	\end{minipage}
+    	\begin{minipage}[b]{0.45\textwidth}
+		\centering\includegraphics[width=0.9\textwidth]{img/Message_history.png} %
+		\caption{Historia wiadomości}\label{Message_history}
+	\end{minipage}
+\end{figure}
+
+\section{Możliwe drogi dalszego rozwoju projektu}
+
+\begin{itemize}
+    \item Bezpieczeństwo komunikacji MQTT, w tej chwili w ramach zabezpieczeń wykorzystywany jest system autoryzacji przy próbie łączenia z brokerem poprzez zdefiniowane, login oraz zaszyfrowane hasło. W ramach dalszej rozbudowy istnieje możliwość dodania mechanizmów szyfrujących wymieniane wiadomości utrudniających ich podsłuch.
+    \item Zasilanie bateryjne, kolejnym potencjalnym rozbudowaniem projektu jest dodanie zasilania bateryjnego, umożliwiło by to większą niezależność oraz mobilność
+    \item Usypianie modułu zdalnego. Ostatnim z możliwych ulepszeń projektu jest dodanie możliwości usypiania modułu, niestety standardowe tryby usypiania płytki ESP32 uniemożliwiają korzystanie z wifi podczas "snu", przez co nie jest możliwe wybudzanie za pomocą otrzymanych wiadomości MQTT, co jest wymagane w tym projekcie.
+\end{itemize}

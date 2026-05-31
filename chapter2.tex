@@ -1,0 +1,103 @@
+\chapter{Moduł monitorujący}
+
+\section{Projekt części sprzętowej}
+
+Projekt części sprzętowej składa się z dwóch głównych elementów oraz jednego dodatkowego:
+\begin{itemize}
+    \item Mikrokontroler ESP-WROOM-32
+    \item Kontaktron CMD1423
+    \item LED symulujący klimatyzator
+\end{itemize}
+System jest zasilany napięciem 5V z portu microUSB.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.75\textwidth]{img/esp.png}
+\caption{Schemat elektryczny}  \label{rys:Schemat elektryczny}
+\end{figure}
+
+\subsection{Mikrokontroler ESP-32 \cite{ESP}} 
+
+\subsubsection{Procesor} 
+
+Mikrokontroler jest wyposażony w procesor "Dual Core Tensilica LX6" o częstotliwości taktowania 240 MHz. Wielordzeniowość umożliwia wykonywanie, w tym przypadku, dwóch oddzielnych wątków, niezależnych od siebie np. łączność bezprzewodowa oraz odczyt danych.
+
+\subsubsection{Pamięć}
+\begin{itemize}
+    \item Pamięć SRAM 520 KB, pamięć ulotna wykorzystywana jako pamięć robocza mikrokontrolera. Służy do przechowywania danych tymczasowych.
+    \item Pamięć Flash: 4 MB, przechowuje dane nawet po odłączeniu zasilania. Do tych danych zalicza się między innymi skompilowany program, informacje o konfiguracji czy histerię odczytów.
+\end{itemize}
+
+
+\subsubsection{Łączność}
+\begin{itemize}
+    \item Układ WiFi wykorzystywany w projekcie obsługujący standard 802.11BGN HT40 umożliwiający stabline połączenie na częstotliwości 2,4GHz.
+    \item Moduł Bluetooth pracujący w standardzie Bluetooth v4.2/Bluetooth BLE.
+\end{itemize}
+
+
+\subsubsection{Zasilanie}
+\begin{itemize}
+    \item Reset, przycisk resetu pozwala na szybkie zresetowanie modułu. Po jego wciśnięciu następuje krótkie odłączenie zasilania od modułu, co wymusza ponowne uruchomienie.
+    \item Złącze microUSB zasila płytkę przy pomocy napięcia 5V. Wbudowany jest stabilizator konwertuje napięcie wejściowe na 3,3V.
+\end{itemize}
+
+
+\subsection{Czujnik magnetyczny - kontaktron CMD1423}
+
+Przewodowy czujnik zbliżeniowy uruchamiany jest magnetycznie. W~stanie domyślnym styki czujnika są zwarte (NO – Normally Open), co pozwala na przewodzenie prądu. Zbliżenie magnesu dostarcza pole magnetyczne, które działa jako bodziec przełączający i~obwód zostaje zamknięty. Z uwagi na histerezę (zjawisko opóźnionej reakcji materiału na zmieniające się pole magnetyczne), aby rozłączyć styki kontaktronu, magnes musi zostać odsunięty na nieco większą odległość, niż wymagana do ich zwarcia.
+
+\section{Projekt części programowej}
+
+\subsection{Wykorzystane technologie}
+
+Wybranie języka C++ umożliwia wysoką wydajność z możliwością zarządzania zasobami, jest to kluczowe przy pracy z mikrokontrolerami, przez wzgląd na ich ograniczone zasoby. Do pisania kodu zostało wykorzystane środowisko Platformio. Jest ono przeznaczone do pracy z systemami embedded i~oferuje wiele funkcji wspierających pisanie w~nim. W~tym framework wykorzystany podczas wykonywania tego projektu, arduino \cite{arduino}. Wykorzystane zostały biblioteki WiFi i PubSubClient, umożliwią one implementację obsługi Wi-Fi \cite{WiFi} czy MQTT \cite{PubSubClient}.
+
+\subsection{Inicjalizacja}
+
+Proces inicjalizacji w programie obejmuje konfigurację połączenia WiFi, ustawienie połączenia z brokerem MQTT oraz zdefiniowanie wejść i wyjść w mikrokontrolerze.
+
+\begin{listing}[H]
+\begin{verbatim}
+
+const char* ssid = "****";
+const char* password = "********";
+ 
+const char* mqtt_server = "****"; 
+const int mqtt_port = 1883;      
+const char* mqtt_topic_publish = "Window monitor";
+
+const char* mqtt_username = "****";
+const char* mqtt_password = "****";
+
+bool wasConnected = false; 
+#define WINDOW_SENSOR_PIN  19  
+#define LED  15  
+
+pinMode(WINDOW_SENSOR_PIN, INPUT_PULLUP);
+pinMode(LED, OUTPUT);
+
+\end{verbatim}
+\caption{Inicjalizacja ESP32} \label{listing:myListing}
+\end{listing}
+
+\newpage
+\subsection{Odbiór wiadomości}
+
+Obsługa wiadomości MQTT realizowana jest za pomocą funkcji \texttt{messageReceived()}, która przetwarza dane przesłane w określonym temacie (\textit{topic}):
+
+\begin{figure}[H]
+\centering\includegraphics[width=.75\textwidth]{UMLs/UML_ESP32.png}
+\caption{Uproszczony schemat działań podejmowanych po zmianie stanu kontaktronu}  \label{rys:Wrong_login}
+\end{figure}
+
+\subsection{Dodatkowe funkcje}
+
+\subsubsection{Debounce}
+Implementacja mechanizmu eliminacji drgań styków (debounce) służy do stabilnego odczytu stanu czujnika magnetycznego. Zasada działania polega na upewnianiu się przez funkcję, że dany stan jest stabilny. Jest on stale monitorowany, dopiero po określonym czasie bez zmiany odczytany stan jest uznawany za stabilny. W przypadku zmiany czas jest liczony od nowa.
+
+\subsubsection{Opóźnienie AC}
+Do systemu został zaimplementowany licznik opóźnienia, który aktywuje się gdy okno zostaje zamknięte,  po wybranym czasie automatycznie włącza diodę LED i wysyła wiadomość MQTT ("On").
+
+
+
+   

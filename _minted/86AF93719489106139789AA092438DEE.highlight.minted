@@ -1,0 +1,14 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{n+nd}{@app}\PYG{o}{.}\PYG{n}{route}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}/api/register\PYGZsq{}}\PYG{p}{,} \PYG{n}{methods}\PYG{o}{=}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}POST\PYGZsq{}}\PYG{p}{])}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{register\PYGZus{}user}\PYG{p}{():}
+    \PYG{n}{data} \PYG{o}{=} \PYG{n}{request}\PYG{o}{.}\PYG{n}{json}
+    \PYG{n}{username} \PYG{o}{=} \PYG{n}{data}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}username\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{password} \PYG{o}{=} \PYG{n}{data}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}password\PYGZsq{}}\PYG{p}{)}
+
+    \PYG{n}{hashed\PYGZus{}password} \PYG{o}{=} \PYG{n}{bcrypt}\PYG{o}{.}\PYG{n}{hashpw}\PYG{p}{(}\PYG{n}{password}\PYG{o}{.}\PYG{n}{encode}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}utf\PYGZhy{}8\PYGZsq{}}\PYG{p}{),} \PYG{n}{bcrypt}\PYG{o}{.}\PYG{n}{gensalt}\PYG{p}{())}
+
+    \PYG{n}{users\PYGZus{}collection}\PYG{o}{.}\PYG{n}{insert\PYGZus{}one}\PYG{p}{(\PYGZob{}}
+        \PYG{l+s+s2}{\PYGZdq{}username\PYGZdq{}}\PYG{p}{:} \PYG{n}{username}\PYG{p}{,}
+        \PYG{l+s+s2}{\PYGZdq{}password\PYGZdq{}}\PYG{p}{:} \PYG{n}{hashed\PYGZus{}password}
+    \PYG{p}{\PYGZcb{})}
+\end{MintedVerbatim}

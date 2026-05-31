@@ -1,0 +1,23 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+
+\PYG{+w}{  }\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{handleNewMessage}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{topic}\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{content}\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{string}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{=\PYGZgt{}}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{timestamp}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{o+ow}{new}\PYG{+w}{ }\PYG{n+nb}{Date}\PYG{p}{().}\PYG{n+nx}{toLocaleTimeString}\PYG{p}{([],}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n+nx}{hour}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}2\PYGZhy{}digit\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{minute}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}2\PYGZhy{}digit\PYGZsq{}}\PYG{+w}{ }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{    }\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{newMessage}\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{Message}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{      }\PYG{n+nx}{id}\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{Date.now}\PYG{p}{(),}
+\PYG{+w}{      }\PYG{n+nx}{topic}\PYG{p}{,}
+\PYG{+w}{      }\PYG{n+nx}{content}\PYG{p}{,}
+\PYG{+w}{      }\PYG{n+nx}{isSender}\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{topic.includes}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Window monitor\PYGZsq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nx}{topic}\PYG{p}{.}\PYG{n+nx}{includes}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Window info\PYGZsq{}}\PYG{p}{),}
+\PYG{+w}{      }\PYG{n+nx}{timestamp}\PYG{p}{,}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{};}
+
+\PYG{+w}{    }\PYG{n+nx}{setMessages}\PYG{p}{((}\PYG{n+nx}{prevMessages}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{=\PYGZgt{}}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{      }\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{updatedMessages}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[...}\PYG{n+nx}{prevMessages}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{newMessage}\PYG{p}{];}
+\PYG{+w}{      }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{updatedMessages}\PYG{p}{.}\PYG{n+nx}{length}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mf}{30}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{updatedMessages}\PYG{p}{.}\PYG{n+nx}{shift}\PYG{p}{();}
+\PYG{+w}{      }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{      }\PYG{k}{return}\PYG{+w}{ }\PYG{n+nx}{updatedMessages}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{});}
+\PYG{+w}{  }\PYG{p}{\PYGZcb{};}
+
+
+\end{MintedVerbatim}

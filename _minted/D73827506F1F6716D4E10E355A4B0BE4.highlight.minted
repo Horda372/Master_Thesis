@@ -1,0 +1,7 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+
+\PYG{n+nl}{topic}\PYG{p}{:}\PYG{+w}{ }\PYG{n}{temat}\PYG{+w}{ }\PYG{n}{wiadomości}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{np}\PYG{p}{.}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Window monitor\PYGZdq{}}\PYG{p}{.}
+\PYG{n+nl}{message}\PYG{p}{:}\PYG{+w}{ }\PYG{n}{treść}\PYG{+w}{ }\PYG{n}{wiadomości}\PYG{p}{.}
+\PYG{n+nl}{timestamp}\PYG{p}{:}\PYG{+w}{ }\PYG{n}{czas}\PYG{+w}{ }\PYG{n}{odbioru}\PYG{+w}{ }\PYG{n}{wiadomości}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{zapisany}\PYG{+w}{ }\PYG{n}{dla}\PYG{+w}{ }\PYG{n}{strefy}\PYG{+w}{ }\PYG{n}{czasowej}\PYG{+w}{ }\PYG{n}{UTC}\PYG{o}{+}\PYG{l+m+mf}{1.}
+
+\end{MintedVerbatim}

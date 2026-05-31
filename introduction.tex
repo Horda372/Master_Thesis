@@ -1,0 +1,40 @@
+% !TEX encoding = UTF-8 Unicode 
+% !TEX root = praca.tex
+
+
+
+\chapter*{Wprowadznie}
+
+W ostatnich latach technologie Internetu Rzeczy (IoT) stały się kluczowym elementem nowoczesnych systemów automatyzacji budynków, umożliwiając monitorowanie oraz zdalne sterowanie różnorodnymi urządzeniami. Dzięki IoT użytkownicy mogą zarządzać funkcjami budynków w sposób bardziej precyzyjny i~dostosowany do ich potrzeb. Jednym z istotnych zastosowań jest monitorowanie otwierania okien oraz integracja tej funkcjonalności z innymi systemami, takimi jak klimatyzacja, aby poprawić komfort użytkowania przestrzeni.
+
+Projekt realizowany w ramach pracy koncentruje się na stworzeniu mikroprocesorowego systemu monitoringu okien oraz kontroli nad klimatyzatorem. Rozwiązanie to umożliwia bieżący monitoring stanu okien oraz automatyczne wyłączanie klimatyzatora w przypadku ich otwarcia. Jednocześnie system stanowi dobrą bazę do dalszej rozbudowy o kolejne elementy, takie jak kontrola innych urządzeń czy monitorowanie parametrów środowiskowych.
+
+Gotowe komponenty, takie jak jednostka centralna z historią zdarzeń oraz autoryzacją, a także dedykowana aplikacja mobilna, zapewniają funkcjonalność i skalowalność systemu. Dzięki temu rozwiązanie może być z powodzeniem wykorzystywane w obecnym kształcie lub rozwijane o kolejne segmenty automatyzacji budynku, dostosowując się do~zmieniających się wymagań użytkowników. 
+
+\newpage
+\section*{Cel pracy}
+
+Celem pracy jest zaprojektowanie mikroprocesorowego systemu monitorującego otwarcie okien w budynku. Projekt opiera się na~zastosowaniu modułu zdalnego opartego na platformie ESP32, centralnej jednostki sterującej oraz aplikacji mobilnej. System wykorzystuje bezprzewodową komunikację przy użyciu WIFI oraz protokół MQTT do przesyłania danych i poleceń. W ramach pracy zostaną opracowane następujące elementy:
+\begin{enumerate}
+
+\item Część sprzętowa modułu zdalnego, umożliwiająca wykrywanie otwarcia i zamknięcia okien za pomocą kontaktronu, sterowanie klimatyzatorem oraz przesyłanie danych za pośrednictwem WiFi.
+
+\item Centralna jednostka składająca się z brokera MQTT oraz aplikacji serwerowych, umożliwiających odbieranie danych, ich archiwizacje oraz autoryzację użytkownika.
+
+\item Projekt protokółu komunikacyjnego zapewniającego wymianę danych między poszczególnymi modułami.
+
+\item Dedykowana aplikacja mobilna, umożliwiająca monitorowanie statusu okien oraz kontrolę klimatyzatora.
+\end{enumerate}
+
+\section*{Zakres pracy}
+1. Przegląd rozwiązań komercyjnych.
+
+2. Projekt części sprzętowej oraz programowej modułu monitorującego.
+
+3. Projekt protokołu komunikacyjnego.
+
+4. Projekt części sprzętowej oraz programowej jednostki centralnej.
+
+5. Projekt części programowej aplikacji mobilnej.
+
+6. Redakcja pracy.
