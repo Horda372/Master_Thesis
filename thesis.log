@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.24)  5 JUN 2026 22:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.24)  5 JUN 2026 23:03
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -722,7 +722,28 @@ Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
 \g__lipsum_par_int=\count388
 \l__lipsum_a_int=\count389
 \l__lipsum_b_int=\count390
- (E:\Apps\Latex\MikTeX\tex/latex/lipsum\lipsum.ltd.tex)) (thesis.aux
+ (E:\Apps\Latex\MikTeX\tex/latex/lipsum\lipsum.ltd.tex)) (E:\Apps\Latex\MikTeX\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
+ (E:\Apps\Latex\MikTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
+\ESO@tempdima=\dimen312
+\ESO@tempdimb=\dimen313
+)
+\AM@pagewidth=\dimen314
+\AM@pageheight=\dimen315
+\AM@fboxrule=\dimen316
+ (E:\Apps\Latex\MikTeX\tex/latex/pdfpages\pppdftex.def
+File: pppdftex.def 2026/03/30 v0.6h Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count391
+\AM@pagebox=\box90
+\AM@global@opts=\toks58
+\AM@pagecnt=\count392
+\AM@toc@title=\toks59
+\AM@lof@heading=\toks60
+\c@AM@survey=\count393
+\AM@templatesizebox=\box91
+) (thesis.aux
 
 LaTeX Warning: Label `listing:myListing' multiply defined.
 
@@ -769,17 +790,17 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
 LaTeX Font Info:    ... okay on input line 41.
  (E:\Apps\Latex\MikTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count391
-\scratchdimen=\dimen312
-\scratchbox=\box90
-\nofMPsegments=\count392
-\nofMParguments=\count393
-\everyMPshowfont=\toks58
-\MPscratchCnt=\count394
-\MPscratchDim=\dimen313
-\MPnumerator=\count395
-\makeMPintoPDFobject=\count396
-\everyMPtoPDFconversion=\toks59
+\scratchcounter=\count394
+\scratchdimen=\dimen317
+\scratchbox=\box92
+\nofMPsegments=\count395
+\nofMParguments=\count396
+\everyMPshowfont=\toks61
+\MPscratchCnt=\count397
+\MPscratchDim=\dimen318
+\MPnumerator=\count398
+\makeMPintoPDFobject=\count399
+\everyMPtoPDFconversion=\toks62
 ) (E:\Apps\Latex\MikTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -845,64 +866,53 @@ Package hyperref Info: Link coloring OFF on input line 41.
 \@outlinefile=\write5
 \openout5 = `thesis.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 44.
-*geometry* verbose mode - [ newgeometry ] result:
-* driver: pdftex
-* paper: a4paper
-* layout: <same size as paper>
-* layoutoffset:(h,v)=(0.0pt,0.0pt)
-* modes: 
-* h-part:(L,W,R)=(56.9055pt, 483.69687pt, 56.9055pt)
-* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
-* \paperwidth=597.50787pt
-* \paperheight=845.04684pt
-* \textwidth=483.69687pt
-* \textheight=702.78308pt
-* \oddsidemargin=-15.36449pt
-* \evensidemargin=-15.36449pt
-* \topmargin=-32.1381pt
-* \headheight=14.5pt
-* \headsep=16.5pt
-* \topskip=12.0pt
-* \footskip=29.0pt
-* \marginparwidth=0.0pt
-* \marginparsep=0.0pt
-* \columnsep=25.6802pt
-* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
-* \hoffset=0.0pt
-* \voffset=0.0pt
-* \mag=1000
-* \@twocolumnfalse
-* \@twosidefalse
-* \@mparswitchfalse
-* \@reversemarginfalse
-* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+ (E:\Apps\Latex\MikTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+ (E:\Apps\Latex\MikTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PDF (HO)
+ (E:\Apps\Latex\MikTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
 
- (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-cmr.cfg
-File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
-)
-LaTeX Font Info:    Trying to load font information for U+msa on input line 44.
- (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msa.cfg
-File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 44.
- (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msb.cfg
-File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)
-Overfull \hbox (13.99158pt too wide) in paragraph at lines 44--44
-[][] 
- []
+pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<Pisanie/First_page.pdf, id=222, 597.55246pt x 845.07718pt>
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf>
+Package pdftex.def Info: Pisanie/First_page.pdf  used on input line 42.
+(pdftex.def)             Requested size: 597.551pt x 845.07512pt.
 
+
+pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+
+
+pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<Pisanie/First_page.pdf, id=224, page=1, 597.55246pt x 845.07718pt>
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf, page 1>
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+(pdftex.def)             Requested size: 597.551pt x 845.07512pt.
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf, page 1>
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+(pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf, page 1>
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+(pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf, page 1>
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+(pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
+File: Pisanie/First_page.pdf Graphic file (type pdf)
+<use Pisanie/First_page.pdf, page 1>
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+(pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
 [1
 
 
-{C:/Users/hordy/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{E:/Apps/Latex/MikTeX/fonts/enc/dvips/tex-gyre/q-ec.enc}] [2
-
-] (abstract.tex
+ <./Pisanie/First_page.pdf>] (abstract.tex
 Package hyperref Info: Option `pageanchor' set `true' on input line 10.
 
 Overfull \hbox (12.12936pt too wide) in paragraph at lines 10--10
@@ -915,24 +925,30 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3
+ [2
 
+{C:/Users/hordy/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{E:/Apps/Latex/MikTeX/fonts/enc/dvips/tex-gyre/q-ec.enc}] [3] [4
 
-
-
-]
-pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
+]) (thesis.toc (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+ (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+ (E:\Apps\Latex\MikTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.10 }
-       [4]
-pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.10 }
-       [5
-
-]) (thesis.toc [1
+l.39 ...ce }Historia wiadomości}{20}{section.3.5}
+                                                  % [1
 
 
 
@@ -940,11 +956,26 @@ l.10 }
 \tf@toc=\write6
 \openout6 = `thesis.toc'.
 
- (introduction.tex [2] [3
+ (introduction.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.6 \chapter*{Wprowadznie}
+                           [2]
+pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.14 \newpage
+              [3
 
-]) (chapter2.tex [4]
+]) (chapter2.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter{Moduł monitorujący}
+                                   [4]
 Rozdzia\PlPrIeC {\l } 1.
-<img/esp.png, id=319, 472.76625pt x 458.71375pt>
+<img/esp.png, id=353, 472.76625pt x 458.71375pt>
 File: img/esp.png Graphic file (type png)
 <use img/esp.png>
 Package pdftex.def Info: img/esp.png  used on input line 14.
@@ -974,7 +1005,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 Package hyperref Info: bookmark level for unknown listing defaults to 0 on input line 80.
  [7]
-<UMLs/UML_ESP32.png, id=348, 406.51875pt x 642.14906pt>
+<UMLs/UML_ESP32.png, id=382, 406.51875pt x 642.14906pt>
 File: UMLs/UML_ESP32.png Graphic file (type png)
 <use UMLs/UML_ESP32.png>
 Package pdftex.def Info: UMLs/UML_ESP32.png  used on input line 89.
@@ -998,7 +1029,7 @@ Overfull \hbox (11.52661pt too wide) in paragraph at lines 51--51
 []\T1/cmtt/m/n/12 timestamp: czas odbioru wiadomo�ci, zapisany dla strefy czasowej UTC+1.[] 
  []
 
-<img/MQTT Server.png, id=374, 608.2725pt x 322.95656pt>
+<img/MQTT Server.png, id=408, 608.2725pt x 322.95656pt>
 File: img/MQTT Server.png Graphic file (type png)
 <use img/MQTT Server.png>
 Package pdftex.def Info: img/MQTT Server.png  used on input line 60.
@@ -1020,12 +1051,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12 <./img/MQTT Server.png>]
-<UMLs/LogowanieServer.png, id=393, 540.51938pt x 316.18124pt>
+<UMLs/LogowanieServer.png, id=427, 540.51938pt x 316.18124pt>
 File: UMLs/LogowanieServer.png Graphic file (type png)
 <use UMLs/LogowanieServer.png>
 Package pdftex.def Info: UMLs/LogowanieServer.png  used on input line 93.
 (pdftex.def)             Requested size: 426.79135pt x 249.65982pt.
-<img/Server users.png, id=394, 417.05812pt x 634.62094pt>
+<img/Server users.png, id=428, 417.05812pt x 634.62094pt>
 File: img/Server users.png Graphic file (type png)
 <use img/Server users.png>
 Package pdftex.def Info: img/Server users.png  used on input line 101.
@@ -1038,7 +1069,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13 <./UMLs/LogowanieServer.png>]) (chapter4.tex [14 <./img/Server users.png>]
 Rozdzia\PlPrIeC {\l } 3.
-<img/BudowaMobileApp.png, id=417, 201.75375pt x 296.60812pt>
+<img/BudowaMobileApp.png, id=450, 201.75375pt x 296.60812pt>
 File: img/BudowaMobileApp.png Graphic file (type png)
 <use img/BudowaMobileApp.png>
 Package pdftex.def Info: img/BudowaMobileApp.png  used on input line 19.
@@ -1046,30 +1077,30 @@ Package pdftex.def Info: img/BudowaMobileApp.png  used on input line 19.
 [15
 
  <./img/BudowaMobileApp.png>]
-<img/Login_page.png, id=433, 630.10406pt x 682.80093pt>
+<img/Login_page.png, id=467, 630.10406pt x 682.80093pt>
 File: img/Login_page.png Graphic file (type png)
 <use img/Login_page.png>
 Package pdftex.def Info: img/Login_page.png  used on input line 28.
 (pdftex.def)             Requested size: 320.0935pt x 346.85901pt.
  [16 <./img/Login_page.png>] [17]
-<img/Main_page_close_on.png, id=447, 631.60968pt x 473.51906pt>
+<img/Main_page_close_on.png, id=481, 631.60968pt x 473.51906pt>
 File: img/Main_page_close_on.png Graphic file (type png)
 <use img/Main_page_close_on.png>
 Package pdftex.def Info: img/Main_page_close_on.png  used on input line 87.
 (pdftex.def)             Requested size: 320.0935pt x 239.9742pt.
  [18 <./img/Main_page_close_on.png>]
-<UMLs/ZmianaStanów.png, id=456, 919.18407pt x 595.47469pt>
+<UMLs/ZmianaStanów.png, id=490, 919.18407pt x 595.47469pt>
 File: UMLs/ZmianaStanów.png Graphic file (type png)
 <use UMLs/ZmianaStanów.png>
 Package pdftex.def Info: UMLs/ZmianaStanów.png  used on input line 98.
 (pdftex.def)             Requested size: 426.79135pt x 276.49307pt.
  [19 <./UMLs/ZmianaStanów.png>]
-<img/Drawer window.png, id=464, 630.85687pt x 418.56375pt>
+<img/Drawer window.png, id=498, 630.85687pt x 418.56375pt>
 File: img/Drawer window.png Graphic file (type png)
 <use img/Drawer window.png>
 Package pdftex.def Info: img/Drawer window.png  used on input line 113.
 (pdftex.def)             Requested size: 320.0935pt x 212.37892pt.
-<img/Message_history.png, id=465, 633.86812pt x 481.8pt>
+<img/Message_history.png, id=499, 633.86812pt x 481.8pt>
 File: img/Message_history.png Graphic file (type png)
 <use img/Message_history.png>
 Package pdftex.def Info: img/Message_history.png  used on input line 122.
@@ -1092,7 +1123,7 @@ Overfull \hbox (79.43503pt too wide) in paragraph at lines 150--150
 
 ) (chapter5.tex [21 <./img/Message_history.png>]
 Rozdzia\PlPrIeC {\l } 4.
-<Protokół/Ja.drawio.pdf, id=480, 1064.97874pt x 412.54124pt>
+<Protokół/Ja.drawio.pdf, id=514, 1064.97874pt x 412.54124pt>
 File: Protokół/Ja.drawio.pdf Graphic file (type pdf)
 <use Protokół/Ja.drawio.pdf>
 Package pdftex.def Info: Protokół/Ja.drawio.pdf  used on input line 10.
@@ -1105,7 +1136,7 @@ Overfull \hbox (42.68173pt too wide) in paragraph at lines 10--11
 [22
 
  <./Protokół/Ja.drawio.pdf>]
-<Protokół/sasdsad.drawio.pdf, id=487, 1051.93pt x 575.14874pt>
+<Protokół/sasdsad.drawio.pdf, id=521, 1051.93pt x 575.14874pt>
 File: Protokół/sasdsad.drawio.pdf Graphic file (type pdf)
 <use Protokół/sasdsad.drawio.pdf>
 Package pdftex.def Info: Protokół/sasdsad.drawio.pdf  used on input line 46.
@@ -1123,12 +1154,12 @@ Underfull \vbox (badness 1616) has occurred while \output is active []
 
  [23]) (chapter6.tex [24 <./Protokół/sasdsad.drawio.pdf>]
 Rozdzia\PlPrIeC {\l } 5.
-<img/ESP32.png, id=498, 634.62094pt x 593.21625pt>
+<img/ESP32.png, id=532, 634.62094pt x 593.21625pt>
 File: img/ESP32.png Graphic file (type png)
 <use img/ESP32.png>
 Package pdftex.def Info: img/ESP32.png  used on input line 9.
 (pdftex.def)             Requested size: 320.0935pt x 299.2143pt.
-<img/Docker_server.png, id=499, 276.28218pt x 347.79938pt>
+<img/Docker_server.png, id=533, 276.28218pt x 347.79938pt>
 File: img/Docker_server.png Graphic file (type png)
 <use img/Docker_server.png>
 Package pdftex.def Info: img/Docker_server.png  used on input line 19.
@@ -1150,12 +1181,12 @@ File: img/MQTT Server.png Graphic file (type png)
 <use img/MQTT Server.png>
 Package pdftex.def Info: img/MQTT Server.png  used on input line 30.
 (pdftex.def)             Requested size: 320.0935pt x 169.95389pt.
-<img/Correct_Login.png, id=506, 629.35126pt x 563.85657pt>
+<img/Correct_Login.png, id=540, 629.35126pt x 563.85657pt>
 File: img/Correct_Login.png Graphic file (type png)
 <use img/Correct_Login.png>
 Package pdftex.def Info: img/Correct_Login.png  used on input line 39.
 (pdftex.def)             Requested size: 172.84813pt x 154.85884pt.
-<img/Main_page_open_off.png, id=507, 630.85687pt x 523.9575pt>
+<img/Main_page_open_off.png, id=541, 630.85687pt x 523.9575pt>
 File: img/Main_page_open_off.png Graphic file (type png)
 <use img/Main_page_open_off.png>
 Package pdftex.def Info: img/Main_page_open_off.png  used on input line 44.
@@ -1212,7 +1243,7 @@ Underfull \hbox (badness 1270) in paragraph at lines 86--90
  [31
 
 ]
-runsystem(latexminted cleantemp  --timestamp 20260605225317 2EF71E68B4AD97F630480BCEBC1842FB)...executed.
+runsystem(latexminted cleantemp  --timestamp 20260605230349 2EF71E68B4AD97F630480BCEBC1842FB)...executed.
 
  (thesis.aux)
  ***********
@@ -1227,17 +1258,17 @@ Package rerunfilecheck Info: File `thesis.out' has not changed.
 (rerunfilecheck)             Checksum: 1369BB8691A8E83A67613B9C48785B01;9132.
  ) 
 Here is how much of TeX's memory you used:
- 31158 strings out of 467871
- 603820 string characters out of 5429920
- 1252302 words of memory out of 5000000
- 59201 multiletter control sequences out of 15000+600000
- 676787 words of font info for 147 fonts, out of 8000000 for 9000
+ 31894 strings out of 467871
+ 617009 string characters out of 5429920
+ 1266099 words of memory out of 5000000
+ 59937 multiletter control sequences out of 15000+600000
+ 661500 words of font info for 132 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,9n,121p,3119b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 123i,17n,121p,3119b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tctt1200.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmb.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmr.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmri.pfb>
-Output written on thesis.pdf (36 pages, 1979053 bytes).
+Output written on thesis.pdf (35 pages, 2190321 bytes).
 PDF statistics:
- 768 PDF objects out of 1000 (max. 8388607)
- 146 named destinations out of 1000 (max. 500000)
- 28690 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 802 PDF objects out of 1000 (max. 8388607)
+ 145 named destinations out of 1000 (max. 500000)
+ 18465 words of extra memory for PDF output out of 20736 (max. 10000000)
 

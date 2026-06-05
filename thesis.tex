@@ -28,7 +28,7 @@ fontsize=\small,
 % linenos              % line numbering
 }
 \usepackage{lipsum}
-
+\usepackage{pdfpages}
 % \faculty{Faculty of \dots}                   % Uncomment if applicable
 \fieldofstudy{Informatyka}      %(TEL)                    
 \author{Jan Hordyński}
@@ -39,8 +39,8 @@ fontsize=\small,
 \keywords{wizja komputerowa, konwolucyjne sieci neuronowe, handel al-gorytmiczny, prognozowanie finansowe}	% 3-5 keywords  
 
 \begin{document}
-
-\maketitle
+\includepdf[pages={1}]{Pisanie/First_page.pdf}
+%\maketitle
 
 \input{abstract}
 
