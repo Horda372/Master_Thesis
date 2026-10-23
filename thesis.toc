@@ -3,50 +3,57 @@
 \contentsline {chapter}{Abstract }{2}{chapter*.2}%
 \setcounter {tocdepth}{2}
 \contentsline {chapter}{Wprowadzenie}{3}{chapter*.4}%
-\contentsline {part}{\numberline {I\relax .\enspace }Część teoretyczna}{4}{part.1}%
-\contentsline {chapter}{\numberline {1\relax .\enspace }Zagadnienia teoretyczne}{7}{chapter.1}%
-\contentsline {section}{\numberline {1.1\relax .\enspace }Wstęp do rynków finansowych i handlu algorytmicznego}{7}{section.1.1}%
-\contentsline {subsection}{\numberline {1.1.1\relax .\enspace }Specyfika rynku Forex}{7}{subsection.1.1.1}%
-\contentsline {subsection}{\numberline {1.1.2\relax .\enspace }Analiza techniczna i wskaźniki zmienności}{7}{subsection.1.1.2}%
-\contentsline {subsection}{\numberline {1.1.3\relax .\enspace }Szum rynkowy i reżimy}{7}{subsection.1.1.3}%
-\contentsline {section}{\numberline {1.2\relax .\enspace }Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}{7}{section.1.2}%
-\contentsline {subsection}{\numberline {1.2.1\relax .\enspace }Konwolucyjne Sieci Neuronowe (CNN)}{7}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2\relax .\enspace }Ekstrakcja cech i regularyzacja}{7}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3\relax .\enspace }Budowa dedykowanej architektury klasyfikującej wzorce świecowe}{7}{subsection.1.2.3}%
-\contentsline {section}{\numberline {1.3\relax .\enspace }Analiza szeregów czasowych (Podejście numeryczne)}{7}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1\relax .\enspace }Rekurencyjne Sieci Neuronowe (RNN)}{7}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2\relax .\enspace }Architektura LSTM (Long Short-Term Memory)}{7}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3\relax .\enspace }Mechanizm Uwagi i Normalizacja}{7}{subsection.1.3.3}%
-\contentsline {section}{\numberline {1.4\relax .\enspace }Fuzja multimodalna i modele hybrydowe}{7}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1\relax .\enspace }Łączenie różnych danych (tabelaryczne i obrazowe)}{7}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2\relax .\enspace }Problemy w uczeniu hybrydowym: asynchroniczne przeuczenie i utonięcie gradientu}{7}{subsection.1.4.2}%
-\contentsline {subsection}{\numberline {1.4.3\relax .\enspace }Techniki stabilizacji fuzji: Bottleneck i trening dwufazowy}{7}{subsection.1.4.3}%
-\contentsline {section}{\numberline {1.5\relax .\enspace }Ewaluacja i optymalizacja systemów transakcyjnych}{7}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1\relax .\enspace }Ograniczenia tradycyjnych metryk klasyfikacyjnych}{7}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2\relax .\enspace }Metodologia testowania historycznego i zarządzanie ryzykiem}{7}{subsection.1.5.2}%
-\contentsline {subsection}{\numberline {1.5.3\relax .\enspace }Walk-Forward Optimization}{7}{subsection.1.5.3}%
-\contentsline {chapter}{\numberline {2\relax .\enspace }Przegląd literatury i pokrewne badania}{8}{chapter.2}%
-\contentsline {part}{\numberline {II\relax .\enspace }Część badawcza}{9}{part.2}%
-\contentsline {chapter}{\numberline {3\relax .\enspace }Metodologia i inżynieria danych}{10}{chapter.3}%
-\contentsline {section}{\numberline {3.1\relax .\enspace }Zarządzanie ryzykiem i ewaluacja finansowa}{10}{section.3.1}%
-\contentsline {section}{\numberline {3.2\relax .\enspace }Pozyskiwanie danych i globalna standaryzacja (Z-Score)}{10}{section.3.2}%
-\contentsline {chapter}{\numberline {4\relax .\enspace }Model Wizyjny (CNN)}{11}{chapter.4}%
-\contentsline {section}{\numberline {4.1\relax .\enspace }Architektura Custom CNN}{11}{section.4.1}%
-\contentsline {chapter}{\numberline {5\relax .\enspace }Model Numeryczny (LSTM)}{12}{chapter.5}%
-\contentsline {section}{\numberline {5.1\relax .\enspace }Architektura BiLSTM z Mechanizmem Uwagi}{12}{section.5.1}%
-\contentsline {chapter}{\numberline {6\relax .\enspace }Model Hybrydowy i Trening Dwufazowy}{13}{chapter.6}%
-\contentsline {section}{\numberline {6.1\relax .\enspace }Zjawisko utonięcia gradientu (Gradient Drowning)}{13}{section.6.1}%
-\contentsline {section}{\numberline {6.2\relax .\enspace }Asynchroniczne przeuczenie (Asynchronous Overfitting)}{13}{section.6.2}%
-\contentsline {chapter}{\numberline {7\relax .\enspace }Ewaluacja Rynkowa: Walk-Forward Optimization}{14}{chapter.7}%
-\contentsline {section}{\numberline {7.1\relax .\enspace }Walidacja z oknem rozszerzającym się (Expanding Window)}{14}{section.7.1}%
-\contentsline {section}{\numberline {7.2\relax .\enspace }Wyniki symulacji Out-Of-Sample}{14}{section.7.2}%
-\contentsline {chapter}{\numberline {8\relax .\enspace }Model Hybrydowy i Trening Dwufazowy}{15}{chapter.8}%
-\contentsline {section}{\numberline {8.1\relax .\enspace }Diagnoza utonięcia gradientu (Gradient Drowning)}{15}{section.8.1}%
-\contentsline {section}{\numberline {8.2\relax .\enspace }Diagnoza asynchronicznego przeuczenia (Asynchronous Overfitting)}{15}{section.8.2}%
-\contentsline {chapter}{\numberline {9\relax .\enspace }Ewaluacja Rynkowa: Walk-Forward Optimization}{16}{chapter.9}%
-\contentsline {section}{\numberline {9.1\relax .\enspace }Krocząca walidacja (Expanding Window)}{16}{section.9.1}%
-\contentsline {section}{\numberline {9.2\relax .\enspace }Ostateczne wyniki w symulacji funduszowej}{16}{section.9.2}%
-\contentsline {chapter}{Podsumowanie}{17}{chapter*.5}%
-\contentsline {chapter}{Bibliografia}{18}{chapter*.6}%
-\contentsline {chapter}{Spis rysunk\'ow}{19}{chapter*.7}%
-\contentsline {chapter}{Spis listingów}{20}{chapter*.8}%
+\contentsline {part}{\numberline {I\relax .\enspace }Część teoretyczna}{5}{part.1}%
+\contentsline {chapter}{\numberline {1\relax .\enspace }Zagadnienia teoretyczne}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1\relax .\enspace }Wstęp do rynków finansowych i handlu algorytmicznego}{6}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1\relax .\enspace }Specyfika rynku Forex}{6}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2\relax .\enspace }Analiza techniczna, normalizacja i wskaźniki zmienności}{6}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3\relax .\enspace }Szum rynkowy, etykietowanie danych i eliminacja błędu poznawczego}{7}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2\relax .\enspace }Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}{8}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1\relax .\enspace }Konwolucyjne Sieci Neuronowe (CNN)}{8}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2\relax .\enspace }Ekstrakcja cech i regularyzacja}{8}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3\relax .\enspace }Budowa dedykowanej architektury klasyfikującej wzorce świecowe}{8}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3\relax .\enspace }Analiza szeregów czasowych (Podejście numeryczne)}{8}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1\relax .\enspace }Rekurencyjne Sieci Neuronowe (RNN)}{8}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2\relax .\enspace }Architektura LSTM (Long Short-Term Memory)}{9}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3\relax .\enspace }Mechanizm Uwagi i Normalizacja}{9}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4\relax .\enspace }Fuzja multimodalna i modele hybrydowe}{9}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1\relax .\enspace }Łączenie różnych domen danych (tabelaryczne i obrazowe)}{9}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2\relax .\enspace }Problemy w uczeniu hybrydowym: asynchroniczne przeuczenie i utonięcie gradientu}{9}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3\relax .\enspace }Techniki stabilizacji fuzji: Bottleneck i trening dwufazowy}{9}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5\relax .\enspace }Ewaluacja i optymalizacja systemów transakcyjnych}{10}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1\relax .\enspace }Ograniczenia tradycyjnych metryk klasyfikacyjnych}{10}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2\relax .\enspace }Metodologia testowania historycznego i fizyka brokera ECN}{10}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3\relax .\enspace }Walk-Forward Optimization}{10}{subsection.1.5.3}%
+\contentsline {chapter}{\numberline {2\relax .\enspace }Przegląd literatury i pokrewne badania}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1\relax .\enspace }Ewolucja modelowania szeregów czasowych w finansach}{11}{section.2.1}%
+\contentsline {section}{\numberline {2.2\relax .\enspace }Wizja komputerowa w analizie rynków finansowych}{11}{section.2.2}%
+\contentsline {section}{\numberline {2.3\relax .\enspace }Fuzja multimodalna i rygor metodologiczny}{12}{section.2.3}%
+\contentsline {part}{\numberline {II\relax .\enspace }Część badawcza}{13}{part.2}%
+\contentsline {chapter}{\numberline {3\relax .\enspace }Metodologia, Inżynieria Danych i Model Wizyjny (CNN)}{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1\relax .\enspace }Zarządzanie ryzykiem i symulacja mikrostruktury rynku (Event-Driven)}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.2\relax .\enspace }Pozyskiwanie danych: Koszyk Walutowy G10 i Uczenie Transferowe}{15}{section.3.2}%
+\contentsline {section}{\numberline {3.3\relax .\enspace }Inżynieria cech i reprezentacje wielomodalne}{16}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1\relax .\enspace }Reprezentacja wizualna: Wielopanelowy wykres świecowy (224$\times $224 px)}{16}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2\relax .\enspace }Reprezentacja tabelaryczna: Znormalizowany tensor cech ($20 \times 11$)}{18}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3\relax .\enspace }Etykietowanie metodą potrójnej bariery (Triple-Barrier Method)}{18}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4\relax .\enspace }Architektura Modelu Wizyjnego CustomCandlestickCNN}{20}{section.3.4}%
+\contentsline {chapter}{\numberline {4\relax .\enspace }Model Numeryczny (LSTM)}{22}{chapter.4}%
+\contentsline {section}{\numberline {4.1\relax .\enspace }Architektura BiLSTM z Mechanizmem Uwagi (Attention Mechanism)}{22}{section.4.1}%
+\contentsline {chapter}{\numberline {5\relax .\enspace }Model Hybrydowy i Fuzja Multimodalna}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1\relax .\enspace }Architektura Fuzji Późnej (Late Fusion)}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2\relax .\enspace }Zjawisko utonięcia gradientu (Gradient Drowning) i CNN Bottleneck}{25}{section.5.2}%
+\contentsline {section}{\numberline {5.3\relax .\enspace }Asynchroniczne przeuczenie i Trening Dwufazowy (Two-Step Training)}{27}{section.5.3}%
+\contentsline {section}{\numberline {5.4\relax .\enspace }Funkcja straty: Focal Loss ważona stopą zwrotu}{27}{section.5.4}%
+\contentsline {chapter}{\numberline {6\relax .\enspace }Ewaluacja Rynkowa i Badanie Ablacyjne (Walk-Forward Optimization)}{29}{chapter.6}%
+\contentsline {section}{\numberline {6.1\relax .\enspace }Metodologia Kroczącej Walidacji Walk-Forward (Expanding Window)}{29}{section.6.1}%
+\contentsline {section}{\numberline {6.2\relax .\enspace }Wyniki symulacji funduszowej na parze EUR/USD}{30}{section.6.2}%
+\contentsline {section}{\numberline {6.3\relax .\enspace }Badanie Ablacyjne (Ablation Study) i Weryfikacja Hipotezy}{30}{section.6.3}%
+\contentsline {section}{\numberline {6.4\relax .\enspace }Interpretacja Wyników i Wnioski Jakościowe}{31}{section.6.4}%
+\contentsline {chapter}{Podsumowanie i wnioski końcowe}{33}{chapter*.5}%
+\contentsline {section}{Podsumowanie zrealizowanych zadań}{33}{section*.6}%
+\contentsline {section}{Najistotniejsze wnioski naukowe}{34}{section*.7}%
+\contentsline {section}{Rekomendacje i kierunki dalszych badań}{34}{section*.8}%
+\contentsline {chapter}{Bibliografia}{36}{chapter*.9}%
+\contentsline {chapter}{Spis rysunk\'ow}{38}{chapter*.10}%
+\contentsline {chapter}{Spis tabel}{39}{chapter*.11}%

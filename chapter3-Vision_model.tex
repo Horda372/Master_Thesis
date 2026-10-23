@@ -1,27 +1,256 @@
 \part{Część badawcza}
 
-\chapter{Metodologia i inżynieria danych}
+\chapter{Metodologia, Inżynieria Danych i Model Wizyjny (CNN)}
 
-W części badawczej pracy przedstawiono proces budowy, optymalizacji oraz ewaluacji systemu transakcyjnego. Skupiono się na weryfikacji skuteczności predykcyjnej w środowisku symulującym rzeczywiste warunki rynkowe.
+W części badawczej pracy przedstawiono całościowy proces pozyskiwania danych, inżynierii cech, konstrukcji reprezentacji wielomodalnych oraz rygorystycznej ewaluacji systemów transakcyjnych w środowisku symulującym warunki rzeczywistego brokera ECN.
 
-\section{Zarządzanie ryzykiem i ewaluacja finansowa}
+\section{Zarządzanie ryzykiem i symulacja mikrostruktury rynku (Event-Driven)}
 
-Ocenę skuteczności modeli oparto na wynikach wirtualnego portfela inwestycyjnego. Zastosowano mechanizm zarządzania ryzykiem \textbf{Fixed Fractional Risk}, w którym system alokował stałe 2\% całkowitego kapitału na pojedynczą transakcję. Dodatkowo wdrożono blokadę nakładania się pozycji (\textit{Concurrency Cooldown}) wynoszącą 20 dni. Jej celem było zapobieganie nadmiernej ekspozycji na jednym instrumencie finansowym, co odpowiada ograniczeniom depozytu zabezpieczającego (margin). W symulacji uwzględniono również standardowe koszty transakcyjne (spread), co pozwala na bardziej obiektywną ocenę systemu.
+Tradycyjne modele ekonometryczne często stosują nierealistyczne założenia dotyczące natychmiastowego księgowania zysków czy braku kosztów transakcyjnych. W celu uzyskania wiarygodnych wyników o wysokiej wartości aplikacyjnej w pracy zaimplementowano w pełni zdarzeniowy silnik symulacji giełdowej (\textit{Event-Driven Backtester}) uwzględniający kluczowe elementy mikrostruktury rynku oraz zasady zarządzania kapitałem~\cite{lopezdeprado2018}:
+\begin{enumerate}
+    \item \textbf{Zarządzanie kapitałem (Fixed Fractional Risk):} Zastosowano podejście ułamkowego ryzyka portfela, alokując stałe 2\% bieżącego kapitału na pojedynczą transakcję. Wielkość pozycji ($Position\_Size$) wyznaczano na podstawie odległości do zlecenia Stop Loss:
+    \begin{equation}
+        Position\_Size = \frac{Capital \times Risk\_Pct}{SL\_Distance}
+    \end{equation}
+    Dla pary EUR/USD przyjęto ustandaryzowany dystans Stop Loss równy 1\% ceny (co odpowiada przeciętnej 14-dniowej zmienności ATR dla tego instrumentu), co przy ryzyku 2\% kapitału ustala bazową ekspozycję rynkową na poziomie dwukrotności dostępnych środków.
+    \item \textbf{Fizyka depozytu zabezpieczającego (Free Margin Constraint):} Przyjęto standardową dla rynku walutowego dźwignię 1:50, co wymusza zamrożenie 2\% wartości nominalnej pozycji jako depozytu (\textit{Margin}). Wprowadzono twardą regułę bezpieczeństwa: jeśli suma zablokowanego depozytu we wszystkich otwartych transakcjach przekracza 80\% dostępnego kapitału, kolejne sygnały kupna są bezwzględnie odrzucane z powodu braku wolnych środków (\textit{Free Margin}).
+    \item \textbf{Spread Bid-Ask:} Symulacja wymusza realizację zleceń po gorszej cenie rynkowej. Otwarcie pozycji następuje po cenie Ask ($P_{\text{entry}} = P_{\text{close}} + \text{Spread}$), gdzie wielkość spreadu przyjęto na poziomie 1,5 pipsa ($0{,}00015$), co odsuwa poziom Take Profit i przybliża Stop Loss.
+    \item \textbf{Koszty przetrzymania pozycji (Rollover Swap):} Zgodnie z realiami międzybankowymi za każdy dzień przetrzymania pozycji przez noc naliczano ujemne punkty swapowe w wysokości 0,005\% dziennie, pomniejszając ostateczny zwrot netto z transakcji.
+    \item \textbf{Prowizja instytucjonalna:} Przy każdej transakcji naliczana była prowizja maklerska w wysokości 0,007\% wartości obrotu.
+    \item \textbf{Realistyczny wektor czasu:} Zysk lub strata z transakcji trafia na saldo rachunku dopiero w dniu faktycznego wyjścia z pozycji (dotknięcie bariery TP, SL lub timeout), co całkowicie eliminuje błąd natychmiastowego reinwestowania niezrealizowanych zysków.
+\end{enumerate}
 
-\section{Pozyskiwanie danych i globalna standaryzacja (Z-Score)}
+\section{Pozyskiwanie danych: Koszyk Walutowy G10 i Uczenie Transferowe}
 
-Wykorzystano historyczne notowania dzienne z okresu 10 lat. Szeregi czasowe podzielono na przesuwające się, 20-dniowe okna. 
+Głębokie sieci konwolucyjne przetwarzające obrazy wymagają dziesiątek tysięcy próbek, aby uniknąć przeuczenia i posiąść zdolność generalizacji formacji geometrycznych. Pojedyncza para walutowa na interwale dziennym (1D) w okresie 10 lat dostarcza jedynie około 2\,500 świec, co stanowi zbyt mały zbiór dla sieci o dziesiątkach tysięcy parametrów.
 
-Początkowo testowano lokalną normalizację Min-Max. Została ona jednak zastąpiona, ponieważ skalowanie każdego okna do przedziału [0, 1] powodowało utratę informacji o wartości bezwzględnej zmienności rynkowej (np. zacieranie różnic między okresami wysokiej zmienności a konsolidacją). Z tego powodu wdrożono \textbf{globalną standaryzację Z-Score} dla danych numerycznych. Ponadto wektor wejściowy rozszerzono o wskaźnik \textit{Average True Range (ATR)}, co dostarczyło modelowi informacji o rynkowej amplitudzie.
+Aby zapobiec problemowi deficytu danych treningowych, w pracy zastosowano podejście uczenia transferowego pomiędzy aktywami (\textit{Cross-Asset Transfer Learning}). Do budowy głównego korpusu wiedzy wykorzystano reprezentatywny koszyk 10 najbardziej płynnych par walutowych świata, sklasyfikowanych przez Bank Rozrachunków Międzynarodowych (\textbf{BIS}, ang. \textit{Bank for International Settlements})~\cite{bis2022survey} jako tzw. \textbf{G10 Currency Universe}:
+\begin{itemize}
+    \item 7 par głównych (\textit{The Majors}): EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD.
+    \item 3 najpłynniejsze pary krzyżowe (\textit{Top Minor Crosses}): EUR/GBP, EUR/JPY, GBP/JPY.
+\end{itemize}
 
-Na podstawie tak przygotowanych danych dla każdego okna generowano również reprezentację graficzną – wykres świecowy na jednolitym tle, bez uwzględniania osi numerycznych.
+Szczegółową charakterystykę instrumentów wchodzących w skład koszyka badawczego oraz strukturę wygenerowanych próbek zestawiono w Tabeli~\ref{tab:g10_universe_stats}.
 
-\chapter{Model Wizyjny (CNN)}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Para Walutowa} & \textbf{Typ Instrumentu} & \textbf{Udział BIS 2022} & \textbf{Średni Spread} & \textbf{Liczba Okien (20D)} & \textbf{Próbki Zyskowne (TP: 1)} \\
+\midrule
+EUR/USD & Główna (\textit{Major})  & 22,7\% & 1,5 pips & 2\,542 & 802 (31,55\%) \\
+USD/JPY & Główna (\textit{Major})  & 13,5\% & 1,5 pips & 2\,542 & 902 (35,48\%) \\
+GBP/USD & Główna (\textit{Major})  & 9,5\%  & 1,8 pips & 2\,542 & 795 (31,27\%) \\
+AUD/USD & Główna (\textit{Major})  & 6,4\%  & 1,8 pips & 2\,542 & 781 (30,72\%) \\
+USD/CAD & Główna (\textit{Major})  & 5,5\%  & 2,0 pips & 2\,542 & 886 (34,85\%) \\
+USD/CHF & Główna (\textit{Major})  & 3,9\%  & 1,8 pips & 2\,542 & 762 (29,98\%) \\
+NZD/USD & Główna (\textit{Major})  & 1,7\%  & 2,2 pips & 2\,542 & 809 (31,83\%) \\
+EUR/GBP & Krzyżowa (\textit{Cross})& 2,0\%  & 1,8 pips & 2\,543 & 775 (30,48\%) \\
+EUR/JPY & Krzyżowa (\textit{Cross})& 1,9\%  & 2,0 pips & 2\,543 & 836 (32,87\%) \\
+GBP/JPY & Krzyżowa (\textit{Cross})& 1,4\%  & 2,2 pips & 2\,543 & 829 (32,60\%) \\
+\midrule
+\textbf{Łącznie (Korpus G10)} & -- & \textbf{68,5\%} & -- & \textbf{25\,423} & \textbf{8\,177 (32,16\%)} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Struktura koszyka badawczego G10 Currency Universe oraz rozkład klas w wygenerowanym korpusie}
+\label{tab:g10_universe_stats}
+\end{table}
 
-Pierwszym etapem prac było wyizolowanie architektury odpowiedzialnej za przetwarzanie obrazu.
+Surowe notowania dzienne w formacie OHLCV (Open, High, Low, Close, Volume) pozyskano za pomocą interfejsu API Yahoo Finance (biblioteka \textit{yfinance}) dla 10-letniego okresu od 2016 do 2026 roku. Dane ujednolicono do strefy czasowej UTC, a luki wynikające ze świąt bankowych oraz weekendów oczyszczono z wartości pustych (\textit{NaN}).
 
-\section{Architektura Custom CNN}
+Z metodycznego punktu widzenia istotne znaczenie miała właściwa sekwencja obliczeń: wskaźniki analizy technicznej (SMA-10, SMA-20, RSI-14, MACD, ATR-14) wyznaczono na pełnych, ciągłych szeregach czasowych przed etapem podziału na okna. Pozwoliło to wyeliminować zjawisko braku danych początkowych (\textit{cold-start}) dla oscylatorów o długich oknach rozbiegowych. Po usunięciu początkowych wierszy rozbiegowych szeregi pocięto z jednodniowym krokiem przesunięcia (\textit{stride} = 1) na 20-dniowe okna obserwacji, uzyskując łącznie spójną bazę \textbf{25\,423 próbek dziennych}. Taki dobór danych umożliwił modelowi wizyjnemu poznanie uniwersalnej geometrii świecowej w zróżnicowanych reżimach rynkowych (trendy, kryzysy, konsolidacje). Następnie ostateczną weryfikację rynkową przeprowadzono wyłącznie na danych niewidzianych (\textit{Out-Of-Sample}) dla głównej pary walutowej \textbf{EUR/USD}.
 
-Zdecydowano się na zaprojektowanie dedykowanej architektury \textbf{CustomCandlestickCNN} zamiast stosowania gotowych modeli głębokich (np. ResNet-18). Architektury oparte na transfer learningu, wyuczone na standardowych zbiorach obrazów (np. ImageNet), posiadają złożone filtry do detekcji cech świata rzeczywistego. W przypadku wykresów świecowych, które są obrazami abstrakcyjnymi i geometrycznymi, stosowanie tak głębokich sieci generowało nadmiarowy narzut obliczeniowy oraz prowadziło do zjawiska przeuczenia (overfitting).
+\section{Inżynieria cech i reprezentacje wielomodalne}
 
-Zaimplementowano sieć składającą się z 4 warstw konwolucyjnych (16, 32, 64 i 128 kanałów), przedzielonych operacją \textit{MaxPooling} oraz normalizacją partii (\textit{Batch Normalization}). Struktura ta wyodrębniła 25 088 cech z każdego obrazu wejściowego. Dodatkowo zastosowano warstwę \textit{Dropout} (p=0.4) jako mechanizm regularyzacji, co zapobiegło dopasowywaniu wag do pustych przestrzeni na wykresie.
+Dla każdego 20-dniowego okna obserwacji (\textit{Sliding Window}) wygenerowano równolegle dwie komplementarne reprezentacje wejściowe dopasowane do specyfiki modułów uczących:
+
+\subsection{Reprezentacja wizualna: Wielopanelowy wykres świecowy \texorpdfstring{(224$\times$224 px)}{(224x224 px)}}
+Wykresy generowano w trybie bezinterfejsowym (ang. \textit{headless}) za pomocą biblioteki \textit{mplfinance} na jednolitym, czarnym tle. Zgodnie z założeniami metodycznymi zrezygnowano z renderowania jakichkolwiek osi współrzędnych, siatek podziału oraz etykiet tekstowych (\textit{axisoff = True}), eliminując ryzyko dopasowania wag filtrów splotowych do artefaktów numerycznych. Każdy obraz podzielono na 4 wyspecjalizowane panele w proporcjach wysokości $4:1:1:1$:
+\begin{enumerate}
+    \item \textbf{Panel główny (Panel 0, udział wysokości: 4/7):} Świece japońskie (zielone dla świec wzrostowych, czerwone dla spadkowych) oraz wygładzone linie średnich kroczących SMA-10 i SMA-20. Wartości cenowe w oknie poddano lokalnej normalizacji Min-Max do przedziału $[0, 1]$:
+    \begin{equation}
+        p_{\text{norm}, t} = \frac{p_t - \min_{k \in W}(\text{Low}_k)}{\max_{k \in W}(\text{High}_k) - \min_{k \in W}(\text{Low}_k)}
+    \end{equation}
+    dla $p_t \in \{\text{Open}_t, \text{High}_t, \text{Low}_t, \text{Close}_t, \text{SMA10}_t, \text{SMA20}_t\}$. Dzięki wspólnemu skalowaniu minimum i maksimum okna zachowano autentyczne proporcje korpusów i cieni świec oraz ich wzajemne relacje do średnich.
+    \item \textbf{Panel wolumenu (Panel 1, udział wysokości: 1/7):} Wstęgi słupkowe wolumenu znormalizowane względem skrajnych wartości wolumenu w oknie: $V_{\text{norm}, t} = (V_t - V_{\min}) / (V_{\max} - V_{\min})$.
+    \item \textbf{Panel oscylatora RSI (Panel 2, udział wysokości: 1/7):} 14-okresowy wskaźnik Relative Strength Index (żółta linia ciągła) przeskalowany liniowo do $[0, 1]$ jako $\text{RSI}_t / 100$.
+    \item \textbf{Panel wskaźnika MACD (Panel 3, udział wysokości: 1/7):} Linia wskaźnika MACD (różnica EMA-12 i EMA-26, kolor cyjan) oraz linia sygnałowa (9-okresowa EMA z MACD, kolor magenta), przeskalowane wspólnym zakresem Min-Max do przedziału $[0, 1]$.
+\end{enumerate}
+
+Wykresy zapisywano jako bezstratne pliki graficzne PNG, a na etapie ładowania danych przez klasę \texttt{CandlestickDataset} poddawano je deterministycznemu potokowi transformacji w bibliotece \textit{torchvision}:
+\begin{enumerate}
+    \item \textbf{Konwersja RGB:} Plik graficzny wczytywano za pomocą biblioteki PIL i rzutowano na 3-kanałową przestrzeń barwną (\texttt{convert("RGB")}).
+    \item \textbf{Skalowanie wymiarów:} Operacja \texttt{transforms.Resize((224, 224))} sprowadzała siatkę pikseli do docelowego formatu wejściowego sieci splotowej.
+    \item \textbf{Normalizacja kanałowa:} Wartości pikseli konwertowano do tensora zmiennoprzecinkowego (\texttt{transforms.ToTensor()}) w zakresie $[0, 1]$, a następnie standaryzowano kanałowo:
+    \begin{equation}
+        x_{\text{norm}} = \frac{x - \mu_{\text{channel}}}{\sigma_{\text{channel}}}
+    \end{equation}
+    z parametrami $\mu = [0{,}485, 0{,}456, 0{,}406]$ oraz $\sigma = [0{,}229, 0{,}224, 0{,}225]$, co zapewnia stabilność propagacji gradientu w początkowych filtrach splotowych \texttt{Conv2d(3, 16)}.
+\end{enumerate}
+
+\paragraph{Świadome wykluczenie augmentacji geometrycznej}
+W klasycznych zagadnieniach widzenia komputerowego (np. klasyfikacji obiektów świata rzeczywistego) powszechnym standardem jest augmentacja zbioru treningowego poprzez losowe transformacje afiniczne (\textit{Data Augmentation}), takie jak odbicia lustrzane (\textit{Horizontal Flip}), losowe obroty (\textit{Rotation}) czy przycinanie (\textit{Random Crop}). W analizie wykresów finansowych zastosowanie takich heurystyk stanowi błąd metodyczny, ponieważ odbicie lustrzane w osi poziomej odwraca relacje przyczynowo-skutkowe w czasie, natomiast transformacje w osi pionowej zniekształcają kierunek trendu oraz relacje popytu i podaży. Z tego względu zrezygnowano ze sztucznej augmentacji geometrycznej, zachowując nienaruszoną strukturę danych rynkowych. Przykładową wygenerowaną próbkę wielopanelową przedstawiono na Rysunku~\ref{fig:multipanel_sample}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{img/EURUSD_1d_w20_01460.png}
+\caption{Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary EUR/USD: panel świec z nałożonymi SMA-10 i SMA-20, panel wolumenu, panel oscylatora RSI-14 oraz panel oscylatora MACD}
+\label{fig:multipanel_sample}
+\end{figure}
+
+\subsection{Reprezentacja tabelaryczna: Znormalizowany tensor cech \texorpdfstring{($20 \times 11$)}{(20x11)}}
+Równolegle dla modułu rekurencyjnego przygotowano dwuwymiarowy tensor numeryczny o wymiarach 20 kroków czasowych na 11 cech technicznych. Zastosowano lokalną standaryzację statystyczną w oknie 20-dniowym względem średniej $\mu_{\text{Close}}$ i odchylenia standardowego $\sigma_{\text{Close}}$ ceny zamknięcia:
+\begin{itemize}
+    \item \textbf{Ceny i średnie kroczące (6 cech):} Standaryzowane względem rozkładu ceny zamknięcia w oknie:
+    \begin{equation}
+        x_{\text{price}, t} = \frac{p_t - \mu_{\text{Close}}}{\sigma_{\text{Close}} + \epsilon}
+    \end{equation}
+    dla $p \in \{\text{Open}, \text{High}, \text{Low}, \text{Close}, \text{SMA}_{10}, \text{SMA}_{20}\}$.
+    \item \textbf{Wolumen transakcyjny (1 cecha):} Standaryzowany średnią i odchyleniem wolumenu: $V_{\text{norm}, t} = (V_t - \mu_V) / (\sigma_V + \epsilon)$.
+    \item \textbf{Oscylator RSI (1 cecha):} Znormalizowany liniowo: $\text{RSI}_{\text{norm}, t} = \text{RSI}_t / 100$.
+    \item \textbf{Dynamika MACD (2 cechy):} Skalowane odchyleniem cenowym okna: $\text{MACD}_t / \sigma_{\text{Close}}$ oraz $\text{Signal}_t / \sigma_{\text{Close}}$.
+    \item \textbf{Zmienność względna ATR (1 cecha):} Udział procentowy zmienności True Range względem średniej ceny: $\text{ATR}_t / \mu_{\text{Close}}$.
+\end{itemize}
+
+\subsection{Etykietowanie metodą potrójnej bariery (Triple-Barrier Method)}
+
+Do każdego 20-dniowego okna przypisano etykietę decyzyjną w oparciu o metodę potrójnej bariery (\textit{Triple-Barrier Method}) zaproponowaną przez Lopeza de Prado~\cite{lopezdeprado2018}, skorelowaną ze wskaźnikiem zmienności \textbf{ATR (Average True Range)} o okresie 14 dni~\cite{wilder1978} wyznaczonym na ostatniej świecy okna ($P_{\text{close}}$):
+\begin{itemize}
+    \item \textbf{Bariera Take Profit (klasa 1: Buy):} Wybicie w przód poziomu $P_{\text{close}} + 2{,}0 \times \text{ATR}$ przed dotknięciem bariery Stop Loss w horyzoncie 20 dni.
+    \item \textbf{Bariera Stop Loss (klasa 0: No-Buy):} Dotknięcie poziomu $P_{\text{close}} - 1{,}0 \times \text{ATR}$ przed zrealizowaniem zysku lub upływ maksymalnego horyzontu 20 dni giełdowych (\textit{timeout}).
+    \item \textbf{Eliminacja Intrabar Ambiguity:} W przypadku wystąpienia świecy o wysokiej zmienności, której cienie w tym samym dniu naruszyły zarówno poziom TP, jak i SL, transakcja była traktowana konserwatywnie jako Stop Loss, co zabezpieczyło zbiór przed błędem zaglądania w przyszłość.
+\end{itemize}
+W całym korpusie 25\,423 próbek uzyskano 8\,177 próbek klasy pozytywnej (32,16\%) oraz 17\,246 próbek klasy negatywnej (67,84\%), co wiernie odzwierciedla naturalną rynkową dysproporcję pomiędzy rzadkimi impulsami silnego trendu a fazami konsolidacji.
+
+Całościowy przepływ danych w potoku przetwarzania, od surowych notowań do zsynchronizowanych par modalności, przedstawiono na Rysunku~\ref{fig:data_pipeline_flowchart}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=0.9cm and 1.2cm,
+    font=\small,
+    box/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners, align=center, inner sep=6pt},
+    splitbox/.style={draw=teal!80!black, fill=teal!5, thick, rounded corners, align=center, inner sep=6pt},
+    labelbox/.style={draw=purple!80!black, fill=purple!5, thick, rounded corners, align=center, inner sep=6pt},
+    outbox/.style={draw=black, fill=gray!10, thick, rounded corners, align=center, inner sep=6pt}
+]
+    % Pipeline Nodes
+    \node[box] (raw) {\textbf{Surowe Notowania OHLCV (2016--2026)}\\Koszyk 10 par G10 (Yahoo Finance API, interwał 1D)};
+    \node[box, below=of raw] (ind) {\textbf{Ciągłe Wskaźniki Techniczne}\\SMA-10, SMA-20, RSI-14, MACD (12, 26, 9), ATR-14\\(\textit{Eliminacja zjawiska cold-start})};
+    \node[box, below=of ind] (seg) {\textbf{Segmentacja w Oknach Przesuwnych}\\Długość okna: $W = 20$ dni, krok: $\text{stride} = 1$ dzień};
+    
+    % Branches
+    \node[splitbox, below left=1.2cm and 0.2cm of seg, text width=5.6cm] (vis) {
+        \textbf{Ścieżka Wizyjna (Wykresy 2D)}\\
+        \vspace{2pt}
+        \footnotesize
+        $\bullet$ Silnik \textit{mplfinance} (tryb headless)\\
+        $\bullet$ 4 panele: Świece+SMA, Vol, RSI, MACD\\
+        $\bullet$ Wyłączenie osi i siatek (\textit{axisoff})\\
+        $\bullet$ Skalowanie Min-Max do $[0, 1]$\\
+        $\bullet$ Format wyjściowy: Tensor $3 \times 224 \times 224$
+    };
+    
+    \node[splitbox, below right=1.2cm and 0.2cm of seg, text width=5.6cm] (num) {
+        \textbf{Ścieżka Numeryczna (Tabele 1D)}\\
+        \vspace{2pt}
+        \footnotesize
+        $\bullet$ Wektor 11 cech technicznych\\
+        $\bullet$ Lokalna standaryzacja Z-Score cen i wolumenu\\
+        $\bullet$ Normalizacja liniowa RSI ($/ 100$)\\
+        $\bullet$ Zmienność względna $\text{ATR} / \mu_{\text{Close}}$\\
+        $\bullet$ Format wyjściowy: Tensor $20 \times 11$
+    };
+    
+    % Labeling and Output
+    \node[labelbox, below=3.6cm of seg, text width=8.5cm] (lab) {
+        \textbf{Etykietowanie: Potrójna Bariera (Triple-Barrier Method)}\\
+        Take Profit: $+2{,}0 \times \text{ATR}$ $\rightarrow$ Klasa 1 (Buy) | Stop Loss: $-1{,}0 \times \text{ATR}$ lub timeout $\rightarrow$ Klasa 0
+    };
+    
+    \node[outbox, below=of lab] (out) {\textbf{Zunifikowana Baza Danych: 25\,423 Próbek}\\Każda próbka: $\langle \text{Obraz } (3 \times 224 \times 224), \; \text{Tensor } (20 \times 11), \; \text{Etykieta } y \in \{0, 1\} \rangle$};
+
+    % Arrows
+    \draw[->, thick] (raw) -- (ind);
+    \draw[->, thick] (ind) -- (seg);
+    \draw[->, thick] (seg) -| (vis);
+    \draw[->, thick] (seg) -| (num);
+    \draw[->, thick] (vis) |- (lab);
+    \draw[->, thick] (num) |- (lab);
+    \draw[->, thick] (lab) -- (out);
+
+\end{tikzpicture}%
+}
+\caption{Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych}
+\label{fig:data_pipeline_flowchart}
+\end{figure}
+
+\section{Architektura Modelu Wizyjnego CustomCandlestickCNN}
+
+Pierwszym modułem bazowym w systemie multimodalnym jest sieć odpowiedzialna za przetwarzanie graficznych reprezentacji rynku. Zaprojektowano dedykowaną architekturę \textbf{Custom\-Candle\-stick\-CNN} zamiast stosowania gotowych architektur ogólnego przeznaczenia, takich jak ResNet-18~\cite{he2016resnet}. Modele trenowane na zbiorze ImageNet posiadają miliony wag wyspecjalizowanych w detekcji faktur świata organicznego (np. sierść, liście). Wykresy giełdowe są natomiast syntetycznymi obrazami geometrycznymi o wysokim stopniu regularności, gdzie nadmiernie sparametryzowane sieci prowadzą do szybkiego przeuczenia na jednolitym tle.
+
+Zaimplementowana sieć składa się z 4 bloków splotowych:
+\begin{itemize}
+    \item \textbf{Blok 1:} Conv2d ($3 \rightarrow 16$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+    \item \textbf{Blok 2:} Conv2d ($16 \rightarrow 32$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+    \item \textbf{Blok 3:} Conv2d ($32 \rightarrow 64$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+    \item \textbf{Blok 4:} Conv2d ($64 \rightarrow 128$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+\end{itemize}
+
+Wyjście z ostatniej warstwy splotowej jest spłaszczane do wektora o rozmiarze \textbf{25\,088 cech przestrzennych} ($128 \times 14 \times 14$). W wariancie klasyfikacyjnym wektor ten trafia do warstwy liniowej o 64 neuronach, regularyzowanej warstwą Dropout ($p=0{,}3$), a następnie do wyjściowej warstwy decyzyjnej z aktywacją Softmax.
+
+Szczegółową strukturę warstw, wymiary tensorów pośrednich oraz liczbę parametrów uczonych modelu \textbf{CustomCandlestickCNN} przedstawiono w Tabeli~\ref{tab:cnn_architecture_topology}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccc}
+\toprule
+\textbf{Blok / Warstwa} & \textbf{Operacje i Parametry Warstwy} & \textbf{Wymiar Wejściowy} & \textbf{Wymiar Wyjściowy} & \textbf{Liczba Parametrów} \\
+\midrule
+Wejście & Tensor obrazu RGB & -- & $3 \times 224 \times 224$ & 0 \\
+\midrule
+\multirow{4}{*}{\textbf{Blok Splotowy 1}} & Conv2d ($3 \rightarrow 16$, jądro $3\times3$, pad 1) & $3 \times 224 \times 224$ & $16 \times 224 \times 224$ & 448 \\
+                                         & BatchNorm2d(16) & $16 \times 224 \times 224$ & $16 \times 224 \times 224$ & 32 \\
+                                         & Aktywacja ReLU & $16 \times 224 \times 224$ & $16 \times 224 \times 224$ & 0 \\
+                                         & MaxPool2d (okno $2\times2$, krok 2) & $16 \times 224 \times 224$ & $16 \times 112 \times 112$ & 0 \\
+\midrule
+\multirow{4}{*}{\textbf{Blok Splotowy 2}} & Conv2d ($16 \rightarrow 32$, jądro $3\times3$, pad 1) & $16 \times 112 \times 112$ & $32 \times 112 \times 112$ & 4\,640 \\
+                                         & BatchNorm2d(32) & $32 \times 112 \times 112$ & $32 \times 112 \times 112$ & 64 \\
+                                         & Aktywacja ReLU & $32 \times 112 \times 112$ & $32 \times 112 \times 112$ & 0 \\
+                                         & MaxPool2d (okno $2\times2$, krok 2) & $32 \times 112 \times 112$ & $32 \times 56 \times 56$ & 0 \\
+\midrule
+\multirow{4}{*}{\textbf{Blok Splotowy 3}} & Conv2d ($32 \rightarrow 64$, jądro $3\times3$, pad 1) & $32 \times 56 \times 56$ & $64 \times 56 \times 56$ & 18\,496 \\
+                                         & BatchNorm2d(64) & $64 \times 56 \times 56$ & $64 \times 56 \times 56$ & 128 \\
+                                         & Aktywacja ReLU & $64 \times 56 \times 56$ & $64 \times 56 \times 56$ & 0 \\
+                                         & MaxPool2d (okno $2\times2$, krok 2) & $64 \times 56 \times 56$ & $64 \times 28 \times 28$ & 0 \\
+\midrule
+\multirow{4}{*}{\textbf{Blok Splotowy 4}} & Conv2d ($64 \rightarrow 128$, jądro $3\times3$, pad 1) & $64 \times 28 \times 28$ & $128 \times 28 \times 28$ & 73\,856 \\
+                                         & BatchNorm2d(128) & $128 \times 28 \times 28$ & $128 \times 28 \times 28$ & 256 \\
+                                         & Aktywacja ReLU & $128 \times 28 \times 28$ & $128 \times 28 \times 28$ & 0 \\
+                                         & MaxPool2d (okno $2\times2$, krok 2) & $128 \times 28 \times 28$ & $128 \times 14 \times 14$ & 0 \\
+\midrule
+\textbf{Spłaszczenie} & Flatten ($128 \times 14 \times 14$) & $128 \times 14 \times 14$ & 25\,088 & 0 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Suma Szkieletu Splotowego (Ekstrakcja Cech)}} & \multicolumn{2}{c}{\textbf{Wyjście cech: 25\,088}} & \textbf{97\,920} \\
+\midrule
+\multirow{4}{*}{\textbf{Głowica Klasyfikacyjna}} & Linear ($25\,088 \rightarrow 64$) + ReLU & 25\,088 & 64 & 1\,605\,696 \\
+                                                & Dropout ($p = 0{,}3$) & 64 & 64 & 0 \\
+                                                & Linear ($64 \rightarrow 2$) & 64 & 2 & 130 \\
+                                                & Softmax & 2 & 2 & 0 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Łącznie Model CustomCandlestickCNN}} & \multicolumn{2}{c}{\textbf{Klasyfikacja binarna}} & \textbf{1\,703\,746} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Topologia warstw, wymiary tensorów i parametryzacja modelu CustomCandlestickCNN}
+\label{tab:cnn_architecture_topology}
+\end{table}

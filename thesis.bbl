@@ -1,3 +1,102 @@
-\begin{thebibliography}{}
+\begin{thebibliography}{10}
+
+\bibitem{bis2022survey}
+{Bank for International Settlements}.
+\newblock Triennial central bank survey: Otc foreign exchange turnover in april
+  2022.
+\newblock Technical report, Bank for International Settlements, Basel,
+  Switzerland, October 2022.
+
+\bibitem{pardo2008wfo}
+Robert Pardo.
+\newblock {\em The Evaluation and Optimization of Trading Strategies}.
+\newblock John Wiley \& Sons, Hoboken, New Jersey, 2nd edition, 2008.
+
+\bibitem{lopezdeprado2018}
+Marcos~Lopez de~Prado.
+\newblock {\em Advances in Financial Machine Learning}.
+\newblock John Wiley \& Sons, Hoboken, New Jersey, 2018.
+
+\bibitem{murphy1999technical}
+John~J. Murphy.
+\newblock {\em Technical Analysis of the Financial Markets: A Comprehensive
+  Guide to Trading Methods and Applications}.
+\newblock New York Institute of Finance, New York, 1999.
+
+\bibitem{wilder1978}
+J.~Welles Wilder.
+\newblock {\em New Concepts in Technical Trading Systems}.
+\newblock Trend Research, Greensboro, North Carolina, 1978.
+
+\bibitem{sezer2020survey}
+Omer~Berat Sezer, Mehmet~Ugur Gudelek, and Ahmet~Murat Ozbayoglu.
+\newblock Financial time series forecasting with deep learning: A systematic
+  literature review: 2005--2019.
+\newblock {\em Applied Soft Computing}, 90:106181, 2020.
+
+\bibitem{steinbacher2021}
+Matej Steinbacher.
+\newblock Predicting stock price movement as an image classification problem.
+\newblock {\em Expert Systems with Applications}, 186:115783, 2021.
+
+\bibitem{he2016resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In {\em IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, pages 770--778, 2016.
+
+\bibitem{hochreiter1997lstm}
+Sepp Hochreiter and J{\"u}rgen Schmidhuber.
+\newblock Long short-term memory.
+\newblock {\em Neural Computation}, 9(8):1735--1780, 1997.
+
+\bibitem{schuster1997bilstm}
+Mike Schuster and Kuldip~K. Paliwal.
+\newblock Bidirectional recurrent neural networks.
+\newblock {\em IEEE Transactions on Signal Processing}, 45(11):2673--2681,
+  1997.
+
+\bibitem{bahdanau2014attention}
+Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.
+\newblock Neural machine translation by jointly learning to align and
+  translate.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2015.
+
+\bibitem{ba2016layernorm}
+Jimmy~Lei Ba, Jamie~Ryan Kiros, and Geoffrey~E. Hinton.
+\newblock Layer normalization.
+\newblock {\em arXiv preprint arXiv:1607.06450}, 2016.
+
+\bibitem{baltrusaitis2018multimodal}
+Tadas Baltru{\v{s}}aitis, Chaitanya Ahuja, and Louis-Philippe Morency.
+\newblock Multimodal machine learning: A survey and taxonomy.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  41(2):423--443, 2018.
+
+\bibitem{lin2017focalloss}
+Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
+\newblock Focal loss for dense object detection.
+\newblock In {\em IEEE International Conference on Computer Vision (ICCV)},
+  pages 2980--2988, 2017.
+
+\bibitem{duong2021candlestick}
+Thanh~Nam Duong, Van~Huan Nguyen, and Van~Hau Pham.
+\newblock Investigating market strength prediction with cnns on candlestick
+  chart images.
+\newblock In {\em Proceedings of the International Conference on Advances in
+  Information Technology}, pages 112--119, 2021.
+
+\bibitem{liu2022cvtrading}
+Jung-Hua Liu.
+\newblock Computer vision for cryptocurrency trading: Chart analysis,
+  sentiment, and anomaly detection.
+\newblock {\em IEEE Access}, 10:65241--65255, 2022.
+
+\bibitem{lee2023diffusion}
+Taegyeong Lee, Donghee Choi, and Minho Lee.
+\newblock Exploring diffusion models for generative forecasting of financial
+  charts.
+\newblock {\em Quantitative Finance and Economics}, 7(4):540--562, 2023.
 
 \end{thebibliography}

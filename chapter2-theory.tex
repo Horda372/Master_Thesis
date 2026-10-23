@@ -1,130 +1,189 @@
 \part{Część teoretyczna}
 
-Część teoretyczna pracy magisterskiej ma na celu przedstawienie i
-omówienie zagadnień z zakresu, już
-opublikowanych zawartych w książkach (polsko i obcojęzycznych), czasopismach (krajowych
-i zagranicznych), innych pracach naukowych i opublikowane w Internecie pozycji. Głównym
-zadaniem autora jest dokonanie analizy porównawczej zgromadzonych materiałów, ich syntezy
-lub – jeśli tezy postawione w tych materiałach są ze sobą sprzeczne – przedstawienie własnych
-ocen i opowiedzenie się za którąś z wersji lub uzasadnienie, dlaczego żadna z nich nie znalazła
-uznania. 
-
 \chapter{Zagadnienia teoretyczne}
 
 \section{Wstęp do rynków finansowych i handlu algorytmicznego}
 
 \subsection{Specyfika rynku Forex}
-% Zdefiniuj, czym jest rynek walutowy (Forex).
-% Opisz jego charakterystyczne cechy: olbrzymia płynność, ciągłość handlu 24/5.
-% Wyjaśnij pojęcie zmienności (volatility) oraz dźwigni finansowej (lewarowania) i ich wpływu na potencjał zysków/strat.
+Rynek wymiany walut (Forex) pozbawiony jest centralnego parkietu transakcyjnego (rynek pozagiełdowy OTC, ang. \textit{Over-The-Counter}), co gwarantuje najwyższą globalną płynność i handel w trybie ciągłym (24/5), z dziennym obrotem przekraczającym 7,5 biliona dolarów według raportu Banku Rozrachunków Międzynarodowych~\cite{bis2022survey}. W analizie rynków finansowych kluczowe jest zrozumienie podstawowych pojęć, takich jak waluta bazowa i kwotowana, cena kupna (Ask), cena sprzedaży (Bid) oraz różnica między nimi (Spread). Ze względu na powszechne wykorzystanie dźwigni finansowej (\textit{Margin}) systemy transakcyjne obracają kapitałem wielokrotnie przewyższającym zdeponowane środki (np. dźwignia 1:30 lub 1:50). Generuje to potencjał asymetrycznych zysków, ale jednocześnie wymusza rygorystyczne zarządzanie ryzykiem chroniące rachunek przed bankructwem.
 
-\subsection{Analiza techniczna i wskaźniki zmienności}
-% Opisz wskaźniki użyte w badaniach: ATR (Average True Range) jako miarę dynamiki ceny, oraz ewentualnie RSI, MACD.
-% Wprowadzenie do klasycznej analizy technicznej i budowy wykresu świecowego.
+\subsection{Analiza techniczna, normalizacja i wskaźniki zmienności}
+Aby model sztucznej inteligencji otrzymał odpowiedni kontekst decyzyjny, konieczne jest wzbogacenie surowych notowań cenowych o wskaźniki amplitudowe i oscylatory analizy technicznej~\cite{murphy1999technical}. Wybór odpowiedniej metody normalizacji danych zależy bezpośrednio od modalności:
+\begin{itemize}
+    \item \textbf{Domena wizualna (obrazy wykresów):} Zastosowano lokalne skalowanie Min-Max do przedziału $[0, 1]$. Podejście to pozwala modelowi splotowemu (CNN) na naukę uniwersalnych zależności geometrycznych i relatywnych formacji świecowych, uniezależniając wagi filtrów od bezwzględnego, nominalnego poziomu kursu walutowego.
+    \item \textbf{Domena numeryczna (szeregi czasowe):} Szeregi tabelaryczne poddano lokalnej standaryzacji Z-Score w oknie, opartej na średniej i odchyleniu standardowym ceny zamknięcia. Pozwala to sieci rekurencyjnej (BiLSTM) zachować informację o dynamice trendu oraz wielkości odchyleń cenowych, unikając zniekształceń skali typowych dla prostego skalowania liniowego.
+    \item \textbf{ATR (Average True Range):} Aby model numeryczny zachował świadomość bezwzględnej skali zmienności rynku, do wektora cech jawnie wpięto znormalizowaną miarę zmienności Average True Range opracowaną przez Wildera~\cite{wilder1978}.
+\end{itemize}
 
-\subsection{Szum rynkowy i reżimy}
-% Idealne wprowadzenie pod późniejsze użycie Walk-Forward.
-% Wyjaśnij pojęcie "szumu rynkowego".
-% Opisz zjawisko cyklicznych zmian reżimów makroekonomicznych.
-% Uzasadnij, dlaczego klasyczne, statyczne modele zawodzą w obliczu ciągłych zmian rynkowych.
+\subsection{Szum rynkowy, etykietowanie danych i eliminacja błędu poznawczego}
+Rynki finansowe mają naturę wysoce niestacjonarną, a surowe szeregi cenowe cechuje niski stosunek sygnału do szumu. Aby wyodrębnić jednoznaczne sygnały inwestycyjne i przygotować zbiór dla algorytmów uczenia maszynowego, zastosowano metodę potrójnej bariery (\textit{Triple-Barrier Method}) zaproponowaną przez Marcosa Lopeza de Prado~\cite{lopezdeprado2018}, opartą na zmienności rynkowej mierzonej wskaźnikiem ATR:
 
+\begin{itemize}
+    \item \textbf{Okno przesuwne (Sliding Window):} 20-dniowe okno obserwacji, stanowiące podstawę do generowania obrazu wykresu oraz tensora liczbowego.
+    \item \textbf{Take Profit (Bariera Górna):} poziom realizacji zysku zdefiniowany dynamicznie jako $+2{,}0 \times \text{ATR}$ od ceny wejścia powiększonej o spread.
+    \item \textbf{Stop Loss (Bariera Dolna):} poziom cięcia strat zdefiniowany jako $-1{,}0 \times \text{ATR}$ od ceny wejścia, co gwarantuje asymetryczny stosunek zysku do ryzyka równy 2:1.
+    \item \textbf{Horyzont czasowy (Bariera Czasowa):} maksymalny czas przetrzymywania pozycji ograniczony do 20 dni giełdowych, po których następuje zamknięcie transakcji po cenie rynkowej.
+    \item \textbf{Eliminacja niejednoznaczności wewnątrzświecowej (Intrabar Ambiguity):} próbki, w których w ramach pojedynczej świecy dziennej cena dotknęła jednocześnie bariery TP i SL, są traktowane konserwatywnie jako realizacja Stop Loss, co całkowicie wyklucza błąd zaglądania w przyszłość (\textit{lookahead bias})~\cite{lopezdeprado2018}.
+\end{itemize}
+
+Geometryczną koncepcję potrójnej bariery oraz alternatywne scenariusze realizacji pozycji zilustrowano na Rysunku~\ref{fig:triple_barrier_concept}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    barrier/.style={dashed, thick},
+    tp_style/.style={barrier, draw=teal!80!black},
+    sl_style/.style={barrier, draw=red!70!black},
+    time_style/.style={barrier, draw=gray!70!black},
+    traj_tp/.style={thick, draw=teal!90!black},
+    traj_sl/.style={thick, draw=red!80!black},
+    traj_to/.style={thick, draw=blue!70!black}
+]
+    % Coordinates and Axes
+    \draw[->, thick] (0,0) -- (11.5,0) node[right] {Czas $t$ (dni)};
+    \draw[->, thick] (0,0) -- (0,5.5) node[above] {Cena ($P$)};
+
+    % Time ticks
+    \draw (0,0.1) -- (0,-0.1) node[below] {$t_0$ (Wejście)};
+    \draw (10,0.1) -- (10,-0.1) node[below] {$t_0 + 20$ (Horyzont)};
+
+    % Price levels
+    \def\Pzero{2.2}
+    \def\Ptp{4.6}
+    \def\Psl{1.0}
+
+    % Barrier lines
+    \draw[tp_style] (0,\Ptp) -- (10,\Ptp) node[above, pos=0.5] {\textbf{Bariera Górna:} Take Profit ($P_{\text{entry}} + 2{,}0 \times \text{ATR}$) $\rightarrow$ \textbf{Klasa 1 (Buy)}};
+    \draw[sl_style] (0,\Psl) -- (10,\Psl) node[below, pos=0.5] {\textbf{Bariera Dolna:} Stop Loss ($P_{\text{entry}} - 1{,}0 \times \text{ATR}$) $\rightarrow$ \textbf{Klasa 0 (No-Buy)}};
+    \draw[time_style] (10,0.2) -- (10,5.0) node[above, rotate=90, pos=0.5] {\textbf{Bariera Czasowa:} $T = 20$ dni $\rightarrow$ \textbf{Klasa 0}};
+
+    % Entry level
+    \draw[dotted, gray!60, thick] (0,\Pzero) -- (10,\Pzero);
+    \node[left] at (0,\Pzero) {$P_{\text{entry}}$};
+    \filldraw[black] (0,\Pzero) circle (2pt);
+
+    % Distance labels
+    \draw[{Latex}-{Latex}, blue!70!black] (0.5,\Pzero) -- (0.5,\Ptp) node[midway, right] {$+2{,}0 \times \text{ATR}$};
+    \draw[{Latex}-{Latex}, purple!70!black] (0.5,\Pzero) -- (0.5,\Psl) node[midway, right] {$-1{,}0 \times \text{ATR}$};
+
+    % Trajectory 1: TP hit
+    \draw[traj_tp, smooth] plot coordinates {
+        (0,\Pzero) (1, 2.5) (2, 2.3) (3, 3.1) (4, 3.0) (5, 3.8) (6, 3.6) (7.2, 4.6)
+    };
+    \filldraw[teal!80!black] (7.2,\Ptp) circle (2.5pt);
+    \node[above left, text=teal!80!black, font=\footnotesize\bfseries] at (7.2,\Ptp) {Sukces (TP: klasa 1)};
+
+    % Trajectory 2: SL hit
+    \draw[traj_sl, smooth] plot coordinates {
+        (0,\Pzero) (1, 2.0) (2, 1.8) (3, 2.1) (4, 1.5) (5, 1.7) (6.2, 1.0)
+    };
+    \filldraw[red!70!black] (6.2,\Psl) circle (2.5pt);
+    \node[below right, text=red!70!black, font=\footnotesize\bfseries] at (6.2,\Psl) {Porażka (SL: klasa 0)};
+
+    % Trajectory 3: Timeout
+    \draw[traj_to, smooth] plot coordinates {
+        (0,\Pzero) (1.5, 2.4) (3, 2.0) (4.5, 2.7) (6, 2.2) (7.5, 2.9) (9, 2.5) (10, 2.6)
+    };
+    \filldraw[blue!70!black] (10, 2.6) circle (2.5pt);
+    \node[right, text=blue!70!black, font=\footnotesize\bfseries] at (10, 2.6) {Timeout (klasa 0)};
+
+    % Intrabar ambiguity note box
+    \node[draw=gray!50, fill=gray!5, rounded corners, inner sep=5pt, font=\scriptsize, align=left] at (5.0,-1.3) {
+        \textbf{Zasada konserwatywnego rozstrzygania niejednoznaczności wewnątrzświecowej (\textit{Intrabar Ambiguity}):}\\
+        Jeśli w ramach tej samej świecy dziennej cena dotknie zarówno bariery górnej, jak i dolnej, próbka klasyfikowana jest jako Stop Loss (0).
+    };
+\end{tikzpicture}%
+}
+\caption{Koncepcja etykietowania metodą potrójnej bariery (\textit{Triple-Barrier Method}) opartej na wskaźniku ATR z asymetrią zysku do ryzyka 2:1}
+\label{fig:triple_barrier_concept}
+\end{figure}
 
 \section{Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}
 
 \subsection{Konwolucyjne Sieci Neuronowe (CNN)}
-% Czym są sieci CNN i do czego służą w dziedzinie Computer Vision.
-% Zdefiniuj koncepcję operacji splotu (Convolution).
-% Wyjaśnij, jak sieć rozpoznaje geometryczne wzorce na podstawie wygenerowanych obrazów świecowych.
+Głównym zadaniem sieci wizyjnej w analizie giełdowej jest automatyczna ekstrakcja relacji geometrycznych z formacji świecowych za pomocą filtrów splotowych~\cite{sezer2020survey, steinbacher2021}. W ramach wstępnego przetwarzania wygenerowano obrazy o wymiarach $224 \times 224$ pikseli, całkowicie pozbawione osi współrzędnych i wartości liczbowych, co zmusza sieć do analizy czystych wzorców przestrzennych bez zakłóceń numerycznych. Architektura bazuje na kolejnych warstwach splotowych (Conv2d) o rosnącej liczbie kanałów (16, 32, 64, 128) z filtrami $3 \times 3$ oraz warstwach próbkowania w dół (MaxPooling), redukujących wymiarowość przestrzenną i zagęszczających reprezentację cech.
 
 \subsection{Ekstrakcja cech i regularyzacja}
-% Opisz mechanizmy takie jak BatchNorm (Batch Normalization) i Dropout.
-% Wyjaśnij, w jaki sposób te metody chronią przed "uczeniem się pikseli na pamięć" (overfittingiem).
-% Opisz rolę warstw poolingowych (MaxPooling) w wydobywaniu najważniejszych cech z obrazu.
+Jednolicie czarne tło wykresów stwarza ryzyko memorizacji pustych pikseli. Aby temu zapobiec, wprowadzono warstwę Dropout ($p=0{,}3$ w klasyfikatorze splotowym oraz $p=0{,}4$ w module rekurencyjnym i warstwach fuzji), co wymusza korzystanie z alternatywnych ścieżek decyzyjnych. Stabilność rozkładu aktywacji pomiędzy kolejnymi splotami zapewnia normalizacja wsadowa (Batch Normalization).
 
 \subsection{Budowa dedykowanej architektury klasyfikującej wzorce świecowe}
-% Uzasadnij budowę autorskiej architektury (CustomCandlestickCNN) zamiast korzystania z gotowych, ciężkich modeli jak ResNet18.
-% Omów, dlaczego syntetyczne obrazy wykresów wymagają płytszej, zoptymalizowanej sieci pod specyficzną domenę finansową.
-
+Wykorzystanie głębokich architektur trenowanych na zbiorze ImageNet (np. z rodziny ResNet~\cite{he2016resnet}) w ramach uczenia transferowego bywa nieoptymalne w przypadku syntetycznych obrazów geometrycznych. Z tego względu opracowano autorską strukturę \textbf{CustomCandlestickCNN}, dostosowaną do specyfiki wykresów giełdowych. Przejście danych przez cztery bloki splotowe prowadzi do uzyskania spłaszczonego wektora wyjściowego o wymiarze 25\,088 cech przestrzennych ($128 \times 14 \times 14$).
 
 \section{Analiza szeregów czasowych (Podejście numeryczne)}
 
 \subsection{Rekurencyjne Sieci Neuronowe (RNN)}
-% Podstawowe założenia działania sieci rekurencyjnych (RNN).
-% Dlaczego są one dedykowane do analizy sekwencyjnych i niestacjonarnych szeregów czasowych w finansach.
+Ekstrakcję cech wizualnych wspiera analiza ustrukturyzowanych danych liczbowych. Klasyczne sieci rekurencyjne (RNN) ulegają jednak degradacji na dłuższych sekwencjach chronologicznych ze względu na niestabilność propagacji wstecznej w czasie (zanikający lub eksplodujący gradient). Wymusza to zastosowanie architektur wyposażonych w dedykowane bramki sterujące przepływem informacji.
 
 \subsection{Architektura LSTM (Long Short-Term Memory)}
-% Omów budowę komórki LSTM i problem zanikającego gradientu w RNN.
-% Wyjaśnij logikę działania bramki zapominania, wejściowej i wyjściowej.
-% Uzasadnij użycie wersji dwukierunkowej (BiLSTM) użytej w implementacji.
+Architektura LSTM rozwiązuje problem zanikającego gradientu poprzez zastosowanie komórek pamięci oraz bramek wejściowej, wyjściowej i zapominania~\cite{hochreiter1997lstm}. W celu pełniejszego uchwycenia kontekstu 20-dniowych szeregów czasowych zastosowano wariant dwukierunkowy (\textbf{BiLSTM})~\cite{schuster1997bilstm}, umożliwiający równoległe przetwarzanie sekwencji w przód i w tył osi czasu. Moduł ten generuje zwartą reprezentację sekwencyjną w postaci 256-wymiarowego wektora cech ($128 \times 2$).
 
 \subsection{Mechanizm Uwagi i Normalizacja}
-% Zgodnie z tym, co zaimplementowano dla modelu LSTM.
-% Wytłumacz matematycznie i koncepcyjnie Mechanizm Uwagi (Attention Mechanism) – uczenie modelu przypisywania wagi najważniejszym wektorom w oknie czasowym.
-% Opisz zastosowanie warstwy Layer Normalization.
-
+Wpływ poszczególnych dni w oknie obserwacji na przyszły ruch cenowy jest zróżnicowany. Wdrożenie addytywnego mechanizmu uwagi (\textit{Attention Mechanism})~\cite{bahdanau2014attention} umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym sekwencji i koncentrację na okresach o największej zmienności lub nagłych zmianach wolumenu. Uzyskany wektor kontekstu jest stabilizowany za pomocą normalizacji warstwowej (\textit{Layer Normalization})~\cite{ba2016layernorm}.
 
 \section{Fuzja multimodalna i modele hybrydowe}
 
-\subsection{Łączenie różnych danych (tabelaryczne i obrazowe)}
-% Wprowadzenie do multimodalności w kontekście giełdy.
-% Wyjaśnienie korzyści z fuzji: CNN widzi kształt trendu z obrazków, a LSTM analizuje liczbowe wskaźniki i rygorystyczne wartości numeryczne.
+\subsection{Łączenie różnych domen danych (tabelaryczne i obrazowe)}
+Połączenie informacji geometrycznej z danymi ilościowymi zrealizowano za pomocą paradygmatu późnej fuzji (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. Umożliwia on niezależną ekstrakcję cech z poszczególnych modalności (obrazu i liczb) przez wyspecjalizowane sieci bazowe, po czym połączone wektory reprezentacji trafiają do wspólnej głowy decyzyjnej optymalizowanej z wykorzystaniem funkcji straty Focal Loss~\cite{lin2017focalloss}.
 
 \subsection{Problemy w uczeniu hybrydowym: asynchroniczne przeuczenie i utonięcie gradientu}
-% Zdefiniuj Asynchronous Overfitting (gdy CNN uczy się w 15 epokach, a LSTM w 46).
-% Zdefiniuj Gradient Drowning (przytłoczenie warstw w pełni połączonych przez 25000 wektorów z obrazu względem 256 wektorów z LSTM).
+Bezpośrednie sprzężenie obu domen ujawniło problem dysproporcji wymiarowej: wektor splotowy (25\,088 cech) zdominował wektor rekurencyjny (256 cech), powodując zjawisko utonięcia gradientu (\textit{Gradient Drowning}), w którym składowa numeryczna traciła wpływ na proces uczenia. Dodatkowo zaobserwowano asynchroniczne przeuczenie (\textit{Asynchronous Overfitting}), wynikające z odmiennego tempa zbieżności modułu CNN (12--15 epok) w porównaniu z siecią BiLSTM (około 40 epok).
 
 \subsection{Techniki stabilizacji fuzji: Bottleneck i trening dwufazowy}
-% Opis zastosowanej w projekcie architektury z models.py i logiki skryptu train_twostep.py.
-% Opisz mechanizm cnn_bottleneck (redukcji wymiarów) oraz koncepcję zamrażania wag obu backbonów w celu bezkonfliktowego uczenia się samej fuzji decyzyjnej.
-
+W celu zrównoważenia udziału obu modalności wprowadzono moduł kompresujący \textbf{CNN Bottleneck}, który redukuje wymiar wektora wizyjnego z 25\,088 do 256 cech (sekwencja: Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm). Z kolei problem asynchronicznej optymalizacji rozwiązano poprzez dwufazową procedurę uczenia (\textbf{Two-Step Training}): po niezależnym wytrenowaniu modułów bazowych ich wagi zamrożono (\textit{Frozen Backbones}), a w kolejnym etapie trenowano wyłącznie warstwy fuzji.
 
 \section{Ewaluacja i optymalizacja systemów transakcyjnych}
 
 \subsection{Ograniczenia tradycyjnych metryk klasyfikacyjnych}
-% Wyjaśnij, dlaczego samo "Accuracy" z fazy treningu nie gwarantuje zysku na giełdzie.
-% Przeanalizuj rozbieżności między krzywą funkcji straty a rzeczywistą krzywą kapitału.
+Ze względu na asymetryczną strukturę stóp zwrotu (rzadkie silne impulsy trendowe przy dominacji szumu i konsolidacji) tradycyjna miara dokładności klasyfikacji (Accuracy) nie odzwierciedla realnej użyteczności strategii. Ostateczną weryfikacją systemu jest symulacja portfelowa śledząca ciągłą krzywą kapitału (\textit{Equity Curve}) przy kapitale początkowym $10\,000$ USD.
 
-\subsection{Metodologia testowania historycznego i zarządzanie ryzykiem}
-% Opisz metodykę wdrożoną w backtester.py.
-% Wprowadzenie do zasad zarządzania ryzykiem: Fixed Fractional Risk (np. rygorystyczne 2% kapitału).
-% Ochrona przed piramidowaniem (Concurrency Cooldown) i wpływ spreadu transakcyjnego na realizm.
+\subsection{Metodologia testowania historycznego i fizyka brokera ECN}
+Silnik symulacji giełdowej typu zdarzeniowego (\textit{Event-Driven}) odzwierciedla rzeczywiste mechanizmy mikrostruktury rynku walutowego:
+\begin{itemize}
+    \item \textbf{Stałe ryzyko ułamkowe (Fixed Fractional Risk):} alokacja 2\% bieżącego kapitału na pojedynczą transakcję, z dynamicznym doborem wielkości pozycji na podstawie odległości do poziomu Stop Loss.
+    \item \textbf{Ograniczenie depozytu (Free Margin Limit):} wymóg zabezpieczenia 2\% wartości nominalnej pozycji (dźwignia 1:50); blokada otwierania nowych transakcji, gdy suma zablokowanego depozytu przekracza 80\% wolnych środków.
+    \item \textbf{Spread Bid-Ask:} realizacja zleceń kupna po cenie Ask ($P_{\text{close}} + \text{Spread}$), co odsuwa poziom Take Profit i przybliża Stop Loss.
+    \item \textbf{Punkty swapowe (Rollover Swap):} naliczanie ujemnych punktów swapowych za każdy dzień utrzymywania pozycji przez noc.
+    \item \textbf{Prowizja maklerska:} opłata transakcyjna na poziomie 0,007\% wartości obrotu.
+\end{itemize}
 
 \subsection{Walk-Forward Optimization}
-% Finał pracy - testowanie kroczące z walk_forward_pipeline.py.
-% Rozwiązanie problemu zmian reżimów omówionego w punkcie 1.1.3.
-% Dlaczego klasyczna walidacja krzyżowa tasowana (K-Fold) jest błędem na rynku finansowym i jak metoda rozszerzającego się okna (Expanding Window) poprawnie weryfikuje modele.
-
+W celu rzetelnej oceny i wyeliminowania błędu zaglądania w przyszłość (\textit{lookahead bias} / \textit{data snooping}) zastosowano procedurę kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018}. Parametry modeli aktualizowano na rosnącym oknie danych historycznych (\textit{Expanding Window}), natomiast pomiary ewaluacyjne prowadzono wyłącznie na kolejnych, nieznanych dotąd segmentach rynku (\textit{Out-Of-Sample}).
 
 \chapter{Przegląd literatury i pokrewne badania}
 
-\begin{table}[h]
+Zastosowanie metod sztucznej inteligencji w prognozowaniu rynków finansowych przeszło w ciągu ostatnich dwóch dekad głęboką transformację: od klasycznych modeli ekonometrycznych i płytkich sieci perceptronowych, przez wyspecjalizowane sieci rekurencyjne, aż po najnowsze paradygmaty widzenia komputerowego i fuzji multimodalnej~\cite{sezer2020survey}.
+
+\section{Ewolucja modelowania szeregów czasowych w finansach}
+Przez dziesięciolecia dominującym podejściem w analizie rynków finansowych były modele autoregresyjne (ARIMA, GARCH). Ze względu na założenie o stacjonarności i liniowości procesów rynkowych modele te okazywały się bezradne w obliczu gwałtownych szoków płynnościowych i zjawiska zmienności w czasie (\textit{volatility clustering}). Wprowadzenie sieci rekurencyjnych, a w szczególności architektury LSTM (\textit{Long Short-Term Memory}) przez Hochreitera i Schmidhubera~\cite{hochreiter1997lstm}, umożliwiło modelowanie nieliniowych zależności długoterminowych. Istotnym postępem w modelowaniu sekwencyjnym było zastosowanie dwukierunkowości (\textit{BiLSTM})~\cite{schuster1997bilstm} oraz mechanizmów uwagi (\textit{Attention Mechanism})~\cite{bahdanau2014attention}, które umożliwiły dynamiczne ważenie istotności historycznych zdarzeń rynkowych.
+
+\section{Wizja komputerowa w analizie rynków finansowych}
+Równolegle rozwinął się nurt badawczy traktujący prognozowanie cen jako zadanie rozpoznawania wzorców wizualnych. Inwestorzy giełdowi od stuleci posługują się wykresami świecowymi (\textit{candlestick charts}), analizując formacje cenowe i układy geometryczne. Nowym kierunkiem badawczym stała się adaptacja tej heurystyki za pomocą głębokich sieci konwolucyjnych (CNN)~\cite{sezer2020survey}. 
+
+Badania Steinbachera~\cite{steinbacher2021} wykazały, że reprezentacja notowań giełdowych w postaci obrazów 2D pozwala sieciom CNN na skuteczną detekcję mikrostruktur rynkowych niewidocznych dla klasycznych wskaźników numerycznych. Podobne wnioski sformułowali Duong i in.~\cite{duong2021candlestick}, demonstrując przydatność głębokich splotów w ocenie siły trendu bezpośrednio z wykresów świecowych. Z kolei Liu~\cite{liu2022cvtrading} przedstawił kompleksowy przegląd metod wizyjnych w handlu aktywami cyfrowymi, wskazując na konieczność łączenia obrazów z danymi strukturalnymi. Najnowsze prace badawcze, takie jak publikacja Lee i in.~\cite{lee2023diffusion}, eksplorują nawet modele dyfuzyjne do generatywnego prognozowania ewolucji wykresów giełdowych.
+
+\section{Fuzja multimodalna i rygor metodologiczny}
+Mimo obiecujących rezultatów modeli czysto wizyjnych, podejście to niesie ze sobą ryzyko utraty precyzyjnych informacji liczbowych (np. dokładnych wartości wolumenu czy relatywnej siły pędu). Odpowiedzią na to wyzwanie jest fuzja multimodalna (\textit{Multimodal Deep Learning})~\cite{baltrusaitis2018multimodal}, integrująca cechy wyekstrahowane z grafiki z cechami tabelarycznymi. 
+
+Równie istotny wkład do literatury wniósł Marcos Lopez de Prado~\cite{lopezdeprado2018}, wykazując, że większość dotychczasowych sukcesów publikowanych w literaturze akademickiej stanowiła rezultat przeuczenia i błędów metodologicznych (błąd zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym, brak uwzględnienia kosztów transakcyjnych). Zastosowanie metody potrójnej bariery (\textit{Triple-Barrier Method}) oraz kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018} stanowi współcześnie uznaną metodykę referencyjną weryfikacji algorytmów inwestycyjnych.
+
+\begin{table}[htbp]
 \centering
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|p{3cm}|p{4cm}|p{6cm}|p{2.5cm}|}
+\small
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{7.5cm}|}
 \hline
-\textbf{Autorzy} & \textbf{Tytuł} & \textbf{Opis zawartości} \\ \hline
-
-Matej Steinbacher & 
-Predicting Stock Price Movement as an Image Classification Problem & 
-Artykuł analizuje ruchy cen akcji jako problem klasyfikacji obrazów przy użyciu modelu konwolucyjnego. Wykazano, że istnieje silna zależność między pierwszą godziną handlu a zamknięciem sesji. \\ \hline
-
-N/A & 
-Learning Predictive Candlestick Patterns: Vision Transformers for Technical Analysis & 
-Artykuł udowadnia, że modele wizyjne (np. ViT) potrafią wyodrębnić z wykresów świecowych wzorce predykcyjne niedostępne dla prostych danych liczbowych (szeregów czasowych). \\ \hline
-
-Thanh Nam Duong, et al. & 
-Investigating Market Strength Prediction with CNNs on Candlestick Chart Images & 
-Autorzy oceniają zdolność sieci CNN do przewidywania siły rynku wyłącznie na podstawie wizualizacji świecowych. Badanie wykazało skuteczność analizy surowych obrazów wykresów. \\ \hline
-
-Jung-Hua Liu & 
-Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection & 
-Ten przegląd literatury opisuje wykorzystanie wizji komputerowej do analizy wykresów finansowych. Praca podkreśla, że połączenie danych wizualnych z numerycznymi znacząco poprawia trafność prognoz. \\ \hline
-
-Taegyeong Lee, et al. & 
-Exploring Diffusion Models for Generative Forecasting of Financial Charts & 
-Publikacja bada zastosowanie najnowszych modeli wizyjnych do generowania obrazów przyszłych wykresów na podstawie bieżących danych i instrukcji. \\ \hline
-
+\textbf{Autorzy i Źródło} & \textbf{Tytuł Publikacji} & \textbf{Kluczowy Wkład i Wnioski} \\ \hline
+Steinbacher (2021)~\cite{steinbacher2021} & \textit{Predicting Stock Price Movement as an Image Classification Problem} & Wykazanie skuteczności modeli CNN w klasyfikacji ruchu cen na podstawie dwuwymiarowych obrazów wykresów giełdowych. \\ \hline
+Duong i in. (2021)~\cite{duong2021candlestick} & \textit{Investigating Market Strength Prediction with CNNs on Candlestick Chart Images} & Ewaluacja zdolności głębokich sieci splotowych do ekstrakcji sygnałów siły trendu bezpośrednio z geometrycznych formacji świecowych. \\ \hline
+Liu (2022)~\cite{liu2022cvtrading} & \textit{Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection} & Kompleksowa synteza metod wizyjnych w handlu algorytmicznym; uzasadnienie konieczności fuzji danych obrazowych i sygnałów tabelarycznych. \\ \hline
+Lee i in. (2023)~\cite{lee2023diffusion} & \textit{Exploring Diffusion Models for Generative Forecasting of Financial Charts} & Zastosowanie modeli generatywnych do symulacji przyszłych trajektorii wykresów cenowych na rynkach kapitałowych. \\ \hline
+Sezer i in. (2020)~\cite{sezer2020survey} & \textit{Financial time series forecasting with deep learning: A systematic literature review} & Usystematyzowany przegląd ponad 140 prac badawczych z lat 2005--2019, dokumentujący przewagę architektur głębokich nad klasyczną ekonometrią. \\ \hline
 \end{tabular}
-\caption{Przegląd dotychczasowej literatury badawczej}
+}
+\caption{Przegląd kluczowych publikacji z zakresu sztucznej inteligencji i wizji komputerowej w finansach}
 \label{tab:literature_review}
 \end{table}

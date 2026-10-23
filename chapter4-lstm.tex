@@ -1,11 +1,131 @@
 \chapter{Model Numeryczny (LSTM)}
 
-Kolejnym etapem była budowa architektury odpowiedzialnej za przetwarzanie ustrukturyzowanych danych numerycznych w formie szeregów czasowych. Celem tego modułu jest ekstrakcja zależności matematycznych, które uzupełniają informacje przestrzenne pochodzące z modelu wizyjnego.
+Drugim kluczowym modułem bazowym w projektowanym systemie jest architektura odpowiedzialna za przetwarzanie wielowymiarowych szeregów czasowych. Celem tego modułu jest ekstrakcja dynamicznych relacji statystycznych, które uzupełniają cechy przestrzenne wyodrębniane przez moduł wizyjny.
 
-\section{Architektura BiLSTM z Mechanizmem Uwagi}
+\section{Architektura BiLSTM z Mechanizmem Uwagi (Attention Mechanism)}
 
-Do analizy surowych ciągów liczbowych wykorzystano strukturę \textbf{LSTMBaseline}. Wdrożono model oparty o dwukierunkową pamięć krótko- i długoterminową (BiLSTM). Taka architektura pozwala sieci analizować sekwencje historyczne w obu kierunkach czasowych, uwzględniając kontekst zdarzeń poprzedzających oraz następujących w ramach każdego 20-dniowego okna badawczego.
+Do analizy 11-wymiarowych sekwencji numerycznych w oknach 20-dniowych zaprojektowano architekturę \textbf{LSTMBaseline}. W odróżnieniu od jednokierunkowych sieci rekurencyjnych zastosowano dwukierunkową sieć z pamięcią krótko- i długoterminową (\textbf{BiLSTM}, ang. \textit{Bidirectional LSTM})~\cite{schuster1997bilstm, hochreiter1997lstm} o 3 warstwach ukrytych i 128 jednostkach ukrytych w każdym kierunku:
+\begin{equation}
+    \overrightarrow{h_t} = \text{LSTM}(x_t, \overrightarrow{h_{t-1}}), \quad \overleftarrow{h_t} = \text{LSTM}(x_t, \overleftarrow{h_{t+1}}), \quad h_t = [\overrightarrow{h_t}; \overleftarrow{h_t}]
+\end{equation}
+Podejście dwukierunkowe pozwala sieci analizować zależności wewnątrz 20-dniowego okna zarówno z perspektywy narastającego trendu, jak i z perspektywy punktu docelowego w oknie.
 
-Model rozbudowano o mechanizm uwagi (\textit{Attention Mechanism}). Zastosowanie tego rozwiązania umożliwia sieci dynamiczne przypisywanie różnych wag poszczególnym dniom w analizowanym okresie, ułatwiając detekcję dni o największym znaczeniu prognostycznym. Działanie poszczególnych warstw ustabilizowano dodatkowo za pomocą techniki \textit{Layer Normalization}, która usprawnia proces optymalizacji wag podczas treningu. 
+Aby model nie traktował każdego dnia z jednakową wagą, architekturę rozbudowano o addytywny mechanizm uwagi (\textit{Additive Attention Mechanism})~\cite{bahdanau2014attention}:
+\begin{equation}
+    u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^T v_a)}{\sum_{k=1}^{T} \exp(u_k^T v_a)}, \quad c = \sum_{t=1}^{T} \alpha_t h_t
+\end{equation}
+gdzie $\alpha_t$ to wagi uwagi przypisane poszczególnym dniom w oknie, a $c$ to wektor kontekstu. Mechanizm ten umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym i koncentrację na dniach charakteryzujących się nagłą zmianą wolumenu lub silnym impulsem zmienności.
 
-Architektura numeryczna została skonfigurowana w taki sposób, aby jej warstwa wyjściowa generowała wektor cech o rozmiarze 256. Wektor ten stanowi zwięzłą reprezentację numerycznego stanu rynku, gotową do integracji z danymi wizyjnymi w późniejszych etapach fuzji multimodalnej.
+Wektor kontekstu stabilizowany jest za pomocą normalizacji warstwowej (\textbf{Layer Normalization})~\cite{ba2016layernorm}:
+\begin{equation}
+    c_{\text{norm}} = \text{LayerNorm}(c)
+\end{equation}
+Wyjście modułu numerycznego stanowi zwarty wektor o rozmiarze \textbf{256 cech sekwencyjnych} ($128 \times 2$), przygotowany do integracji z modułem wizyjnym w procesie fuzji multimodalnej. W wariancie samodzielnego klasyfikatora wektor ten jest przekazywany do głowicy decyzyjnej: warstwy Dropout ($p=0{,}4$), warstwy gęstej Linear ($256 \rightarrow 64$), aktywacji ReLU oraz warstwy wyjściowej Linear ($64 \rightarrow 2$).
+
+Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi zilustrowano na Rysunku~\ref{fig:bilstm_attention_architecture}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=1.1cm and 1.0cm,
+    font=\small,
+    tensor/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners, align=center, inner sep=5pt},
+    bilstm/.style={draw=orange!80!black, fill=orange!10, thick, rounded corners, align=center, inner sep=5pt},
+    attn/.style={draw=purple!80!black, fill=purple!10, thick, rounded corners, align=center, inner sep=5pt},
+    norm/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners, align=center, inner sep=5pt},
+    head/.style={draw=gray!80!black, fill=gray!10, thick, rounded corners, align=center, inner sep=5pt}
+]
+    % Sequence Inputs
+    \node[tensor] (x1) {$x_1 \in \mathbb{R}^{11}$};
+    \node[tensor, right=0.8cm of x1] (x2) {$x_2 \in \mathbb{R}^{11}$};
+    \node[right=0.6cm of x2] (xdots) {$\dots$};
+    \node[tensor, right=0.6cm of xdots] (x20) {$x_{20} \in \mathbb{R}^{11}$};
+
+    % BiLSTM Stack
+    \node[bilstm, above=1.1cm of x1] (b1) {$\text{BiLSTM}_1$\\$h_1 \in \mathbb{R}^{256}$};
+    \node[bilstm, above=1.1cm of x2] (b2) {$\text{BiLSTM}_2$\\$h_2 \in \mathbb{R}^{256}$};
+    \node[above=1.5cm of xdots] (bdots) {$\dots$};
+    \node[bilstm, above=1.1cm of x20] (b20) {$\text{BiLSTM}_{20}$\\$h_{20} \in \mathbb{R}^{256}$};
+
+    % BiLSTM recurrence arrows
+    \draw[<->, thick, orange!80!black] (b1) -- (b2);
+    \draw[<->, thick, orange!80!black] (b2) -- (bdots);
+    \draw[<->, thick, orange!80!black] (bdots) -- (b20);
+
+    % Inputs to BiLSTM
+    \draw[->, thick] (x1) -- (b1);
+    \draw[->, thick] (x2) -- (b2);
+    \draw[->, thick] (x20) -- (b20);
+
+    % Attention Mechanism Block
+    \node[attn, above=1.3cm of bdots, text width=7.5cm] (attnbox) {
+        \textbf{Addytywny Mechanizm Uwagi (Additive Attention)}\\
+        $u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^T v_a)}{\sum_{k=1}^{20} \exp(u_k^T v_a)}$\\
+        Wagi uwagi: $[\alpha_1, \alpha_2, \dots, \alpha_{20}] \in \mathbb{R}^{20}$
+    };
+
+    % Connections to Attention
+    \draw[->, thick, purple!80!black] (b1.north) |- (attnbox.west);
+    \draw[->, thick, purple!80!black] (b2.north) -- ++(0,0.5) -| ([xshift=-1.5cm]attnbox.south);
+    \draw[->, thick, purple!80!black] (b20.north) |- (attnbox.east);
+
+    % Context Vector and Normalization
+    \node[norm, above=1.0cm of attnbox] (c_vec) {
+        \textbf{Wektor Kontekstu i Normalizacja Warstwowa}\\
+        $c = \sum_{t=1}^{20} \alpha_t h_t \in \mathbb{R}^{256} \quad \longrightarrow \quad c_{\text{norm}} = \text{LayerNorm}(c) \in \mathbb{R}^{256}$
+    };
+    \draw[->, thick] (attnbox) -- (c_vec);
+
+    % Classification Head
+    \node[head, above=1.0cm of c_vec, text width=8.5cm] (chead) {
+        \textbf{Głowica Klasyfikacyjna (Model Samodzielny)}\\
+        Dropout ($p=0{,}4$) $\rightarrow$ Linear ($256 \rightarrow 64$) $\rightarrow$ ReLU $\rightarrow$ Linear ($64 \rightarrow 2$) $\rightarrow$ Softmax
+    };
+    \draw[->, thick] (c_vec) -- (chead);
+
+\end{tikzpicture}%
+}
+\caption{Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi i normalizacją warstwową}
+\label{fig:bilstm_attention_architecture}
+\end{figure}
+
+Szczegółową topologię warstw oraz rozkład wag uczonych modelu \textbf{LSTMBaseline} zestawiono w Tabeli~\ref{tab:lstm_architecture_topology}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccc}
+\toprule
+\textbf{Moduł / Warstwa} & \textbf{Operacje i Parametry Warstwy} & \textbf{Wymiar Wejściowy} & \textbf{Wymiar Wyjściowy} & \textbf{Liczba Parametrów} \\
+\midrule
+Wejście & Tensor sekwencyjny cech & -- & $20 \times 11$ & 0 \\
+\midrule
+\multirow{3}{*}{\textbf{BiLSTM (3 warstwy)}} 
+ & Warstwa 1: BiLSTM ($11 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 11$ & $20 \times 256$ & 145\,408 \\
+ & Warstwa 2: BiLSTM ($256 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
+ & Warstwa 3: BiLSTM ($256 \rightarrow 128 \times 2$) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Suma Rdzenia Rekurencyjnego BiLSTM}} & \multicolumn{2}{c}{\textbf{Wyjście stanów: $20 \times 256$}} & \textbf{935\,936} \\
+\midrule
+\multirow{2}{*}{\textbf{Mechanizm Uwagi}} & Linear ($256 \rightarrow 128$) + Tanh & $20 \times 256$ & $20 \times 128$ & 32\,896 \\
+                                         & Linear ($128 \rightarrow 1$) + Softmax (oś czasu) & $20 \times 128$ & $20 \times 1$ & 129 \\
+\midrule
+\textbf{Agregacja i Norm.} & Suma ważona $\sum \alpha_t h_t$ + LayerNorm(256) & $20 \times 256$ & 256 & 512 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Suma Ekstrakcji Cech Numerycznych}} & \multicolumn{2}{c}{\textbf{Wektor wyjściowy: 256}} & \textbf{968\,473} \\
+\midrule
+\multirow{3}{*}{\textbf{Głowica Klasyfikacyjna}} & Dropout ($p = 0{,}4$) & 256 & 256 & 0 \\
+                                                & Linear ($256 \rightarrow 64$) + ReLU & 256 & 64 & 16\,448 \\
+                                                & Linear ($64 \rightarrow 2$) + Softmax & 64 & 2 & 130 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Łącznie Model LSTMBaseline}} & \multicolumn{2}{c}{\textbf{Klasyfikacja binarna}} & \textbf{985\,027} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Topologia warstw, wymiary tensorów i parametryzacja modelu LSTMBaseline}
+\label{tab:lstm_architecture_topology}
+\end{table}

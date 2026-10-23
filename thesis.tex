@@ -11,8 +11,6 @@
 %\documentclass[11pt]{article}
 \documentclass[magister,druk]{dyplom}
 
-
-
 \usepackage[utf8]{inputenc}
 \usepackage{hyperref}
 
@@ -29,15 +27,18 @@ fontsize=\small,
 }
 \usepackage{lipsum}
 \usepackage{pdfpages}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing,patterns,fit}
+
 % \faculty{Faculty of \dots}                   % Uncomment if applicable
 \fieldofstudy{Informatyka}      %(TEL)                    
 \author{Jan Hordyński}
-\title{Prognozowanie ilościowe na rynkach finansowych jako zadanie rozpoznawania wzorców w dwuwymiarowej grafice
-komputerowej}
+
+\title{Prognozowanie kursów walutowych z wykorzystaniem modeli wizyjnych oraz hybrydowych}
 \supervisor{dr Piotr Ciskowski}
 % \consultant{Consultant's name}               % Uncomment if applicable
  \specialisation{Telekomunikacja mobilna (TEM)}                         % Uncomment if applicable
-\keywords{wizja komputerowa, konwolucyjne sieci neuronowe, handel al-gorytmiczny, prognozowanie finansowe}	% 3-5 keywords  
+\keywords{wizja komputerowa, konwolucyjne sieci neuronowe, handel algorytmiczny, prognozowanie finansowe}	% 3-5 keywords  
 
 \begin{document}
 \includepdf[pages={1}]{Pisanie/First_page.pdf}
@@ -67,8 +68,8 @@ komputerowej}
 
 % Lists of figures, listings, tables
 \listoffigures
-\listoflistings
-%\listoftables
+%\listoflistings
+\listoftables
 
 % Appendices - comment out if not applicable
 %\appendixpage

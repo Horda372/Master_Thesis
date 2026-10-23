@@ -1,24 +1,30 @@
 % !TEX encoding = UTF-8 Unicode 
 % !TEX root = praca.tex
 
-
-
 \chapter*{Wprowadzenie}
 
-% Wstęp powinien mieć maksymalnie 3 strony i dawać czytającemu spójny obraz tego, dlaczego
-\textbf{autor zdecydował się podjąć taki, a nie inny temat pracy. Innymi słowy, powinien wskazywać
-na wagę problemów podjętych w pracy. Wstęp powinien zawierać cel pracy, opis zawartości
-poszczególnych rozdziałów, wskazanie, w której części pracy metodologia badań zostanie
-zaprezentowana oraz charakterystykę wykorzystanego w trakcie pisania pracy materiału
-źródłowego}
+Prognozowanie zachowań rynków finansowych to jedno z najbardziej wymagających zagadnień współczesnej informatyki stosowanej i analizy danych. Dynamiczny przepływ informacji, zjawisko mikrosekundowych transakcji algorytmicznych oraz wpływ nagłych komunikatów makroekonomicznych sprawiają, że rynki cechują się skrajną niestacjonarnością oraz wysokim poziomem szumu stochastycznego. W tych warunkach tradycyjne modele ekonometryczne oraz klasyczne sieci neuronowe zorientowane wyłącznie na jednowymiarowe szeregi czasowe wykazują tendencję do nadmiernego dopasowywania się do szumu losowego (overfitting), tracąc zdolność generalizacji w zmieniających się reżimach rynkowych.
 
- 
+Praktyka profesjonalnego handlu rynkowego wskazuje jednak na istotną rolę analizy technicznej i geometrycznej. Inwestorzy instytucjonalni oraz traderzy manualni operują na wykresach świecowych, oceniając wzrokowo formacje cenowe, relacje wsparć i oporów oraz dynamikę świec w szerszym kontekście historycznym. Wzrok ludzki potrafi w naturalny sposób odfiltrować chwilowe, drobne fluktuacje i zidentyfikować całościowe układy popytowo-podażowe. 
 
+W niniejszej pracy magisterskiej zaadaptowano to podejście, przekształcając klasyczny problem analizy numerycznej w zadanie widzenia komputerowego (Computer Vision) oraz fuzji multimodalnej. W pracy zaproponowano autorską architekturę konwolucyjną \textbf{CustomCandlestickCNN}, zoptymalizowaną pod kątem ekstrakcji cech z geometrycznych wykresów świecowych, a następnie zintegrowano ją z dwukierunkową pamięcią rekurencyjną \textbf{BiLSTM} wyposażoną w mechanizm uwagi (\textit{Attention Mechanism}).
 
-Prognozowanie zachowań rynków finansowych to zadanie wymagające pracy z danymi o bardzo dużej zmienności i wysokim poziomie szumu. W dzisiejszych realiach, gdzie informacje przepływają błyskawicznie, pojedynczy nieoczekiwany news czy nawet wpis w mediach społecznościowych potrafi wywołać nagłe zawirowania cen. Z tego powodu klasyczne modele statystyczne, opierające się wyłącznie na jednowymiaro-wych ciągach liczbowych, bywają bardzo podatne na pomyłki.
+Głównym celem badawczym pracy jest weryfikacja hipotezy o synergii cech multimodalnych: wykazanie, że model łączący wzrokowe rozpoznawanie formacji geometrycznych z analityczną pamięcią sekwencyjną osiąga istotnie wyższą skuteczność inwestycyjną i odporność na wstrząsy rynkowe niż izolowane modele bazowe (badanie ablacyjne). 
 
+W celu zapewnienia rygoru metodologicznego badania:
+\begin{enumerate}
+    \item Zastosowano podejście uczenia transferowego (\textit{Transfer Learning}): sieci uczyły się reprezentacji rynkowej na reprezentatywnym koszyku 10 najpłynniejszych par walutowych świata (\textbf{G10 Currency Universe})~\cite{bis2022survey}, obejmującym ponad 25 tysięcy próbek dziennych z lat 2016--2026.
+    \item Ostateczną ewaluację rynkową przeprowadzono ściśle na benchmarkowej, najbardziej płynnej parze walutowej świata: \textbf{EUR/USD}, w oparciu o procedurę kroczącej walidacji krzyżowej \textbf{Walk-Forward Optimization (WFO)}~\cite{pardo2008wfo, lopezdeprado2018}.
+    \item Opracowano autorski silnik symulacji giełdowej typu \textit{Event-Driven}, w pełni eliminujący błąd zaglądania w przyszłość (\textit{lookahead bias})~\cite{lopezdeprado2018} oraz uwzględniający realne tarcie rynkowe: spready Bid-Ask, ujemne punkty swapowe za przetrzymanie pozycji przez noc, prowizje ECN oraz ograniczenia depozytu zabezpieczającego (\textit{Free Margin}).
+\end{enumerate}
 
-Doświadczeni inwestorzy często podchodzą do problemu inaczej – korzystają z analizy technicznej. Obserwując wykres wizualnie, potrafią odfiltrować chwilowe, chaotyczne wahania i dostrzec szerszy kontekst rynkowy, ignorując to, co jest tylko chwilowym szumem.
-
-
-Niniejszy projekt czerpie z tego podejścia i przekształca numeryczny problem przewidywania cen w zadanie rozpoznawania obrazu. Generując okna z wykresami, pozwalamy głębokiej sieci neuronowej ResNet-18 działać podobnie jak ludzkie oko – wyodrębniać cechy przestrzenne i wyszukiwać formacje geometryczne zwiastujące wybicie na głównych parach walutowych (Forex).
+Układ pracy przedstawia się następująco:
+\begin{itemize}
+    \item \textbf{Rozdział 1} omawia teoretyczne podstawy mikrostruktury rynku walutowego Forex, analizy technicznej, sieci konwolucyjnych i rekurencyjnych oraz fuzji multimodalnej.
+    \item \textbf{Rozdział 2} stanowi przegląd literatury naukowej i dotychczasowych badań z pogranicza wizji komputerowej w finansach.
+    \item \textbf{Rozdział 3} prezentuje metodologię, inżynierię danych, konstrukcję wielopanelowych obrazów i tensorów oraz architekturę modelu wizyjnego CNN.
+    \item \textbf{Rozdział 4} szczegółowo opisuje architekturę modelu numerycznego BiLSTM z mechanizmem uwagi.
+    \item \textbf{Rozdział 5} przedstawia architekturę modelu hybrydowego, analizę zjawiska utonięcia gradientu, mechanizm kompresji Bottleneck oraz procedurę treningu dwufazowego.
+    \item \textbf{Rozdział 6} zawiera opis procedury Walk-Forward Optimization, analizę wyników badań eksperymentalnych dla pary EUR/USD oraz formalne badanie ablacyjne (Ablation Study).
+    \item Pracę zamyka \textbf{Podsumowanie}, syntetyzujące zrealizowane zadania oraz wskazujące kierunki dalszego rozwoju systemów multimodalnych.
+\end{itemize}

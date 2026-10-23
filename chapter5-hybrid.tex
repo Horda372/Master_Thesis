@@ -1,31 +1,162 @@
-\chapter{Model Hybrydowy i Trening Dwufazowy}
+\chapter{Model Hybrydowy i Fuzja Multimodalna}
 
-Istotnym elementem badań była integracja wektorów cech uzyskanych z modułu wizyjnego i numerycznego. W trakcie implementacji zidentyfikowano dwa główne problemy wpływające na proces optymalizacji.
+Sercem projektowanego systemu jest architektura fuzji multimodalnej, integrująca cechy wyekstrahowane niezależnie z domeny wizualnej (wykresy świecowe) oraz domeny numerycznej (szeregi czasowe)~\cite{baltrusaitis2018multimodal}. W trakcie prac implementacyjnych zidentyfikowano i rozwiązano dwa istotne wyzwania architektoniczne związane ze stabilnością fuzji multimodalnej.
 
-\section{Zjawisko utonięcia gradientu (Gradient Drowning)}
-Początkowe eksperymenty, polegające na bezpośrednim łączeniu (konkatenacji) wyjść obu sieci (CNN i BiLSTM), wykazały nieproporcjonalny rozkład wymiarowości. Sieć konwolucyjna generowała wektor o rozmiarze 25 088, podczas gdy model numeryczny dostarczał wektor o rozmiarze 256. Zaobserwowano, że wagi w pełni połączonych warstw klasyfikatora marginalizowały sygnał z modelu LSTM.
+\section{Architektura Fuzji Późnej (Late Fusion)}
 
-W celu przywrócenia proporcji sygnałów wejściowych, zaimplementowano warstwę redukującą wymiarowość wyjścia modułu wizyjnego. Wdrożony \textbf{CNN Bottleneck} (sekwencja warstw \textit{Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm1d}) skompresował wektor wizyjny do rozmiaru 256. W rezultacie połączony wektor trafiający do ostatecznego klasyfikatora miał rozmiar 512, co zrównoważyło wpływ obu domen danych.
+W pracy zastosowano paradygmat fuzji późnej (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. W odróżnieniu od wczesnej fuzji (polegającej na próbie kodowania cech w surowych kanałach obrazu), fuzja późna pozwala wyspecjalizowanym modułom bazowym (CustomCandlestickCNN oraz LSTMBaseline) na niezależną ekstrakcję optymalnych cech reprezentatywnych dla swojej domeny. Dopiero wysokopoziomowe wektory reprezentacji są łączone i przekazywane do wspólnej głowy klasyfikatora decyzyjnego.
 
-\section{Asynchroniczne przeuczenie (Asynchronous Overfitting)}
-Kolejnym zaobserwowanym zjawiskiem była asymetria szybkości konwergencji. Trenowanie pełnego modelu hybrydowego od podstaw powodowało, że moduł CNN zaczynał ulegać przeuczeniu po około 15 epokach, podczas gdy moduł LSTM wymagał średnio 46 epok do minimalizacji funkcji straty. Prowadziło to do suboptymalnego zatrzymywania procesu uczenia (Early Stopping).
+\section{Zjawisko utonięcia gradientu (Gradient Drowning) i CNN Bottleneck}
 
-Wdrożono procedurę \textbf{Treningu Dwufazowego (Two-Step Training)}. Moduły CNN i LSTM były początkowo optymalizowane niezależnie od siebie. Po zakończeniu pierwszej fazy ich wagi zostały zamrożone (wyłączono propagację wsteczną w architekturach bazowych). W drugiej fazie trenowano wyłącznie moduł łączący (Bottleneck oraz warstwy klasyfikatora). Poprawnie przeprowadzona procedura uczenia pozwoliła modelowi wygenerować dodatni wynik finansowy podczas ewaluacji na zbiorze testowym, przy wskaźniku trafności (Accuracy) utrzymującym się w okolicach 69\%.
-
-\chapter{Ewaluacja Rynkowa: Walk-Forward Optimization}
-
-Z uwagi na zjawisko niestacjonarności szeregów finansowych oraz zmiany reżimów makroekonomicznych, weryfikacja modelu wymagała zastosowania odpowiedniej procedury testowej.
-
-\section{Walidacja z oknem rozszerzającym się (Expanding Window)}
-Zamiast korzystać z klasycznej walidacji krzyżowej (k-fold), zaimplementowano metodę \textbf{Walk-Forward Optimization (WFO)}. Okres badawczy podzielono na trzy przedziały ewaluacyjne (foldy). 
-Moduły bazowe odpowiedzialne za ekstrakcję cech pozostawiono bez zmian, natomiast wagi klasyfikatora hybrydowego były cyklicznie re-inicjowane i trenowane na powiększającym się zbiorze danych historycznych. Metoda ta symulowała rzeczywisty proces aktualizacji algorytmu w miarę upływu czasu i dostępności nowych informacji o rynku.
-
-\section{Wyniki symulacji Out-Of-Sample}
-Zastosowanie trójetapowej weryfikacji Walk-Forward przy zachowaniu parametrów ryzyka (Fixed Fractional Risk 2\%) oraz ograniczeń czasowych (Concurrency Cooldown) skutkowało przyrostem wirtualnego kapitału we wszystkich trzech oknach ewaluacyjnych:
+Pierwsze eksperymenty oparte na bezpośredniej konkatenacji wektorów cech wykazały krytyczny problem dysproporcji wymiarowości:
 \begin{itemize}
-    \item \textbf{Fold 1}: Wzrost wartości kapitału początkowego (10 000,00 USD) do poziomu 142 371,37 USD.
-    \item \textbf{Fold 2}: Reinwestycja zgromadzonych środków, skutkująca przyrostem kapitału do wartości 778 885,33 USD.
-    \item \textbf{Fold 3}: Ostateczny przyrost portfela inwestycyjnego, zamykający badanie z wynikiem 3 339 196,05 USD.
+    \item Moduł konwolucyjny (CNN) po spłaszczeniu map cech generował wektor o rozmiarze \textbf{25\,088}.
+    \item Moduł rekurencyjny (BiLSTM) po mechanizmie uwagi dostarczał wektor o rozmiarze \textbf{256}.
 \end{itemize}
+W połączonym wektorze cechy wizualne stanowiły niemal 99\% wszystkich wejść klasyfikatora. W procesie wstecznej propagacji błędu gradienty z warstwy w pełni połączonej były niemal całkowicie zdominowane przez wagi powiązane z obrazem, marginalizując wpływ cech numerycznych. Zjawisko to nazwano \textbf{utonięciem gradientu} (\textit{Gradient Drowning}).
 
-Otrzymana krzywa kapitału wskazuje, że połączenie analizy wizualnej z danymi numerycznymi w modelu hybrydowym – wsparte metodologią kroczącej kalibracji wag decyzyjnych – pozwala algorytmowi utrzymać zdolność predykcyjną na zbiorach typu Out-Of-Sample.
+Aby przywrócić symetrię informacyjną, zaprojektowano warstwę redukującą wymiarowość wyjścia splotowego: \textbf{CNN Bottleneck}:
+\begin{equation}
+    x_{\text{cnn\_bottleneck}} = \text{BatchNorm1d}(\text{ReLU}(\text{Linear}(25088, 256)(x_{\text{cnn}})))
+\end{equation}
+Warstwa ta skompresowała reprezentację wizualną do rozmiaru 256, dzięki czemu fuzja realizowana jest przez konkatenację równorzędnych wektorów:
+\begin{equation}
+    x_{\text{fused}} = [x_{\text{cnn\_bottleneck}} \,;\, x_{\text{lstm}}] \in \mathbb{R}^{512}
+\end{equation}
+Głowa fuzji składa się z warstwy gęstej (512 neuronów na 256), normalizacji partii, aktywacji ReLU, warstwy Dropout ($p=0{,}4$) oraz wyjściowej warstwy liniowej generującej prawdopodobieństwa a posteriori.
+
+Kompletną architekturę dwustrumieniowej fuzji multimodalnej wraz z wyodrębnieniem modułu kompresującego CNN Bottleneck przedstawiono na Rysunku~\ref{fig:hybrid_multimodal_architecture}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=0.8cm and 0.8cm,
+    font=\small,
+    inp/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners, align=center, inner sep=5pt},
+    frozen/.style={draw=gray!70!black, fill=gray!12, thick, rounded corners, align=center, inner sep=5pt},
+    trainable/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners, align=center, inner sep=5pt},
+    fuse/.style={draw=purple!80!black, fill=purple!10, thick, rounded corners, align=center, inner sep=5pt}
+]
+    % Inputs
+    \node[inp] (img_in) {\textbf{Wykres Świecowy (2D)}\\Obraz RGB: $3 \times 224 \times 224$};
+    \node[inp, right=2.8cm of img_in] (tab_in) {\textbf{Szereg Czasowy (1D)}\\Tensor cech: $20 \times 11$};
+
+    % Frozen Backbones (Phase 1)
+    \node[frozen, below=1.0cm of img_in, text width=4.8cm] (cnn_bb) {
+        \textbf{CustomCandlestickCNN}\\
+        \footnotesize
+        4 bloki splotowe (Conv2d, BN, ReLU, MaxPool)\\
+        \textbf{Wagi zamrożone w Fazie 2}\\
+        Wyjście spłaszczone: \textbf{25\,088 cech}
+    };
+
+    \node[frozen, below=1.0cm of tab_in, text width=4.8cm] (lstm_bb) {
+        \textbf{LSTMBaseline}\\
+        \footnotesize
+        3x BiLSTM + Additive Attention + LayerNorm\\
+        \textbf{Wagi zamrożone w Fazie 2}\\
+        Wektor kontekstu: \textbf{256 cech}
+    };
+
+    % CNN Bottleneck (Trainable)
+    \node[trainable, below=1.0cm of cnn_bb, text width=4.8cm] (bottleneck) {
+        \textbf{CNN Bottleneck (Uczony)}\\
+        \footnotesize
+        Linear ($25\,088 \rightarrow 256$)\\
+        ReLU + BatchNorm1d(256)\\
+        \textbf{Wektor skompresowany: 256 cech}
+    };
+
+    % Connections from inputs to backbones
+    \draw[->, thick] (img_in) -- (cnn_bb);
+    \draw[->, thick] (tab_in) -- (lstm_bb);
+    \draw[->, thick] (cnn_bb) -- (bottleneck);
+
+    % Concatenation Node
+    \node[fuse, below right=1.2cm and -0.8cm of bottleneck, text width=8.5cm] (concat) {
+        \textbf{Konkatenacja Wektorów Cech (Late Fusion)}\\
+        $x_{\text{fused}} = [x_{\text{cnn\_bottleneck}} \,;\, x_{\text{lstm}}] \in \mathbb{R}^{256 + 256} = \mathbb{R}^{512}$
+    };
+
+    \draw[->, thick] (bottleneck) |- (concat);
+    \draw[->, thick] (lstm_bb) |- (concat);
+
+    % Classification Head (Trainable)
+    \node[trainable, below=0.9cm of concat, text width=8.5cm] (fhead) {
+        \textbf{Głowica Decyzyjna Fuzji (Uczona w Fazie 2)}\\
+        \footnotesize
+        Linear ($512 \rightarrow 256$) $\rightarrow$ BatchNorm1d(256) $\rightarrow$ ReLU $\rightarrow$ Dropout ($p=0{,}4$)\\
+        Linear ($256 \rightarrow 2$) $\rightarrow$ Softmax $\rightarrow$ $[P(\text{No-Buy}), \; P(\text{Buy})]$
+    };
+
+    \draw[->, thick] (concat) -- (fhead);
+
+    % Legend
+    \node[draw=gray!40, fill=white, rounded corners, font=\scriptsize, align=left, below=0.6cm of fhead] (leg) {
+        \textbf{Legenda:} \quad 
+        \tikz[baseline=-0.5ex]\node[frozen, scale=0.7]{Zamrożony szkielet (Faza 1)}; \quad
+        \tikz[baseline=-0.5ex]\node[trainable, scale=0.7]{Warstwy uczone w Fazie 2};
+    };
+
+\end{tikzpicture}%
+}
+\caption{Architektura dwustrumieniowej fuzji multimodalnej Hybrid\_CNN\_LSTM z warstwą kompresującą CNN Bottleneck i procedurą Treningu Dwufazowego}
+\label{fig:hybrid_multimodal_architecture}
+\end{figure}
+
+\section{Asynchroniczne przeuczenie i Trening Dwufazowy (Two-Step Training)}
+
+Drugim zdiagnozowanym wyzwaniem była drastyczna asymetria tempa zbieżności obu gałęzi sieci podczas równoczesnego treningu od podstaw (\textit{end-to-end}):
+\begin{itemize}
+    \item Moduł wizyjny CNN ze względu na wyraziste krawędzie świec uczył się filtrów splotowych bardzo szybko, osiągając optymalną dokładność po około 12--15 epokach, po czym zaczynał ulegać przeuczeniu na specyfice próbek treningowych.
+    \item Moduł BiLSTM z mechanizmem uwagi na zaszumionych szeregach liczbowych potrzebował ponad 40 epok do znalezienia optymalnych wag kontekstu.
+\end{itemize}
+Równoczesny trening prowadził do sytuacji, w której mechanizm wczesnego zatrzymania (\textit{Early Stopping}) przerywał uczenie w momencie, gdy moduł numeryczny nie osiągnął jeszcze zbieżności.
+
+Rozwiązaniem tego problemu było wdrożenie procedury \textbf{Treningu Dwufazowego (Two-Step Training)}:
+\begin{enumerate}
+    \item \textbf{Faza 1 (Niezależne uczenie modułów bazowych):} Sieć CustomCandlestickCNN oraz sieć LSTMBaseline były optymalizowane osobno na zadaniu klasyfikacji rynkowej, z indywidualnie dobranymi hiperparametrami i współczynnikami uczenia, aż do osiągnięcia minimum błędu walidacyjnego.
+    \item \textbf{Faza 2 (Zamrożenie wag i fuzja multimodalna):} Wyuczone wagi modułów bazowych zostały zamrożone (\textit{Freezing Backbones}), wyłączając obliczanie dla nich gradientów. W drugiej fazie trenowano wyłącznie moduł CNN Bottleneck oraz wspólną głowę decyzyjną. Pozwoliło to modelowi skupić się wyłącznie na odkrywaniu zależności synergicznych pomiędzy wyekstrahowanymi uprzednio cechami obrazu i szeregów czasowych.
+\end{enumerate}
+
+\section{Funkcja straty: Focal Loss ważona stopą zwrotu}
+
+Ze względu na naturalną asymetrię rynkową (gdzie silne wybicia cenowe występują rzadziej niż okresy konsolidacji), klasyczna funkcja straty Cross-Entropy faworyzuje pasywność modelu. W pracy zastosowano funkcję \textbf{Focal Loss}~\cite{lin2017focalloss} z dynamicznym ważeniem wartością bezwzględną zwrotu z transakcji:
+\begin{equation}
+    FL(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t) \times \left(1 + 3 \cdot \min\left(\left|\frac{\Delta P}{100}\right|, 1\right)\right)
+\end{equation}
+gdzie parametr skupienia $\gamma=2{,}0$ obniża wagę łatwych do sklasyfikowania próbek szumowych, zmuszając sieć do koncentracji na trudnych i wysoce zyskownych momentach zwrotnych na rynku.
+
+Szczegółowe zestawienie hiperparametrów treningowych, konfiguracji optymalizatorów oraz rozkładu parametrów uczonych dla wszystkich analizowanych wariantów architektonicznych przedstawiono w Tabeli~\ref{tab:training_hyperparameters}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Hiperparametr / Cecha Treningu} & \textbf{CustomCandlestickCNN} & \textbf{LSTMBaseline} & \textbf{Hybrid\_CNN\_LSTM} \\
+\midrule
+Modalność Wejściowa & Obraz RGB ($3 \times 224 \times 224$) & Tensor ($20 \times 11$) & Obraz RGB + Tensor cech \\
+Optymalizator & Adam & Adam & Adam \\
+Współczynnik Uczenia (Learning Rate) & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ & $5 \times 10^{-4}$ (Faza 2) \\
+Rozmiar Partii (Batch Size) & 32 & 32 & 32 \\
+Współczynnik Dropout & $0{,}3$ & $0{,}4$ & $0{,}4$ \\
+Metoda Normalizacji & Batch Normalization & Layer Normalization & BatchNorm + LayerNorm \\
+Funkcja Straty & Focal Loss ($\gamma = 2{,}0$) & Focal Loss ($\gamma = 2{,}0$) & Return-Weighted Focal Loss \\
+Wczesne Zatrzymanie (Patience) & 4 epoki & 4 epoki & 4 epoki \\
+Procedura Uczenia & Jednofazowa & Jednofazowa & Dwufazowa (Two-Step) \\
+\midrule
+Parametry Zamrożone (Backbones) & 0 & 0 & 1\,066\,393 \\
+Parametry Uczone (Aktywne) & 1\,703\,746 & 985\,027 & 6\,555\,626 \\
+\midrule
+\textbf{Łączna Liczba Parametrów} & \textbf{1\,703\,746} & \textbf{985\,027} & \textbf{7\,622\,019} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Zestawienie hiperparametrów treningowych i specyfikacji optymalizacyjnej badanych modeli}
+\label{tab:training_hyperparameters}
+\end{table}

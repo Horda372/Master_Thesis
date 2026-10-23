@@ -1,33 +1,130 @@
-\chapter{Model Hybrydowy i Trening Dwufazowy}
+\chapter{Ewaluacja Rynkowa i Badanie Ablacyjne (Walk-Forward Optimization)}
 
-Kluczowym elementem projektu była fuzja wyodrębnionych cech wizualnych (z wykresów) oraz numerycznych (z szeregów czasowych). W procesie tym zdiagnozowano i rozwiązano dwa fundamentalne problemy sztucznej inteligencji.
+Wiarygodna ocena algorytmicznych systemów transakcyjnych w środowisku niestacjonarnym wymaga metodologii wykluczającej wszelkie formy błędu poznawczego (\textit{data snooping bias})~\cite{lopezdeprado2018}. W rozdziale tym przedstawiono wyniki eksperymentów rynkowych przeprowadzonych w procedurze kroczącej walidacji z oknem rozszerzającym się (\textit{Walk-Forward Optimization})~\cite{pardo2008wfo} na danych całkowicie niewidzianych (\textit{Out-Of-Sample}) dla benchmarkowej pary walutowej \textbf{EUR/USD}.
 
-\section{Diagnoza utonięcia gradientu (Gradient Drowning)}
-W pierwszych eksperymentach połączono wyjścia obu sieci (Custom CNN i BiLSTM) w jeden wektor dla klasyfikatora. Odkryto zjawisko utonięcia gradientu: sieć wizyjna generowała ogromny wektor 25 088 cech, podczas gdy sieć LSTM dostarczała zaledwie 256. W efekcie wagi warstw w pełni połączonych ignorowały model numeryczny, traktując go jako statystyczny szum.
+\section{Metodologia Kroczącej Walidacji Walk-Forward (Expanding Window)}
 
-Aby przywrócić sprawiedliwą wagę obu zmysłom, wdrożono dedykowane, kompresujące wąskie gardło na wyjściu z modułu obrazowego: \textbf{CNN Bottleneck} (\textit{Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm1d}). Skompresowało ono wizję do rozmiaru 256, dzięki czemu głowa fuzji przyjmowała zbalansowany wektor o rozmiarze 512 (256 z CNN + 256 z LSTM).
+Klasyczna walidacja krzyżowa ($k$-fold cross-validation), powszechnie stosowana w zadaniach widzenia komputerowego, w analizie szeregów finansowych prowadzi do kardynalnego błędu metodologicznego: losowe mieszanie próbek powoduje, że model uczy się na danych z przyszłości, aby prognozować przeszłość~\cite{lopezdeprado2018}. 
 
-\section{Diagnoza asynchronicznego przeuczenia (Asynchronous Overfitting)}
-Kolejną przeszkodą była skrajna asymetria prędkości uczenia obu modułów. Trenowanie całej Hybrydy od zera skutkowało tym, że sieć konwolucyjna rozpoznawała geometrię świec w 15 epokach i zaczynała się przeuczać. Moduł LSTM potrzebował jednak około 46 epok na znalezienie prawidłowości liczbowych. W rezultacie mechanizm Early Stopping przerywał trening zbyt szybko.
-
-Rozwiązaniem okazał się \textbf{Trening Dwufazowy (Two-Step Training)}. Moduł CNN i LSTM trenowano całkowicie osobno, aż osiągnęły one niezależne optima. Następnie ich architektury i wyuczone wagi załadowano do modelu zbiorczego i zamrożono (wyłączając propagację wsteczną w tych modułach). Uczono od nowa wyłącznie Głowę Fuzji (Bottleneck i klasyfikator), co pozwoliło systemowi skupić się wyłącznie na szukaniu korelacji między obrazem a liczbami. Skuteczność poprawnie złożonej Hybrydy poskutkowała wygenerowaniem zysku rzędu 130 808 USD na zbiorze testowym w restrykcyjnym reżimie inwestycyjnym 2\%.
-
-
-\chapter{Ewaluacja Rynkowa: Walk-Forward Optimization}
-
-Rynek finansowy charakteryzuje się niestacjonarnością. Ostatnim wyzwaniem była stabilizacja systemu przed zmianami reżimów makroekonomicznych, gdzie rynki reagują inaczej w dobie kryzysu, a inaczej w hossie.
-
-\section{Krocząca walidacja (Expanding Window)}
-Statyczne modele zawodzą z biegiem czasu, dlatego zaimplementowano proces **Walk-Forward Optimization (WFO)** z oknem rozszerzającym się. Dane z lat 2012-2024 podzielono na 3 foldy ewaluacyjne (części historii Out-Of-Sample). Moduły bazowe pozostawały zamrożone na wiedzy podstawowej, natomiast Głowa Fuzji była co kilka lat resetowana i trenowana na coraz świeższym zakresie dat. Dzięki temu sztuczna inteligencja na bieżąco dostosowywała wagi – ewoluując i dynamicznie decydując, czy w nadchodzących warunkach rynkowych bardziej ufać kształtom świec (CNN), czy ciągom liczbowym (LSTM).
-
-\section{Ostateczne wyniki w symulacji funduszowej}
-Złożenie 3 okresów testowych (nieskończony test w nieznanej modelowi przyszłości Out-Of-Sample) w rygorystycznym środowisku (Fixed Fractional Risk 2\%, spread, Concurrency Cooldown) udowodniło potęgę takiego podejścia. 
-
-Krzywa kapitału, startując z 10 000 USD, wygenerowała zjawiskowy wzrost:
+Aby zagwarantować pełną zgodność z wektorem czasu, zaimplementowano procedurę \textbf{Walk-Forward Optimization (WFO)} z oknem rozszerzającym się (\textit{Expanding Window})~\cite{pardo2008wfo}. Całość 10-letniego korpusu danych (2016--2026) podzielono na 3 kolejne, nienakładające się na siebie fazy ewaluacyjne:
 \begin{itemize}
-    \item \textbf{Fold 1}: Zysk do 132 214 USD
-    \item \textbf{Fold 2}: Reinwestycja kapitału i wzrost do 682 597 USD
-    \item \textbf{Fold 3}: Zamknięcie portfela na poziomie 4 027 055 USD
+    \item \textbf{Fold 1:} Zbiór treningowy: 2016--2022 (60\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: sierpień 2022 -- listopad 2023 (330 dni transakcyjnych EUR/USD).
+    \item \textbf{Fold 2:} Zbiór treningowy: 2016--2023 (73\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: listopad 2023 -- marzec 2025 (331 dni transakcyjnych EUR/USD).
+    \item \textbf{Fold 3:} Zbiór treningowy: 2016--2025 (86\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: marzec 2025 -- lipiec 2026 (356 dni transakcyjnych EUR/USD).
 \end{itemize}
+Łączny horyzont testowy obejmuje \textbf{ponad 1\,000 dni transakcyjnych} (4 lata nieprzerwanej symulacji rynkowej na danych niewidzianych). W każdym foldzie modele były trenowane od podstaw, a następnie poddawane testowi na danych z kolejnego, przyszłego okresu.
 
-Wykorzystanie fuzji multimodalnej ze zwalczonym utonięciem gradientu i adaptacyjną, ewoluującą w czasie głową fuzji doprowadziło do stworzenia potężnego klasyfikatora finansowego. Model nie tylko unika overfittingu, ale udowadnia, że łączenie analizy obrazu z logiką szeregów czasowych stanowi przewagę na współczesnych rynkach algorytmicznych.
+Chronologiczny podział zbioru danych na kolejne rozszerzające się okna treningowe oraz testowe segmenty walidacji rynkowej zilustrowano na Rysunku~\ref{fig:wfo_expanding_window_timeline}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    bar_train/.style={fill=blue!20, draw=blue!80!black, thick, rounded corners=2pt},
+    bar_test/.style={fill=teal!30, draw=teal!80!black, thick, rounded corners=2pt}
+]
+    % Time axis
+    \draw[->, thick] (0,0) -- (12.5,0) node[right] {Oś Czasu (Lata)};
+    \foreach \x/\yr in {0/2016, 2/2018, 4/2020, 6/2022, 8/2024, 10/2026} {
+        \draw (\x,0.1) -- (\x,-0.1) node[below] {\yr};
+    }
+
+    % Fold 1
+    \node[left, font=\bfseries] at (0, 3.2) {Fold 1:};
+    \draw[bar_train] (0, 2.9) rectangle (6.5, 3.5) node[midway] {\footnotesize Trening: 2016--2022 (60\% G10)};
+    \draw[bar_test] (6.5, 2.9) rectangle (8.0, 3.5) node[midway] {\footnotesize OOS 1};
+    \node[right, font=\scriptsize] at (8.1, 3.2) {330 dni EUR/USD (VIII 2022 -- XI 2023)};
+
+    % Fold 2
+    \node[left, font=\bfseries] at (0, 2.0) {Fold 2:};
+    \draw[bar_train] (0, 1.7) rectangle (8.0, 2.3) node[midway] {\footnotesize Trening: 2016--2023 (73\% G10)};
+    \draw[bar_test] (8.0, 1.7) rectangle (9.5, 2.3) node[midway] {\footnotesize OOS 2};
+    \node[right, font=\scriptsize] at (9.6, 2.0) {331 dni EUR/USD (XI 2023 -- III 2025)};
+
+    % Fold 3
+    \node[left, font=\bfseries] at (0, 0.8) {Fold 3:};
+    \draw[bar_train] (0, 0.5) rectangle (9.5, 1.1) node[midway] {\footnotesize Trening: 2016--2025 (86\% G10)};
+    \draw[bar_test] (9.5, 0.5) rectangle (11.0, 1.1) node[midway] {\footnotesize OOS 3};
+    \node[right, font=\scriptsize] at (11.1, 0.8) {356 dni EUR/USD (III 2025 -- VII 2026)};
+
+    % Legend
+    \node[draw=gray!40, fill=white, rounded corners, font=\scriptsize, align=left] at (6.0,-1.2) {
+        \textbf{Legenda:} \quad
+        \tikz[baseline=-0.5ex]\draw[bar_train] (0,0) rectangle (0.8,0.3); \ Okno treningowe In-Sample (G10 Universe) \qquad
+        \tikz[baseline=-0.5ex]\draw[bar_test] (0,0) rectangle (0.8,0.3); \ Ewaluacja rynkowa Out-Of-Sample (EUR/USD)
+    };
+
+\end{tikzpicture}%
+}
+\caption{Harmonogram kroczącej walidacji Walk-Forward Optimization z oknem rozszerzającym się (\textit{Expanding Window}) na parze EUR/USD}
+\label{fig:wfo_expanding_window_timeline}
+\end{figure}
+
+\section{Wyniki symulacji funduszowej na parze EUR/USD}
+
+Ewaluację przeprowadzono w reżimie brokerskim ECN przy kapitale początkowym $10\,000{,}00$ USD, z uwzględnieniem stałego ryzyka 2\% na pozycję, blokady depozytu zabezpieczającego (maksymalnie 80\% Free Margin), spreadu 1,5 pipsa, dziennych punktów swapowych oraz prowizji maklerskiej 0,007\%.
+
+Otwarcie pozycji uzależniono od przekroczenia skalibrowanego progu prawdopodobieństwa klasy wzrostowej: 0,60 dla modelu LSTM, 0,70 dla CNN oraz 0,75 dla modelu hybrydowego. Wyższy próg decyzyjny dla architektury hybrydowej wymusza zgodność sygnałów z obu gałęzi sieci przed realizacją zlecenia, co eliminuje pozycje o niskiej pewności.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Model / Okres} & \textbf{Fold 1 (2022--2023)} & \textbf{Fold 2 (2023--2025)} & \textbf{Fold 3 (2025--2026)} & \textbf{Wynik Końcowy} \\ \hline
+\textbf{LSTM} & $12\,409{,}57$ USD (53 tr.) & $11\,459{,}07$ USD (24 tr.) & $11\,459{,}07$ USD (0 tr.) & \textbf{11 459,07 USD} \\ 
+\textbf{CNN} & $10\,000{,}00$ USD (0 tr.) & $11\,419{,}86$ USD (31 tr.) & $12\,456{,}46$ USD (13 tr.) & \textbf{12 456,46 USD} \\ 
+\textbf{HYBRID} & $13\,056{,}68$ USD (34 tr.) & $14\,735{,}43$ USD (34 tr.) & $15\,153{,}90$ USD (13 tr.) & \textbf{15 153,90 USD} \\ \hline
+\end{tabular}
+}
+\caption{Przebieg kapitału w kolejnych oknach Out-Of-Sample dla pary EUR/USD}
+\label{tab:wfo_folds_eurusd}
+\end{table}
+
+\section{Badanie Ablacyjne (Ablation Study) i Weryfikacja Hipotezy}
+
+W celu precyzyjnego zweryfikowania hipotezy badawczej o synergii cech multimodalnych, przeprowadzono formalne \textbf{badanie ablacyjne (Ablation Study)}. Porównano zachowanie trzech wariantów architektonicznych poddanych identycznym warunkom rynkowym:
+\begin{enumerate}
+    \item \textbf{Grupa kontrolna 1 (model sekwencyjny: LSTMBaseline):} Podejście klasyczne oparte wyłącznie na 11-wymiarowych wektorach liczbowych.
+    \item \textbf{Grupa kontrolna 2 (model wizyjny: CustomCandlestickCNN):} Podejście oparte wyłącznie na analizie obrazów wykresów świecowych.
+    \item \textbf{Model docelowy (hybryda multimodalna: Hybrid\_CNN\_LSTM):} Zintegrowana architektura fuzji późnej z modułem CNN Bottleneck i mechanizmem uwagi.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model Badawczy} & \textbf{Kapitał Końcowy} & \textbf{Zwrot Netto (ROI)} & \textbf{Transakcje} & \textbf{Win Rate} & \textbf{Maksymalny DD} & \textbf{Wskaźnik Calmara} \\
+\midrule
+\textbf{LSTMBaseline}      & $11\,459{,}07$ USD & $+14{,}59\%$ & 77 & $36{,}4\%$ & $-19{,}31\%$ & 0,76 \\
+\textbf{CustomCandlestickCNN} & $12\,456{,}46$ USD & $+24{,}56\%$ & 44 & $47{,}7\%$ & $-9{,}95\%$  & 2,47 \\
+\textbf{Hybrid\_CNN\_LSTM} & $\mathbf{15\,153{,}90\text{ \textbf{USD}}}$ & $\mathbf{+51{,}54\%}$ & \textbf{81} & $\mathbf{44{,}4\%}$ & $\mathbf{-9{,}46\%}$ & \textbf{5,45} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Zbiorcze zestawienie wyników badania ablacyjnego i wskaźników ryzyka na parze EUR/USD (2022--2026)}
+\label{tab:ablation_study_summary}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{img/wfo_transfer_eurusd_comparison.png}
+\caption{Krzywe kapitału modeli w badaniu Walk-Forward na EUR/USD (Out-Of-Sample 2022--2026)}
+\label{fig:wfo_eurusd_curve}
+\end{figure}
+
+\section{Interpretacja Wyników i Wnioski Jakościowe}
+
+Analiza porównawcza krzywych kapitału (Rysunek \ref{fig:wfo_eurusd_curve}) oraz wskaźników statystycznych (Tabela \ref{tab:ablation_study_summary}) prowadzi do następujących wniosków badawczych:
+\begin{enumerate}
+    \item \textbf{Potwierdzenie hipotezy o synergii multimodalnej:} Model hybrydowy wygenerował skumulowany zysk na poziomie \textbf{+51,54\%}, co stanowi wynik ponad dwukrotnie wyższy od modelu czysto wizyjnego CNN (+24,56\%) oraz ponad trzykrotnie wyższy od modelu numerycznego LSTM (+14,59\%). Dowodzi to, że fuzja modalności nie jest prostą sumą cech, lecz tworzy nową jakość predykcyjną.
+    \item \textbf{Asymetria ryzyka i obsunięcia kapitału (Drawdown):} Model sekwencyjny LSTM zanotował bardzo wysokie maksymalne obsunięcie kapitału ($-19{,}31\%$). Szeregi liczbowe bez kontekstu przestrzennego są podatne na fałszywe sygnały w okresach nagłych skoków zmienności. Model hybrydowy dzięki korekcie z modułu CNN ograniczył maksymalny Drawdown do zaledwie \textbf{$-9{,}46\%$}, oferując najwyższy profil bezpieczeństwa inwestycyjnego.
+    \item \textbf{Selektywność i odporność na koszty transakcyjne:} Przy stosunku zysku do ryzyka 2:1 (Take Profit 2 ATR, Stop Loss 1 ATR), teoretyczny próg rentowności wynosi 33,33\%. Wszystkie trzy modele przekroczyły ten próg na danych niewidzianych (36{,}4\%--47{,}7\%), jednak to model hybrydowy wykazał największą stabilność, generując zysk we wszystkich trzech oknach czasowych.
+\end{enumerate}
