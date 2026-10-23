@@ -1,6 +1,0 @@
-\contentsline {listing}{\numberline {1.1}{\ignorespaces Inicjalizacja ESP32}}{7}{listing.1.1}%
-\contentsline {listing}{\numberline {2.1}{\ignorespaces Funkcja @mqtt.on\_connect()}}{11}{listing.2.1}%
-\contentsline {listing}{\numberline {2.2}{\ignorespaces Saved message}}{11}{listing.2.2}%
-\contentsline {listing}{\numberline {2.3}{\ignorespaces Proces dodawania użytkownika do bazy}}{13}{listing.2.3}%
-\contentsline {listing}{\numberline {3.1}{\ignorespaces sendCredentials}}{17}{listing.3.1}%
-\contentsline {listing}{\numberline {3.2}{\ignorespaces Message history}}{21}{listing.3.2}%

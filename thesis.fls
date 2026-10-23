@@ -1,6 +1,6 @@
-PWD e:\Studia\WSB\Sem3\Master_Thesis
+PWD e:\Studia\Master_Thesis
 INPUT C:\Users\hordy\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT e:\Studia\WSB\Sem3\Master_Thesis\thesis.tex
+INPUT e:\Studia\Master_Thesis\thesis.tex
 OUTPUT thesis.log
 INPUT .\dyplom.cls
 INPUT dyplom.cls
@@ -416,170 +416,39 @@ INPUT .\introduction.tex
 INPUT .\introduction.tex
 INPUT .\introduction.tex
 INPUT introduction.tex
-INPUT .\chapter2.tex
-INPUT .\chapter2.tex
-INPUT .\chapter2.tex
-INPUT .\chapter2.tex
-INPUT chapter2.tex
-INPUT .\img\esp.png
-INPUT .\img\esp.png
-INPUT .\img\esp.png
-INPUT .\img\esp.png
-INPUT .\img\esp.png
-INPUT .\img\esp.png
-INPUT .\img\esp.png
+INPUT .\chapter2-theory.tex
+INPUT .\chapter2-theory.tex
+INPUT .\chapter2-theory.tex
+INPUT .\chapter2-theory.tex
+INPUT chapter2-theory.tex
 INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\tex-gyre\ec-qtmb.tfm
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\tex-gyre\ec-qtmb.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmmi12.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmex10.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT .\chapter3-Vision_model.tex
+INPUT .\chapter3-Vision_model.tex
+INPUT .\chapter3-Vision_model.tex
+INPUT .\chapter3-Vision_model.tex
+INPUT chapter3-Vision_model.tex
 INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\tex-gyre\ec-qtmri.tfm
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\UMLs\UML_ESP32.png
-INPUT .\chapter3.tex
-INPUT .\chapter3.tex
-INPUT .\chapter3.tex
-INPUT .\chapter3.tex
-INPUT chapter3.tex
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\jknappen\ec\tctt1200.tfm
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\UMLs\LogowanieServer.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\chapter4.tex
-INPUT .\chapter4.tex
-INPUT .\chapter4.tex
-INPUT .\chapter4.tex
-INPUT chapter4.tex
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\BudowaMobileApp.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Login_page.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\img\Main_page_close_on.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\UMLs\ZmianaStanów.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\chapter5.tex
-INPUT .\chapter5.tex
-INPUT .\chapter5.tex
-INPUT .\chapter5.tex
-INPUT chapter5.tex
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\Ja.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\Protokół\sasdsad.drawio.pdf
-INPUT .\chapter6.tex
-INPUT .\chapter6.tex
-INPUT .\chapter6.tex
-INPUT .\chapter6.tex
-INPUT chapter6.tex
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\ESP32.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Docker_server.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\Server users.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\MQTT Server.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Correct_Login.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Main_page_open_off.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Drawer window.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
-INPUT .\img\Message_history.png
+INPUT .\chapter4-lstm.tex
+INPUT .\chapter4-lstm.tex
+INPUT .\chapter4-lstm.tex
+INPUT .\chapter4-lstm.tex
+INPUT chapter4-lstm.tex
+INPUT .\chapter5-hybrid.tex
+INPUT .\chapter5-hybrid.tex
+INPUT .\chapter5-hybrid.tex
+INPUT .\chapter5-hybrid.tex
+INPUT chapter5-hybrid.tex
+INPUT .\chapter6-Summary.tex
+INPUT .\chapter6-Summary.tex
+INPUT .\chapter6-Summary.tex
+INPUT .\chapter6-Summary.tex
+INPUT chapter6-Summary.tex
 INPUT .\summary.tex
 INPUT .\summary.tex
 INPUT .\summary.tex
@@ -588,7 +457,6 @@ INPUT summary.tex
 INPUT .\thesis.bbl
 INPUT .\thesis.bbl
 INPUT thesis.bbl
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\jknappen\ec\ectt1095.tfm
 INPUT .\thesis.lof
 INPUT .\thesis.lof
 INPUT thesis.lof
@@ -596,21 +464,12 @@ OUTPUT thesis.lof
 INPUT .\thesis.lop
 INPUT .\thesis.lop
 INPUT thesis.lop
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmmi12.tfm
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmsy10.tfm
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\cm\cmex10.tfm
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
-INPUT E:\Apps\Latex\MikTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 OUTPUT thesis.lop
 INPUT thesis.aux
 INPUT .\thesis.out
 INPUT .\thesis.out
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tctt1200.pk
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tctt1200.pk
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
-INPUT C:\Users\hordy\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
+INPUT E:\Apps\Latex\MikTeX\fonts\type1\public\amsfonts\cm\cmsy10.pfb
+INPUT E:\Apps\Latex\MikTeX\fonts\type1\public\amsfonts\cm\cmsy10.pfb
 INPUT E:\Apps\Latex\MikTeX\fonts\type1\public\tex-gyre\qtmb.pfb
 INPUT E:\Apps\Latex\MikTeX\fonts\type1\public\tex-gyre\qtmb.pfb
 INPUT E:\Apps\Latex\MikTeX\fonts\type1\public\tex-gyre\qtmr.pfb

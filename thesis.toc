@@ -2,55 +2,51 @@
 \contentsline {chapter}{Streszczenie }{2}{chapter*.1}%
 \contentsline {chapter}{Abstract }{2}{chapter*.2}%
 \setcounter {tocdepth}{2}
-\contentsline {chapter}{Wprowadznie}{3}{chapter*.4}%
-\contentsline {section}{Cel pracy}{4}{section*.5}%
-\contentsline {section}{Zakres pracy}{4}{section*.6}%
-\contentsline {chapter}{\numberline {1\relax .\enspace }Moduł monitorujący}{5}{chapter.1}%
-\contentsline {section}{\numberline {1.1\relax .\enspace }Projekt części sprzętowej}{5}{section.1.1}%
-\contentsline {subsection}{\numberline {1.1.1\relax .\enspace }Mikrokontroler ESP-32 \cite {ESP}}{6}{subsection.1.1.1}%
-\contentsline {subsection}{\numberline {1.1.2\relax .\enspace }Czujnik magnetyczny - kontaktron CMD1423}{6}{subsection.1.1.2}%
-\contentsline {section}{\numberline {1.2\relax .\enspace }Projekt części programowej}{7}{section.1.2}%
-\contentsline {subsection}{\numberline {1.2.1\relax .\enspace }Wykorzystane technologie}{7}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2\relax .\enspace }Inicjalizacja}{7}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3\relax .\enspace }Odbiór wiadomości}{8}{subsection.1.2.3}%
-\contentsline {subsection}{\numberline {1.2.4\relax .\enspace }Dodatkowe funkcje}{9}{subsection.1.2.4}%
-\contentsline {chapter}{\numberline {2\relax .\enspace }Jednostka centralna}{10}{chapter.2}%
-\contentsline {section}{\numberline {2.1\relax .\enspace }Wykorzystane technologie}{10}{section.2.1}%
-\contentsline {section}{\numberline {2.2\relax .\enspace }Broker Eclipse Mosquitto \cite {Mosquitto}}{10}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1\relax .\enspace }Konfiguracja}{10}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3\relax .\enspace }Aplikacja serwerowa (MQTT)}{11}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1\relax .\enspace }Zasada działania}{11}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2\relax .\enspace }Wizualizacja wiadomości MQTT}{11}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4\relax .\enspace }Aplikacja serwerowa (Security)}{12}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1\relax .\enspace }Rejestracja użytkownika}{12}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2\relax .\enspace }Logowanie użytkownika}{13}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3\relax .\enspace }Interfejs graficzny}{14}{subsection.2.4.3}%
-\contentsline {chapter}{\numberline {3\relax .\enspace }Aplikacja mobilna}{15}{chapter.3}%
-\contentsline {section}{\numberline {3.1\relax .\enspace }Wykorzystane technologie}{15}{section.3.1}%
-\contentsline {section}{\numberline {3.2\relax .\enspace }Ekran Logowania (Strona startowa)}{16}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1\relax .\enspace }Logowanie i zarządzanie stanem użytkownika}{16}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2\relax .\enspace }Przyjazny interfejs}{17}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3\relax .\enspace }Komunikacja MQTT}{17}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1\relax .\enspace }Dodawanie i subskrypcja tematów}{17}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2\relax .\enspace }Wymiana wiadomości}{18}{subsection.3.3.2}%
-\contentsline {section}{\numberline {3.4\relax .\enspace }Panel kontroli}{18}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1\relax .\enspace }Kontrola i monitoring}{19}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2\relax .\enspace }Intuicyjne sterowanie}{20}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5\relax .\enspace }Historia wiadomości}{20}{section.3.5}%
-\contentsline {chapter}{\numberline {4\relax .\enspace }Projekt protokołu komunikacyjnego}{22}{chapter.4}%
-\contentsline {section}{\numberline {4.1\relax .\enspace }Wymiana informacji między modułami}{22}{section.4.1}%
-\contentsline {section}{\numberline {4.2\relax .\enspace }Komunikacja: ESP32 - aplikacja mobilna}{23}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1\relax .\enspace }Aplikacja serwerowa: działanie MQTT}{23}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2\relax .\enspace }ESP32: obsługa wiadomości}{23}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3\relax .\enspace }Aplikacja mobilna}{23}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3\relax .\enspace }Podsumowanie}{24}{section.4.3}%
-\contentsline {chapter}{\numberline {5\relax .\enspace }Budowa prototypu}{25}{chapter.5}%
-\contentsline {section}{\numberline {5.1\relax .\enspace }Wykonany prototyp}{25}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1\relax .\enspace }Moduł monitorujący}{25}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2\relax .\enspace }Jednostka centralna}{26}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3\relax .\enspace }Aplikacja mobilna}{27}{subsection.5.1.3}%
-\contentsline {section}{\numberline {5.2\relax .\enspace }Możliwe drogi dalszego rozwoju projektu}{27}{section.5.2}%
-\contentsline {chapter}{Podsumowanie}{28}{chapter*.7}%
-\contentsline {chapter}{Bibliografia}{29}{chapter*.8}%
-\contentsline {chapter}{Spis rysunk\'ow}{30}{chapter*.9}%
-\contentsline {chapter}{Spis listingów}{31}{chapter*.10}%
+\contentsline {chapter}{Wprowadzenie}{3}{chapter*.4}%
+\contentsline {part}{\numberline {I\relax .\enspace }Część teoretyczna}{4}{part.1}%
+\contentsline {chapter}{\numberline {1\relax .\enspace }Zagadnienia teoretyczne}{7}{chapter.1}%
+\contentsline {section}{\numberline {1.1\relax .\enspace }Wstęp do rynków finansowych i handlu algorytmicznego}{7}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1\relax .\enspace }Specyfika rynku Forex}{7}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2\relax .\enspace }Analiza techniczna i wskaźniki zmienności}{7}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3\relax .\enspace }Szum rynkowy i reżimy}{7}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2\relax .\enspace }Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}{7}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1\relax .\enspace }Konwolucyjne Sieci Neuronowe (CNN)}{7}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2\relax .\enspace }Ekstrakcja cech i regularyzacja}{7}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3\relax .\enspace }Budowa dedykowanej architektury klasyfikującej wzorce świecowe}{7}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3\relax .\enspace }Analiza szeregów czasowych (Podejście numeryczne)}{7}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1\relax .\enspace }Rekurencyjne Sieci Neuronowe (RNN)}{7}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2\relax .\enspace }Architektura LSTM (Long Short-Term Memory)}{7}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3\relax .\enspace }Mechanizm Uwagi i Normalizacja}{7}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4\relax .\enspace }Fuzja multimodalna i modele hybrydowe}{7}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1\relax .\enspace }Łączenie różnych danych (tabelaryczne i obrazowe)}{7}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2\relax .\enspace }Problemy w uczeniu hybrydowym: asynchroniczne przeuczenie i utonięcie gradientu}{7}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3\relax .\enspace }Techniki stabilizacji fuzji: Bottleneck i trening dwufazowy}{7}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5\relax .\enspace }Ewaluacja i optymalizacja systemów transakcyjnych}{7}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1\relax .\enspace }Ograniczenia tradycyjnych metryk klasyfikacyjnych}{7}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2\relax .\enspace }Metodologia testowania historycznego i zarządzanie ryzykiem}{7}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3\relax .\enspace }Walk-Forward Optimization}{7}{subsection.1.5.3}%
+\contentsline {chapter}{\numberline {2\relax .\enspace }Przegląd literatury i pokrewne badania}{8}{chapter.2}%
+\contentsline {part}{\numberline {II\relax .\enspace }Część badawcza}{9}{part.2}%
+\contentsline {chapter}{\numberline {3\relax .\enspace }Metodologia i inżynieria danych}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1\relax .\enspace }Zarządzanie ryzykiem i ewaluacja finansowa}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2\relax .\enspace }Pozyskiwanie danych i globalna standaryzacja (Z-Score)}{10}{section.3.2}%
+\contentsline {chapter}{\numberline {4\relax .\enspace }Model Wizyjny (CNN)}{11}{chapter.4}%
+\contentsline {section}{\numberline {4.1\relax .\enspace }Architektura Custom CNN}{11}{section.4.1}%
+\contentsline {chapter}{\numberline {5\relax .\enspace }Model Numeryczny (LSTM)}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1\relax .\enspace }Architektura BiLSTM z Mechanizmem Uwagi}{12}{section.5.1}%
+\contentsline {chapter}{\numberline {6\relax .\enspace }Model Hybrydowy i Trening Dwufazowy}{13}{chapter.6}%
+\contentsline {section}{\numberline {6.1\relax .\enspace }Zjawisko utonięcia gradientu (Gradient Drowning)}{13}{section.6.1}%
+\contentsline {section}{\numberline {6.2\relax .\enspace }Asynchroniczne przeuczenie (Asynchronous Overfitting)}{13}{section.6.2}%
+\contentsline {chapter}{\numberline {7\relax .\enspace }Ewaluacja Rynkowa: Walk-Forward Optimization}{14}{chapter.7}%
+\contentsline {section}{\numberline {7.1\relax .\enspace }Walidacja z oknem rozszerzającym się (Expanding Window)}{14}{section.7.1}%
+\contentsline {section}{\numberline {7.2\relax .\enspace }Wyniki symulacji Out-Of-Sample}{14}{section.7.2}%
+\contentsline {chapter}{\numberline {8\relax .\enspace }Model Hybrydowy i Trening Dwufazowy}{15}{chapter.8}%
+\contentsline {section}{\numberline {8.1\relax .\enspace }Diagnoza utonięcia gradientu (Gradient Drowning)}{15}{section.8.1}%
+\contentsline {section}{\numberline {8.2\relax .\enspace }Diagnoza asynchronicznego przeuczenia (Asynchronous Overfitting)}{15}{section.8.2}%
+\contentsline {chapter}{\numberline {9\relax .\enspace }Ewaluacja Rynkowa: Walk-Forward Optimization}{16}{chapter.9}%
+\contentsline {section}{\numberline {9.1\relax .\enspace }Krocząca walidacja (Expanding Window)}{16}{section.9.1}%
+\contentsline {section}{\numberline {9.2\relax .\enspace }Ostateczne wyniki w symulacji funduszowej}{16}{section.9.2}%
+\contentsline {chapter}{Podsumowanie}{17}{chapter*.5}%
+\contentsline {chapter}{Bibliografia}{18}{chapter*.6}%
+\contentsline {chapter}{Spis rysunk\'ow}{19}{chapter*.7}%
+\contentsline {chapter}{Spis listingów}{20}{chapter*.8}%

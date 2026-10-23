@@ -1,0 +1,11 @@
+\chapter{Model Numeryczny (LSTM)}
+
+Kolejnym etapem była budowa architektury odpowiedzialnej za przetwarzanie ustrukturyzowanych danych numerycznych w formie szeregów czasowych. Celem tego modułu jest ekstrakcja zależności matematycznych, które uzupełniają informacje przestrzenne pochodzące z modelu wizyjnego.
+
+\section{Architektura BiLSTM z Mechanizmem Uwagi}
+
+Do analizy surowych ciągów liczbowych wykorzystano strukturę \textbf{LSTMBaseline}. Wdrożono model oparty o dwukierunkową pamięć krótko- i długoterminową (BiLSTM). Taka architektura pozwala sieci analizować sekwencje historyczne w obu kierunkach czasowych, uwzględniając kontekst zdarzeń poprzedzających oraz następujących w ramach każdego 20-dniowego okna badawczego.
+
+Model rozbudowano o mechanizm uwagi (\textit{Attention Mechanism}). Zastosowanie tego rozwiązania umożliwia sieci dynamiczne przypisywanie różnych wag poszczególnym dniom w analizowanym okresie, ułatwiając detekcję dni o największym znaczeniu prognostycznym. Działanie poszczególnych warstw ustabilizowano dodatkowo za pomocą techniki \textit{Layer Normalization}, która usprawnia proces optymalizacji wag podczas treningu. 
+
+Architektura numeryczna została skonfigurowana w taki sposób, aby jej warstwa wyjściowa generowała wektor cech o rozmiarze 256. Wektor ten stanowi zwięzłą reprezentację numerycznego stanu rynku, gotową do integracji z danymi wizyjnymi w późniejszych etapach fuzji multimodalnej.

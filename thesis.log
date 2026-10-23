@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.24)  5 JUN 2026 23:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.24)  30 SEP 2026 12:47
 entering extended mode
- \write18 enabled.
+ restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**e:/Studia/WSB/Sem3/Master_Thesis/thesis.tex
-(e:/Studia/WSB/Sem3/Master_Thesis/thesis.tex
+**e:/Studia/Master_Thesis/thesis.tex
+(e:/Studia/Master_Thesis/thesis.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (dyplom.cls
@@ -614,7 +614,7 @@ Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
 \pgfopts@list@add@b@toks=\toks56
 ) (E:\Apps\Latex\MikTeX\tex/latex/tools\shellesc.sty
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
-Package shellesc Info: Unrestricted shell escape enabled on input line 75.
+Package shellesc Info: Restricted shell escape enabled on input line 77.
 )
 \c@minted@FancyVerbLineTemp=\count371
 \@float@every@listing=\toks57
@@ -743,51 +743,29 @@ File: pppdftex.def 2026/03/30 v0.6h Pdfpages driver for pdfTeX (AM)
 \AM@lof@heading=\toks60
 \c@AM@survey=\count393
 \AM@templatesizebox=\box91
-) (thesis.aux
-
-LaTeX Warning: Label `listing:myListing' multiply defined.
-
-
-LaTeX Warning: Label `listing:myListing' multiply defined.
-
-
-LaTeX Warning: Label `listing:myListing' multiply defined.
-
-
-LaTeX Warning: Label `listing:myListing' multiply defined.
-
-
-LaTeX Warning: Label `listing:myListing' multiply defined.
-
-
-LaTeX Warning: Label `rys:Ja.drawio' multiply defined.
-
-
-LaTeX Warning: Label `rys:MQTT Server' multiply defined.
-
-)
+) (thesis.aux)
 \openout1 = `thesis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT4/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT4/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
  (E:\Apps\Latex\MikTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count394
@@ -841,13 +819,13 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 41.
-Package microtype Info: Applying patch `item' on input line 41.
-Package microtype Info: Applying patch `toc' on input line 41.
-Package microtype Info: Applying patch `eqnum' on input line 41.
-Package microtype Info: Applying patch `footnote' on input line 41.
-Package microtype Info: Applying patch `verbatim' on input line 41.
-LaTeX Info: Redefining \microtypesetup on input line 41.
+LaTeX Info: Redefining \microtypecontext on input line 42.
+Package microtype Info: Applying patch `item' on input line 42.
+Package microtype Info: Applying patch `toc' on input line 42.
+Package microtype Info: Applying patch `eqnum' on input line 42.
+Package microtype Info: Applying patch `footnote' on input line 42.
+Package microtype Info: Applying patch `verbatim' on input line 42.
+LaTeX Info: Redefining \microtypesetup on input line 42.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -861,7 +839,7 @@ Package microtype Info: No adjustment of character kerning.
 (E:\Apps\Latex\MikTeX\tex/latex/microtype\mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 41.
+Package hyperref Info: Link coloring OFF on input line 42.
  (thesis.out) (thesis.out)
 \@outlinefile=\write5
 \openout5 = `thesis.out'.
@@ -877,10 +855,10 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 
 pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Pisanie/First_page.pdf, id=222, 597.55246pt x 845.07718pt>
+<Pisanie/First_page.pdf, id=206, 597.55246pt x 845.07718pt>
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf>
-Package pdftex.def Info: Pisanie/First_page.pdf  used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf  used on input line 43.
 (pdftex.def)             Requested size: 597.551pt x 845.07512pt.
 
 
@@ -888,37 +866,32 @@ pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found P
 
 
 pdfTeX warning: pdflatex (file ./Pisanie/First_page.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Pisanie/First_page.pdf, id=224, page=1, 597.55246pt x 845.07718pt>
+<Pisanie/First_page.pdf, id=208, page=1, 597.55246pt x 845.07718pt>
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf, page 1>
-Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 43.
 (pdftex.def)             Requested size: 597.551pt x 845.07512pt.
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf, page 1>
-Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 43.
 (pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf, page 1>
-Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 43.
 (pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf, page 1>
-Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 43.
 (pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
 File: Pisanie/First_page.pdf Graphic file (type pdf)
 <use Pisanie/First_page.pdf, page 1>
-Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 42.
+Package pdftex.def Info: Pisanie/First_page.pdf , page1 used on input line 43.
 (pdftex.def)             Requested size: 597.57834pt x 845.1138pt.
 [1
 
 
  <./Pisanie/First_page.pdf>] (abstract.tex
-Package hyperref Info: Option `pageanchor' set `true' on input line 10.
-
-Overfull \hbox (12.12936pt too wide) in paragraph at lines 10--10
-[]\T1/qtm/m/n/12 (-20) Po an-giel-sku MIKRO-ZARYS PRO-JEK-TU MA-GI-STER-SKIE-GO: CV-TRADINGZgodnie
- []
-
+Package hyperref Info: Option `pageanchor' set `true' on input line 6.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -947,7 +920,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.39 ...ce }Historia wiadomości}{20}{section.3.5}
+l.36 ...LSTM z Mechanizmem Uwagi}{12}{section.5.1}
                                                   % [1
 
 
@@ -960,315 +933,169 @@ l.39 ...ce }Historia wiadomości}{20}{section.3.5}
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.6 \chapter*{Wprowadznie}
-                           [2]
+l.6 \chapter*{Wprowadzenie}
+                            [2]) (chapter2-theory.tex
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.14 \newpage
-              [3
+l.1 \part{Część teoretyczna}
+                                [3
 
-]) (chapter2.tex
+]
 pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1 \chapter{Moduł monitorujący}
-                                   [4]
+l.1 \part{Część teoretyczna}
+                                [4
+
+] [5]
 Rozdzia\PlPrIeC {\l } 1.
-<img/esp.png, id=353, 472.76625pt x 458.71375pt>
-File: img/esp.png Graphic file (type png)
-<use img/esp.png>
-Package pdftex.def Info: img/esp.png  used on input line 14.
-(pdftex.def)             Requested size: 320.0935pt x 310.58434pt.
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 18.
-
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [5
+ [6
 
- <./img/esp.png>]
-Underfull \vbox (badness 4713) has occurred while \output is active []
+]
+Overfull \vbox (83.38316pt too high) has occurred while \output is active []
 
 
-Underfull \vbox (badness 4713) has occurred while \output is active []
+Overfull \vbox (83.38316pt too high) has occurred while \output is active []
 
- [6]
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `cmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-Package hyperref Info: bookmark level for unknown listing defaults to 0 on input line 80.
  [7]
-<UMLs/UML_ESP32.png, id=382, 406.51875pt x 642.14906pt>
-File: UMLs/UML_ESP32.png Graphic file (type png)
-<use UMLs/UML_ESP32.png>
-Package pdftex.def Info: UMLs/UML_ESP32.png  used on input line 89.
-(pdftex.def)             Requested size: 320.0935pt x 505.64607pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8 <./UMLs/UML_ESP32.png>]) (chapter3.tex [9]
 Rozdzia\PlPrIeC {\l } 2.
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 13.
+Underfull \hbox (badness 10000) in paragraph at lines 112--112
+[]|\T1/qtm/m/n/12 (+20) Learning Pre-dic-ti-ve
+ []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 112--112
+\T1/qtm/m/n/12 (+20) Can-dle-stick Pat-terns:
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 115--115
+[]|\T1/qtm/m/n/12 (+20) Thanh Nam Du-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+[]|\T1/qtm/m/n/12 (+20) Investigating Mar-ket
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 116--116
+\T1/qtm/m/n/12 (+20) CNNs on Can-dle-stick
+ []
+
+
+Underfull \hbox (badness 4108) in paragraph at lines 117--117
+[]|\T1/qtm/m/n/12 (+20) Autorzy oce-nia-j� zdol-no�� sie-ci
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 120--120
+[]|\T1/qtm/m/n/12 (+20) Computer Vi-sion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 120--120
+\T1/qtm/m/n/12 (+20) for Cryp-to-cur-ren-cy
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--124
+[]|\T1/qtm/m/n/12 (+20) Exploring Dif-fu-sion
+ []
+
+) (chapter3-Vision_model.tex [8
+
+] [9
+
+]
+Rozdzia\PlPrIeC {\l } 3.
 [10
 
 ]
-Overfull \hbox (11.52661pt too wide) in paragraph at lines 51--51
-[]\T1/cmtt/m/n/12 timestamp: czas odbioru wiadomo�ci, zapisany dla strefy czasowej UTC+1.[] 
- []
-
-<img/MQTT Server.png, id=408, 608.2725pt x 322.95656pt>
-File: img/MQTT Server.png Graphic file (type png)
-<use img/MQTT Server.png>
-Package pdftex.def Info: img/MQTT Server.png  used on input line 60.
-(pdftex.def)             Requested size: 320.0935pt x 169.95389pt.
-[11]
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `cmtt' (encoding: TS1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-Overfull \hbox (60.91455pt too wide) in paragraph at lines 84--84
-[]    \T1/cmtt/m/n/12 hashed_password = bcrypt.hashpw(password.encode(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 utf-8\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ), bcrypt.gensalt())[] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [12 <./img/MQTT Server.png>]
-<UMLs/LogowanieServer.png, id=427, 540.51938pt x 316.18124pt>
-File: UMLs/LogowanieServer.png Graphic file (type png)
-<use UMLs/LogowanieServer.png>
-Package pdftex.def Info: UMLs/LogowanieServer.png  used on input line 93.
-(pdftex.def)             Requested size: 426.79135pt x 249.65982pt.
-<img/Server users.png, id=428, 417.05812pt x 634.62094pt>
-File: img/Server users.png Graphic file (type png)
-<use img/Server users.png>
-Package pdftex.def Info: img/Server users.png  used on input line 101.
-(pdftex.def)             Requested size: 320.0935pt x 487.10059pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [13 <./UMLs/LogowanieServer.png>]) (chapter4.tex [14 <./img/Server users.png>]
-Rozdzia\PlPrIeC {\l } 3.
-<img/BudowaMobileApp.png, id=450, 201.75375pt x 296.60812pt>
-File: img/BudowaMobileApp.png Graphic file (type png)
-<use img/BudowaMobileApp.png>
-Package pdftex.def Info: img/BudowaMobileApp.png  used on input line 19.
-(pdftex.def)             Requested size: 200.59245pt x 294.90114pt.
-[15
-
- <./img/BudowaMobileApp.png>]
-<img/Login_page.png, id=467, 630.10406pt x 682.80093pt>
-File: img/Login_page.png Graphic file (type png)
-<use img/Login_page.png>
-Package pdftex.def Info: img/Login_page.png  used on input line 28.
-(pdftex.def)             Requested size: 320.0935pt x 346.85901pt.
- [16 <./img/Login_page.png>] [17]
-<img/Main_page_close_on.png, id=481, 631.60968pt x 473.51906pt>
-File: img/Main_page_close_on.png Graphic file (type png)
-<use img/Main_page_close_on.png>
-Package pdftex.def Info: img/Main_page_close_on.png  used on input line 87.
-(pdftex.def)             Requested size: 320.0935pt x 239.9742pt.
- [18 <./img/Main_page_close_on.png>]
-<UMLs/ZmianaStanów.png, id=490, 919.18407pt x 595.47469pt>
-File: UMLs/ZmianaStanów.png Graphic file (type png)
-<use UMLs/ZmianaStanów.png>
-Package pdftex.def Info: UMLs/ZmianaStanów.png  used on input line 98.
-(pdftex.def)             Requested size: 426.79135pt x 276.49307pt.
- [19 <./UMLs/ZmianaStanów.png>]
-<img/Drawer window.png, id=498, 630.85687pt x 418.56375pt>
-File: img/Drawer window.png Graphic file (type png)
-<use img/Drawer window.png>
-Package pdftex.def Info: img/Drawer window.png  used on input line 113.
-(pdftex.def)             Requested size: 320.0935pt x 212.37892pt.
-<img/Message_history.png, id=499, 633.86812pt x 481.8pt>
-File: img/Message_history.png Graphic file (type png)
-<use img/Message_history.png>
-Package pdftex.def Info: img/Message_history.png  used on input line 122.
-(pdftex.def)             Requested size: 320.0935pt x 243.30339pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [20 <./img/Drawer window.png>]
-Overfull \hbox (165.86392pt too wide) in paragraph at lines 150--150
-[]    \T1/cmtt/m/n/12 const timestamp = new Date().toLocaleTimeString([], { hour: \TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 2-digit\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 , minute: \TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 2-digit\TS1/cmtt/m/n/12 ' \T1/cmtt/m/n/12 });[] 
- []
-
-
-Overfull \hbox (79.43503pt too wide) in paragraph at lines 150--150
-[]      \T1/cmtt/m/n/12 isSender: topic.includes(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 Window monitor\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ) || topic.includes(\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 Window info\TS1/cmtt/m/n/12 '\T1/cmtt/m/n/12 ),[] 
- []
-
-) (chapter5.tex [21 <./img/Message_history.png>]
 Rozdzia\PlPrIeC {\l } 4.
-<Protokół/Ja.drawio.pdf, id=514, 1064.97874pt x 412.54124pt>
-File: Protokół/Ja.drawio.pdf Graphic file (type pdf)
-<use Protokół/Ja.drawio.pdf>
-Package pdftex.def Info: Protokół/Ja.drawio.pdf  used on input line 10.
-(pdftex.def)             Requested size: 469.47308pt x 181.85863pt.
 
-Overfull \hbox (42.68173pt too wide) in paragraph at lines 10--11
- [][] 
+Overfull \hbox (12.35783pt too wide) in paragraph at lines 25--26
+[]\T1/qtm/m/n/12 (-20) Zdecydowano si� na za-pro-jek-to-wa-nie de-dy-ko-wa-nej ar-chi-tek-tu-ry \T1/qtm/b/n/12 (-20) Cu-stom-Can-dle-stickCNN
  []
 
-[22
-
- <./Protokół/Ja.drawio.pdf>]
-<Protokół/sasdsad.drawio.pdf, id=521, 1051.93pt x 575.14874pt>
-File: Protokół/sasdsad.drawio.pdf Graphic file (type pdf)
-<use Protokół/sasdsad.drawio.pdf>
-Package pdftex.def Info: Protokół/sasdsad.drawio.pdf  used on input line 46.
-(pdftex.def)             Requested size: 469.47308pt x 256.69073pt.
-
-Overfull \hbox (42.68173pt too wide) in paragraph at lines 46--47
- [][] 
- []
-
-
-Underfull \vbox (badness 1616) has occurred while \output is active []
-
-
-Underfull \vbox (badness 1616) has occurred while \output is active []
-
- [23]) (chapter6.tex [24 <./Protokół/sasdsad.drawio.pdf>]
-Rozdzia\PlPrIeC {\l } 5.
-<img/ESP32.png, id=532, 634.62094pt x 593.21625pt>
-File: img/ESP32.png Graphic file (type png)
-<use img/ESP32.png>
-Package pdftex.def Info: img/ESP32.png  used on input line 9.
-(pdftex.def)             Requested size: 320.0935pt x 299.2143pt.
-<img/Docker_server.png, id=533, 276.28218pt x 347.79938pt>
-File: img/Docker_server.png Graphic file (type png)
-<use img/Docker_server.png>
-Package pdftex.def Info: img/Docker_server.png  used on input line 19.
-(pdftex.def)             Requested size: 172.84813pt x 217.58635pt.
-File: img/Server users.png Graphic file (type png)
-<use img/Server users.png>
-Package pdftex.def Info: img/Server users.png  used on input line 24.
-(pdftex.def)             Requested size: 172.84813pt x 263.01418pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [25
-
- <./img/ESP32.png>]
-File: img/MQTT Server.png Graphic file (type png)
-<use img/MQTT Server.png>
-Package pdftex.def Info: img/MQTT Server.png  used on input line 30.
-(pdftex.def)             Requested size: 320.0935pt x 169.95389pt.
-<img/Correct_Login.png, id=540, 629.35126pt x 563.85657pt>
-File: img/Correct_Login.png Graphic file (type png)
-<use img/Correct_Login.png>
-Package pdftex.def Info: img/Correct_Login.png  used on input line 39.
-(pdftex.def)             Requested size: 172.84813pt x 154.85884pt.
-<img/Main_page_open_off.png, id=541, 630.85687pt x 523.9575pt>
-File: img/Main_page_open_off.png Graphic file (type png)
-<use img/Main_page_open_off.png>
-Package pdftex.def Info: img/Main_page_open_off.png  used on input line 44.
-(pdftex.def)             Requested size: 172.84813pt x 143.55708pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [26 <./img/Docker_server.png>]
-File: img/Drawer window.png Graphic file (type png)
-<use img/Drawer window.png>
-Package pdftex.def Info: img/Drawer window.png  used on input line 53.
-(pdftex.def)             Requested size: 172.84813pt x 114.68066pt.
-File: img/Message_history.png Graphic file (type png)
-<use img/Message_history.png>
-Package pdftex.def Info: img/Message_history.png  used on input line 57.
-(pdftex.def)             Requested size: 172.84813pt x 131.38162pt.
-) (summary.tex [27 <./img/Correct_Login.png> <./img/Main_page_open_off.png>]) (thesis.bbl [28
+) (chapter4-lstm.tex [11
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 21--25
-[]\T1/qtm/m/n/10.95 (+20) Espressif Sys-tems.  Esp32 wi-fi li-bra-ry.  []$\T1/cmtt/m/n/10.95 https : / / github . com / espressif /
+Rozdzia\PlPrIeC {\l } 5.
+) (chapter5-hybrid.tex [12
+
+]
+Rozdzia\PlPrIeC {\l } 6.
+[13
+
+]
+Rozdzia\PlPrIeC {\l } 7.
+) (chapter6-Summary.tex [14
+
+]
+Rozdzia\PlPrIeC {\l } 8.
+[15
+
+]
+Rozdzia\PlPrIeC {\l } 9.
+
+Overfull \hbox (36.73166pt too wide) in paragraph at lines 21--22
+[]\T1/qtm/m/n/12 (-20) Statyczne mo-de-le za-wo-dz� z bie-giem cza-su, dla-te-go za-im-ple-men-to-wa-no pro-ces **Walk-Forward
  []
 
+) (summary.tex [16
 
-Underfull \hbox (badness 4531) in paragraph at lines 27--30
-[]\T1/qtm/m/n/10.95 (+20) Nick O'Leary.  Pub-subc-lient mqtt li-bra-ry.  []$\T1/cmtt/m/n/10.95 https : / / github . com / knolleary /
- []
+]) (thesis.bbl [17
 
+]
 
-Underfull \hbox (badness 1210) in paragraph at lines 56--59
-[]\T1/qtm/m/n/10.95 (+20) Mozilla Con-tri-bu-tors.  Ja-va-script ^^V dy-na-mic client-side scrip-ting.  []$\T1/cmtt/m/n/10.95 https : / / www .
- []
+LaTeX Warning: Empty `thebibliography' environment on input line 3.
 
-
-Underfull \hbox (badness 1270) in paragraph at lines 86--90
-\T1/qtm/m/n/10.95 (+20) in-di-ca-ting that this pac-ka-ge has built-in ty-pe dec-la-ra-tions.  []$\T1/cmtt/m/n/10.95 https : / / github . com /
- []
-
-) [29
+) [18
 
 ] (thesis.lof)
 \tf@lof=\write7
 \openout7 = `thesis.lof'.
 
- [30
+ [19
 
 ] (thesis.lop)
 \tf@lop=\write8
 \openout8 = `thesis.lop'.
 
- [31
+ [20
 
 ]
-runsystem(latexminted cleantemp  --timestamp 20260605230349 2EF71E68B4AD97F630480BCEBC1842FB)...executed.
+runsystem(latexminted cleantemp  --timestamp 20260930124700 2EF71E68B4AD97F630480BCEBC1842FB)...disabled (restricted).
 
  (thesis.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
 Package rerunfilecheck Info: File `thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 1369BB8691A8E83A67613B9C48785B01;9132.
+(rerunfilecheck)             Checksum: 90F61FCA63E592286739519128A90FCB;12528.
  ) 
 Here is how much of TeX's memory you used:
- 31894 strings out of 467871
- 617009 string characters out of 5429920
- 1266099 words of memory out of 5000000
- 59937 multiletter control sequences out of 15000+600000
- 661500 words of font info for 132 fonts, out of 8000000 for 9000
+ 31657 strings out of 467871
+ 611924 string characters out of 5429920
+ 1263556 words of memory out of 5000000
+ 59755 multiletter control sequences out of 15000+600000
+ 664542 words of font info for 140 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,17n,121p,3119b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tctt1200.pk> <C:\Users\hordy\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmb.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmr.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmri.pfb>
-Output written on thesis.pdf (35 pages, 2190321 bytes).
+ 123i,17n,121p,1596b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<E:/Apps/Latex/MikTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmb.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmr.pfb><E:/Apps/Latex/MikTeX/fonts/type1/public/tex-gyre/qtmri.pfb>
+Output written on thesis.pdf (24 pages, 395126 bytes).
 PDF statistics:
- 802 PDF objects out of 1000 (max. 8388607)
- 145 named destinations out of 1000 (max. 500000)
- 18465 words of extra memory for PDF output out of 20736 (max. 10000000)
+ 433 PDF objects out of 1000 (max. 8388607)
+ 73 named destinations out of 1000 (max. 500000)
+ 18860 words of extra memory for PDF output out of 20736 (max. 10000000)
 

@@ -1,0 +1,31 @@
+\chapter{Model Hybrydowy i Trening Dwufazowy}
+
+Istotnym elementem badań była integracja wektorów cech uzyskanych z modułu wizyjnego i numerycznego. W trakcie implementacji zidentyfikowano dwa główne problemy wpływające na proces optymalizacji.
+
+\section{Zjawisko utonięcia gradientu (Gradient Drowning)}
+Początkowe eksperymenty, polegające na bezpośrednim łączeniu (konkatenacji) wyjść obu sieci (CNN i BiLSTM), wykazały nieproporcjonalny rozkład wymiarowości. Sieć konwolucyjna generowała wektor o rozmiarze 25 088, podczas gdy model numeryczny dostarczał wektor o rozmiarze 256. Zaobserwowano, że wagi w pełni połączonych warstw klasyfikatora marginalizowały sygnał z modelu LSTM.
+
+W celu przywrócenia proporcji sygnałów wejściowych, zaimplementowano warstwę redukującą wymiarowość wyjścia modułu wizyjnego. Wdrożony \textbf{CNN Bottleneck} (sekwencja warstw \textit{Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm1d}) skompresował wektor wizyjny do rozmiaru 256. W rezultacie połączony wektor trafiający do ostatecznego klasyfikatora miał rozmiar 512, co zrównoważyło wpływ obu domen danych.
+
+\section{Asynchroniczne przeuczenie (Asynchronous Overfitting)}
+Kolejnym zaobserwowanym zjawiskiem była asymetria szybkości konwergencji. Trenowanie pełnego modelu hybrydowego od podstaw powodowało, że moduł CNN zaczynał ulegać przeuczeniu po około 15 epokach, podczas gdy moduł LSTM wymagał średnio 46 epok do minimalizacji funkcji straty. Prowadziło to do suboptymalnego zatrzymywania procesu uczenia (Early Stopping).
+
+Wdrożono procedurę \textbf{Treningu Dwufazowego (Two-Step Training)}. Moduły CNN i LSTM były początkowo optymalizowane niezależnie od siebie. Po zakończeniu pierwszej fazy ich wagi zostały zamrożone (wyłączono propagację wsteczną w architekturach bazowych). W drugiej fazie trenowano wyłącznie moduł łączący (Bottleneck oraz warstwy klasyfikatora). Poprawnie przeprowadzona procedura uczenia pozwoliła modelowi wygenerować dodatni wynik finansowy podczas ewaluacji na zbiorze testowym, przy wskaźniku trafności (Accuracy) utrzymującym się w okolicach 69\%.
+
+\chapter{Ewaluacja Rynkowa: Walk-Forward Optimization}
+
+Z uwagi na zjawisko niestacjonarności szeregów finansowych oraz zmiany reżimów makroekonomicznych, weryfikacja modelu wymagała zastosowania odpowiedniej procedury testowej.
+
+\section{Walidacja z oknem rozszerzającym się (Expanding Window)}
+Zamiast korzystać z klasycznej walidacji krzyżowej (k-fold), zaimplementowano metodę \textbf{Walk-Forward Optimization (WFO)}. Okres badawczy podzielono na trzy przedziały ewaluacyjne (foldy). 
+Moduły bazowe odpowiedzialne za ekstrakcję cech pozostawiono bez zmian, natomiast wagi klasyfikatora hybrydowego były cyklicznie re-inicjowane i trenowane na powiększającym się zbiorze danych historycznych. Metoda ta symulowała rzeczywisty proces aktualizacji algorytmu w miarę upływu czasu i dostępności nowych informacji o rynku.
+
+\section{Wyniki symulacji Out-Of-Sample}
+Zastosowanie trójetapowej weryfikacji Walk-Forward przy zachowaniu parametrów ryzyka (Fixed Fractional Risk 2\%) oraz ograniczeń czasowych (Concurrency Cooldown) skutkowało przyrostem wirtualnego kapitału we wszystkich trzech oknach ewaluacyjnych:
+\begin{itemize}
+    \item \textbf{Fold 1}: Wzrost wartości kapitału początkowego (10 000,00 USD) do poziomu 142 371,37 USD.
+    \item \textbf{Fold 2}: Reinwestycja zgromadzonych środków, skutkująca przyrostem kapitału do wartości 778 885,33 USD.
+    \item \textbf{Fold 3}: Ostateczny przyrost portfela inwestycyjnego, zamykający badanie z wynikiem 3 339 196,05 USD.
+\end{itemize}
+
+Otrzymana krzywa kapitału wskazuje, że połączenie analizy wizualnej z danymi numerycznymi w modelu hybrydowym – wsparte metodologią kroczącej kalibracji wag decyzyjnych – pozwala algorytmowi utrzymać zdolność predykcyjną na zbiorach typu Out-Of-Sample.

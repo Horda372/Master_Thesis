@@ -1,0 +1,33 @@
+\chapter{Model Hybrydowy i Trening Dwufazowy}
+
+Kluczowym elementem projektu była fuzja wyodrębnionych cech wizualnych (z wykresów) oraz numerycznych (z szeregów czasowych). W procesie tym zdiagnozowano i rozwiązano dwa fundamentalne problemy sztucznej inteligencji.
+
+\section{Diagnoza utonięcia gradientu (Gradient Drowning)}
+W pierwszych eksperymentach połączono wyjścia obu sieci (Custom CNN i BiLSTM) w jeden wektor dla klasyfikatora. Odkryto zjawisko utonięcia gradientu: sieć wizyjna generowała ogromny wektor 25 088 cech, podczas gdy sieć LSTM dostarczała zaledwie 256. W efekcie wagi warstw w pełni połączonych ignorowały model numeryczny, traktując go jako statystyczny szum.
+
+Aby przywrócić sprawiedliwą wagę obu zmysłom, wdrożono dedykowane, kompresujące wąskie gardło na wyjściu z modułu obrazowego: \textbf{CNN Bottleneck} (\textit{Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm1d}). Skompresowało ono wizję do rozmiaru 256, dzięki czemu głowa fuzji przyjmowała zbalansowany wektor o rozmiarze 512 (256 z CNN + 256 z LSTM).
+
+\section{Diagnoza asynchronicznego przeuczenia (Asynchronous Overfitting)}
+Kolejną przeszkodą była skrajna asymetria prędkości uczenia obu modułów. Trenowanie całej Hybrydy od zera skutkowało tym, że sieć konwolucyjna rozpoznawała geometrię świec w 15 epokach i zaczynała się przeuczać. Moduł LSTM potrzebował jednak około 46 epok na znalezienie prawidłowości liczbowych. W rezultacie mechanizm Early Stopping przerywał trening zbyt szybko.
+
+Rozwiązaniem okazał się \textbf{Trening Dwufazowy (Two-Step Training)}. Moduł CNN i LSTM trenowano całkowicie osobno, aż osiągnęły one niezależne optima. Następnie ich architektury i wyuczone wagi załadowano do modelu zbiorczego i zamrożono (wyłączając propagację wsteczną w tych modułach). Uczono od nowa wyłącznie Głowę Fuzji (Bottleneck i klasyfikator), co pozwoliło systemowi skupić się wyłącznie na szukaniu korelacji między obrazem a liczbami. Skuteczność poprawnie złożonej Hybrydy poskutkowała wygenerowaniem zysku rzędu 130 808 USD na zbiorze testowym w restrykcyjnym reżimie inwestycyjnym 2\%.
+
+
+\chapter{Ewaluacja Rynkowa: Walk-Forward Optimization}
+
+Rynek finansowy charakteryzuje się niestacjonarnością. Ostatnim wyzwaniem była stabilizacja systemu przed zmianami reżimów makroekonomicznych, gdzie rynki reagują inaczej w dobie kryzysu, a inaczej w hossie.
+
+\section{Krocząca walidacja (Expanding Window)}
+Statyczne modele zawodzą z biegiem czasu, dlatego zaimplementowano proces **Walk-Forward Optimization (WFO)** z oknem rozszerzającym się. Dane z lat 2012-2024 podzielono na 3 foldy ewaluacyjne (części historii Out-Of-Sample). Moduły bazowe pozostawały zamrożone na wiedzy podstawowej, natomiast Głowa Fuzji była co kilka lat resetowana i trenowana na coraz świeższym zakresie dat. Dzięki temu sztuczna inteligencja na bieżąco dostosowywała wagi – ewoluując i dynamicznie decydując, czy w nadchodzących warunkach rynkowych bardziej ufać kształtom świec (CNN), czy ciągom liczbowym (LSTM).
+
+\section{Ostateczne wyniki w symulacji funduszowej}
+Złożenie 3 okresów testowych (nieskończony test w nieznanej modelowi przyszłości Out-Of-Sample) w rygorystycznym środowisku (Fixed Fractional Risk 2\%, spread, Concurrency Cooldown) udowodniło potęgę takiego podejścia. 
+
+Krzywa kapitału, startując z 10 000 USD, wygenerowała zjawiskowy wzrost:
+\begin{itemize}
+    \item \textbf{Fold 1}: Zysk do 132 214 USD
+    \item \textbf{Fold 2}: Reinwestycja kapitału i wzrost do 682 597 USD
+    \item \textbf{Fold 3}: Zamknięcie portfela na poziomie 4 027 055 USD
+\end{itemize}
+
+Wykorzystanie fuzji multimodalnej ze zwalczonym utonięciem gradientu i adaptacyjną, ewoluującą w czasie głową fuzji doprowadziło do stworzenia potężnego klasyfikatora finansowego. Model nie tylko unika overfittingu, ale udowadnia, że łączenie analizy obrazu z logiką szeregów czasowych stanowi przewagę na współczesnych rynkach algorytmicznych.

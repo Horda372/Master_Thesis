@@ -1,0 +1,27 @@
+\part{Część badawcza}
+
+\chapter{Metodologia i inżynieria danych}
+
+W części badawczej pracy przedstawiono proces budowy, optymalizacji oraz ewaluacji systemu transakcyjnego. Skupiono się na weryfikacji skuteczności predykcyjnej w środowisku symulującym rzeczywiste warunki rynkowe.
+
+\section{Zarządzanie ryzykiem i ewaluacja finansowa}
+
+Ocenę skuteczności modeli oparto na wynikach wirtualnego portfela inwestycyjnego. Zastosowano mechanizm zarządzania ryzykiem \textbf{Fixed Fractional Risk}, w którym system alokował stałe 2\% całkowitego kapitału na pojedynczą transakcję. Dodatkowo wdrożono blokadę nakładania się pozycji (\textit{Concurrency Cooldown}) wynoszącą 20 dni. Jej celem było zapobieganie nadmiernej ekspozycji na jednym instrumencie finansowym, co odpowiada ograniczeniom depozytu zabezpieczającego (margin). W symulacji uwzględniono również standardowe koszty transakcyjne (spread), co pozwala na bardziej obiektywną ocenę systemu.
+
+\section{Pozyskiwanie danych i globalna standaryzacja (Z-Score)}
+
+Wykorzystano historyczne notowania dzienne z okresu 10 lat. Szeregi czasowe podzielono na przesuwające się, 20-dniowe okna. 
+
+Początkowo testowano lokalną normalizację Min-Max. Została ona jednak zastąpiona, ponieważ skalowanie każdego okna do przedziału [0, 1] powodowało utratę informacji o wartości bezwzględnej zmienności rynkowej (np. zacieranie różnic między okresami wysokiej zmienności a konsolidacją). Z tego powodu wdrożono \textbf{globalną standaryzację Z-Score} dla danych numerycznych. Ponadto wektor wejściowy rozszerzono o wskaźnik \textit{Average True Range (ATR)}, co dostarczyło modelowi informacji o rynkowej amplitudzie.
+
+Na podstawie tak przygotowanych danych dla każdego okna generowano również reprezentację graficzną – wykres świecowy na jednolitym tle, bez uwzględniania osi numerycznych.
+
+\chapter{Model Wizyjny (CNN)}
+
+Pierwszym etapem prac było wyizolowanie architektury odpowiedzialnej za przetwarzanie obrazu.
+
+\section{Architektura Custom CNN}
+
+Zdecydowano się na zaprojektowanie dedykowanej architektury \textbf{CustomCandlestickCNN} zamiast stosowania gotowych modeli głębokich (np. ResNet-18). Architektury oparte na transfer learningu, wyuczone na standardowych zbiorach obrazów (np. ImageNet), posiadają złożone filtry do detekcji cech świata rzeczywistego. W przypadku wykresów świecowych, które są obrazami abstrakcyjnymi i geometrycznymi, stosowanie tak głębokich sieci generowało nadmiarowy narzut obliczeniowy oraz prowadziło do zjawiska przeuczenia (overfitting).
+
+Zaimplementowano sieć składającą się z 4 warstw konwolucyjnych (16, 32, 64 i 128 kanałów), przedzielonych operacją \textit{MaxPooling} oraz normalizacją partii (\textit{Batch Normalization}). Struktura ta wyodrębniła 25 088 cech z każdego obrazu wejściowego. Dodatkowo zastosowano warstwę \textit{Dropout} (p=0.4) jako mechanizm regularyzacji, co zapobiegło dopasowywaniu wag do pustych przestrzeni na wykresie.
