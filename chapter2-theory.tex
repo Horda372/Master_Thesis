@@ -5,7 +5,7 @@
 \section{Wstęp do rynków finansowych i handlu algorytmicznego}
 
 \subsection{Specyfika rynku Forex}
-Rynek wymiany walut (Forex) pozbawiony jest centralnego parkietu transakcyjnego (rynek pozagiełdowy OTC, ang. \textit{Over-The-Counter}), co gwarantuje najwyższą globalną płynność i handel w trybie ciągłym (24/5), z dziennym obrotem przekraczającym 7,5 biliona dolarów według raportu Banku Rozrachunków Międzynarodowych~\cite{bis2022survey}. W analizie rynków finansowych kluczowe jest zrozumienie podstawowych pojęć, takich jak waluta bazowa i kwotowana, cena kupna (Ask), cena sprzedaży (Bid) oraz różnica między nimi (Spread). Ze względu na powszechne wykorzystanie dźwigni finansowej (\textit{Margin}) systemy transakcyjne obracają kapitałem wielokrotnie przewyższającym zdeponowane środki (np. dźwignia 1:30 lub 1:50). Generuje to potencjał asymetrycznych zysków, ale jednocześnie wymusza rygorystyczne zarządzanie ryzykiem chroniące rachunek przed bankructwem.
+Rynek wymiany walut (Forex) pozbawiony jest centralnego parkietu transakcyjnego (rynek pozagiełdowy OTC, ang. \textit{Over-The-Counter}), co gwarantuje najwyższą globalną płynność i handel w trybie ciągłym (24/5), z dziennym obrotem przekraczającym 7,5 biliona dolarów według raportu Banku Rozrachunków Międzynarodowych~\cite{bis2022survey}. W analizie rynków finansowych kluczowe jest zrozumienie podstawowych pojęć, takich jak waluta bazowa i kwotowana, cena kupna (Ask), cena sprzedaży (Bid) oraz różnica między nimi (Spread). Ze względu na powszechne wykorzystanie dźwigni finansowej (ang. \textit{leverage}) i depozytu zabezpieczającego (\textit{Margin}) systemy transakcyjne obracają kapitałem wielokrotnie przewyższającym zdeponowane środki (np. dźwignia 1:30 lub 1:50). Generuje to potencjał asymetrycznych zysków, ale jednocześnie wymusza rygorystyczne zarządzanie ryzykiem chroniące rachunek przed bankructwem.
 
 \subsection{Analiza techniczna, normalizacja i wskaźniki zmienności}
 Aby model sztucznej inteligencji otrzymał odpowiedni kontekst decyzyjny, konieczne jest wzbogacenie surowych notowań cenowych o wskaźniki amplitudowe i oscylatory analizy technicznej~\cite{murphy1999technical}. Wybór odpowiedniej metody normalizacji danych zależy bezpośrednio od modalności:
@@ -15,7 +15,7 @@ Aby model sztucznej inteligencji otrzymał odpowiedni kontekst decyzyjny, koniec
     \item \textbf{ATR (Average True Range):} Aby model numeryczny zachował świadomość bezwzględnej skali zmienności rynku, do wektora cech jawnie wpięto znormalizowaną miarę zmienności Average True Range opracowaną przez Wildera~\cite{wilder1978}.
 \end{itemize}
 
-\subsection{Szum rynkowy, etykietowanie danych i eliminacja błędu poznawczego}
+\subsection{Szum rynkowy, etykietowanie danych i eliminacja błędu przeszukiwania danych}
 Rynki finansowe mają naturę wysoce niestacjonarną, a surowe szeregi cenowe cechuje niski stosunek sygnału do szumu. Aby wyodrębnić jednoznaczne sygnały inwestycyjne i przygotować zbiór dla algorytmów uczenia maszynowego, zastosowano metodę potrójnej bariery (\textit{Triple-Barrier Method}) zaproponowaną przez Marcosa Lopeza de Prado~\cite{lopezdeprado2018}, opartą na zmienności rynkowej mierzonej wskaźnikiem ATR:
 
 \begin{itemize}
@@ -35,65 +35,82 @@ Geometryczną koncepcję potrójnej bariery oraz alternatywne scenariusze realiz
     >=Latex,
     font=\small,
     barrier/.style={dashed, thick},
-    tp_style/.style={barrier, draw=teal!80!black},
-    sl_style/.style={barrier, draw=red!70!black},
-    time_style/.style={barrier, draw=gray!70!black},
+    tp_line/.style={barrier, draw=teal!85!black},
+    sl_line/.style={barrier, draw=red!75!black},
+    time_line/.style={barrier, draw=gray!70!black},
     traj_tp/.style={thick, draw=teal!90!black},
     traj_sl/.style={thick, draw=red!80!black},
-    traj_to/.style={thick, draw=blue!70!black}
+    traj_to/.style={thick, draw=blue!75!black}
 ]
     % Coordinates and Axes
-    \draw[->, thick] (0,0) -- (11.5,0) node[right] {Czas $t$ (dni)};
-    \draw[->, thick] (0,0) -- (0,5.5) node[above] {Cena ($P$)};
+    \draw[->, thick] (0,0) -- (9.2,0) node[right, font=\footnotesize] {Czas $t$ (dni)};
+    \draw[->, thick] (0,0) -- (0,5.0) node[above, font=\footnotesize] {Cena ($P$)};
 
-    % Time ticks
-    \draw (0,0.1) -- (0,-0.1) node[below] {$t_0$ (Wejście)};
-    \draw (10,0.1) -- (10,-0.1) node[below] {$t_0 + 20$ (Horyzont)};
+    % Time axis ticks
+    \draw (0,0.1) -- (0,-0.1) node[below=3pt, font=\footnotesize] {$t_0$ (Wejście)};
+    \draw (7.0,0.1) -- (7.0,-0.1) node[below=3pt, font=\footnotesize] {$t_0 + 20$ (Horyzont)};
 
-    % Price levels
-    \def\Pzero{2.2}
-    \def\Ptp{4.6}
-    \def\Psl{1.0}
+    % Price levels definitions
+    \def\Pzero{1.9}
+    \def\Ptp{3.6}
+    \def\Psl{0.8}
+    \def\Thoriz{7.0}
 
-    % Barrier lines
-    \draw[tp_style] (0,\Ptp) -- (10,\Ptp) node[above, pos=0.5] {\textbf{Bariera Górna:} Take Profit ($P_{\text{entry}} + 2{,}0 \times \text{ATR}$) $\rightarrow$ \textbf{Klasa 1 (Buy)}};
-    \draw[sl_style] (0,\Psl) -- (10,\Psl) node[below, pos=0.5] {\textbf{Bariera Dolna:} Stop Loss ($P_{\text{entry}} - 1{,}0 \times \text{ATR}$) $\rightarrow$ \textbf{Klasa 0 (No-Buy)}};
-    \draw[time_style] (10,0.2) -- (10,5.0) node[above, rotate=90, pos=0.5] {\textbf{Bariera Czasowa:} $T = 20$ dni $\rightarrow$ \textbf{Klasa 0}};
+    % Barrier horizontal lines (inside chart area 0 to Thoriz)
+    \draw[tp_line] (0,\Ptp) -- (\Thoriz,\Ptp);
+    \draw[sl_line] (0,\Psl) -- (\Thoriz,\Psl);
+    \draw[time_line] (\Thoriz,0.1) -- (\Thoriz,4.4);
 
-    % Entry level
-    \draw[dotted, gray!60, thick] (0,\Pzero) -- (10,\Pzero);
-    \node[left] at (0,\Pzero) {$P_{\text{entry}}$};
+    % Entry price dotted baseline
+    \draw[dotted, gray!60, thick] (0,\Pzero) -- (\Thoriz,\Pzero);
+    \node[left, font=\footnotesize] at (0,\Pzero) {$P_{\text{entry}}$};
     \filldraw[black] (0,\Pzero) circle (2pt);
 
-    % Distance labels
-    \draw[{Latex}-{Latex}, blue!70!black] (0.5,\Pzero) -- (0.5,\Ptp) node[midway, right] {$+2{,}0 \times \text{ATR}$};
-    \draw[{Latex}-{Latex}, purple!70!black] (0.5,\Pzero) -- (0.5,\Psl) node[midway, right] {$-1{,}0 \times \text{ATR}$};
+    % External Barrier Labels (placed cleanly to the right / above, NO OVERLAP)
+    \node[right=5pt, font=\footnotesize, align=left, text=teal!90!black] at (\Thoriz,\Ptp) {
+        \textbf{Bariera Górna (Take Profit)}\\
+        $P_{\text{entry}} + 2{,}0 \times \text{ATR} \quad \longrightarrow \quad \textbf{Klasa 1 (Buy)}$
+    };
+    \node[right=5pt, font=\footnotesize, align=left, text=red!85!black] at (\Thoriz,\Psl) {
+        \textbf{Bariera Dolna (Stop Loss)}\\
+        $P_{\text{entry}} - 1{,}0 \times \text{ATR} \quad \longrightarrow \quad \textbf{Klasa 0 (No-Buy)}$
+    };
+    \node[above=2pt, font=\footnotesize, align=center, text=gray!80!black] at (\Thoriz,4.4) {
+        \textbf{Bariera Czasowa}\\
+        $T = 20$ dni
+    };
 
-    % Trajectory 1: TP hit
+    % Risk / Reward distance dimension arrows on the left
+    \draw[{Latex}-{Latex}, teal!80!black, thick] (-0.35,\Pzero) -- (-0.35,\Ptp) 
+        node[midway, left=1pt, font=\scriptsize] {$+2{,}0 \times \text{ATR}$};
+    \draw[{Latex}-{Latex}, red!80!black, thick] (-0.35,\Pzero) -- (-0.35,\Psl) 
+        node[midway, left=1pt, font=\scriptsize] {$-1{,}0 \times \text{ATR}$};
+
+    % Trajectory 1: TP hit (peaks at day 5.2)
     \draw[traj_tp, smooth] plot coordinates {
-        (0,\Pzero) (1, 2.5) (2, 2.3) (3, 3.1) (4, 3.0) (5, 3.8) (6, 3.6) (7.2, 4.6)
+        (0,\Pzero) (1.0, 2.2) (2.0, 2.0) (3.0, 2.8) (4.0, 2.7) (5.2, \Ptp)
     };
-    \filldraw[teal!80!black] (7.2,\Ptp) circle (2.5pt);
-    \node[above left, text=teal!80!black, font=\footnotesize\bfseries] at (7.2,\Ptp) {Sukces (TP: klasa 1)};
+    \filldraw[teal!85!black] (5.2,\Ptp) circle (2.5pt);
+    \node[above=3pt, font=\scriptsize\bfseries, text=teal!90!black] at (4.6,\Ptp) {Sukces (TP: klasa 1)};
 
-    % Trajectory 2: SL hit
+    % Trajectory 2: SL hit (drops at day 4.4)
     \draw[traj_sl, smooth] plot coordinates {
-        (0,\Pzero) (1, 2.0) (2, 1.8) (3, 2.1) (4, 1.5) (5, 1.7) (6.2, 1.0)
+        (0,\Pzero) (0.9, 1.6) (1.8, 1.4) (2.8, 1.6) (3.6, 1.1) (4.4, \Psl)
     };
-    \filldraw[red!70!black] (6.2,\Psl) circle (2.5pt);
-    \node[below right, text=red!70!black, font=\footnotesize\bfseries] at (6.2,\Psl) {Porażka (SL: klasa 0)};
+    \filldraw[red!75!black] (4.4,\Psl) circle (2.5pt);
+    \node[below=3pt, font=\scriptsize\bfseries, text=red!80!black] at (3.7,\Psl) {Porażka (SL: klasa 0)};
 
-    % Trajectory 3: Timeout
+    % Trajectory 3: Timeout (oscillates and hits time barrier at t=20)
     \draw[traj_to, smooth] plot coordinates {
-        (0,\Pzero) (1.5, 2.4) (3, 2.0) (4.5, 2.7) (6, 2.2) (7.5, 2.9) (9, 2.5) (10, 2.6)
+        (0,\Pzero) (1.2, 2.3) (2.5, 1.7) (3.8, 2.4) (5.0, 1.8) (6.0, 2.3) (\Thoriz, 2.1)
     };
-    \filldraw[blue!70!black] (10, 2.6) circle (2.5pt);
-    \node[right, text=blue!70!black, font=\footnotesize\bfseries] at (10, 2.6) {Timeout (klasa 0)};
+    \filldraw[blue!75!black] (\Thoriz, 2.1) circle (2.5pt);
+    \node[right=3pt, font=\scriptsize\bfseries, text=blue!85!black] at (\Thoriz, 2.1) {Timeout (klasa 0)};
 
-    % Intrabar ambiguity note box
-    \node[draw=gray!50, fill=gray!5, rounded corners, inner sep=5pt, font=\scriptsize, align=left] at (5.0,-1.3) {
+    % Intrabar ambiguity note box below with generous space
+    \node[draw=gray!40, fill=gray!5, rounded corners=3pt, inner sep=6pt, font=\scriptsize, align=left, text width=13.5cm] at (4.8,-1.7) {
         \textbf{Zasada konserwatywnego rozstrzygania niejednoznaczności wewnątrzświecowej (\textit{Intrabar Ambiguity}):}\\
-        Jeśli w ramach tej samej świecy dziennej cena dotknie zarówno bariery górnej, jak i dolnej, próbka klasyfikowana jest jako Stop Loss (0).
+        Jeżeli w trakcie trwania pojedynczej świecy dziennej cena osiągnie zarówno poziom bariery górnej, jak i dolnej, próbka zostaje jednoznacznie sklasyfikowana jako Stop Loss (0), co wyklucza błąd zaglądania w przyszłość.
     };
 \end{tikzpicture}%
 }
@@ -104,7 +121,7 @@ Geometryczną koncepcję potrójnej bariery oraz alternatywne scenariusze realiz
 \section{Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}
 
 \subsection{Konwolucyjne Sieci Neuronowe (CNN)}
-Głównym zadaniem sieci wizyjnej w analizie giełdowej jest automatyczna ekstrakcja relacji geometrycznych z formacji świecowych za pomocą filtrów splotowych~\cite{sezer2020survey, steinbacher2021}. W ramach wstępnego przetwarzania wygenerowano obrazy o wymiarach $224 \times 224$ pikseli, całkowicie pozbawione osi współrzędnych i wartości liczbowych, co zmusza sieć do analizy czystych wzorców przestrzennych bez zakłóceń numerycznych. Architektura bazuje na kolejnych warstwach splotowych (Conv2d) o rosnącej liczbie kanałów (16, 32, 64, 128) z filtrami $3 \times 3$ oraz warstwach próbkowania w dół (MaxPooling), redukujących wymiarowość przestrzenną i zagęszczających reprezentację cech.
+Głównym zadaniem sieci wizyjnej w analizie giełdowej jest automatyczna ekstrakcja relacji geometrycznych z formacji świecowych za pomocą filtrów splotowych~\cite{sezer2020survey, steinbacher2025}. W ramach wstępnego przetwarzania wygenerowano obrazy o wymiarach $224 \times 224$ pikseli, całkowicie pozbawione osi współrzędnych i wartości liczbowych, co zmusza sieć do analizy czystych wzorców przestrzennych bez zakłóceń numerycznych. Architektura bazuje na kolejnych warstwach splotowych (Conv2d) o rosnącej liczbie kanałów (16, 32, 64, 128) z filtrami $3 \times 3$ oraz warstwach próbkowania w dół (MaxPooling), redukujących wymiarowość przestrzenną i zagęszczających reprezentację cech.
 
 \subsection{Ekstrakcja cech i regularyzacja}
 Jednolicie czarne tło wykresów stwarza ryzyko memorizacji pustych pikseli. Aby temu zapobiec, wprowadzono warstwę Dropout ($p=0{,}3$ w klasyfikatorze splotowym oraz $p=0{,}4$ w module rekurencyjnym i warstwach fuzji), co wymusza korzystanie z alternatywnych ścieżek decyzyjnych. Stabilność rozkładu aktywacji pomiędzy kolejnymi splotami zapewnia normalizacja wsadowa (Batch Normalization).
@@ -126,7 +143,7 @@ Wpływ poszczególnych dni w oknie obserwacji na przyszły ruch cenowy jest zró
 \section{Fuzja multimodalna i modele hybrydowe}
 
 \subsection{Łączenie różnych domen danych (tabelaryczne i obrazowe)}
-Połączenie informacji geometrycznej z danymi ilościowymi zrealizowano za pomocą paradygmatu późnej fuzji (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. Umożliwia on niezależną ekstrakcję cech z poszczególnych modalności (obrazu i liczb) przez wyspecjalizowane sieci bazowe, po czym połączone wektory reprezentacji trafiają do wspólnej głowy decyzyjnej optymalizowanej z wykorzystaniem funkcji straty Focal Loss~\cite{lin2017focalloss}.
+Połączenie informacji geometrycznej z danymi ilościowymi zrealizowano za pomocą paradygmatu fuzji późnej (ang. \textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. Umożliwia on niezależną ekstrakcję cech z poszczególnych modalności (obrazu i liczb) przez wyspecjalizowane sieci bazowe, po czym połączone wektory reprezentacji trafiają do wspólnej głowicy decyzyjnej optymalizowanej z wykorzystaniem funkcji straty Focal Loss~\cite{lin2017focalloss}.
 
 \subsection{Problemy w uczeniu hybrydowym: asynchroniczne przeuczenie i utonięcie gradientu}
 Bezpośrednie sprzężenie obu domen ujawniło problem dysproporcji wymiarowej: wektor splotowy (25\,088 cech) zdominował wektor rekurencyjny (256 cech), powodując zjawisko utonięcia gradientu (\textit{Gradient Drowning}), w którym składowa numeryczna traciła wpływ na proces uczenia. Dodatkowo zaobserwowano asynchroniczne przeuczenie (\textit{Asynchronous Overfitting}), wynikające z odmiennego tempa zbieżności modułu CNN (12--15 epok) w porównaniu z siecią BiLSTM (około 40 epok).
@@ -139,18 +156,18 @@ W celu zrównoważenia udziału obu modalności wprowadzono moduł kompresujący
 \subsection{Ograniczenia tradycyjnych metryk klasyfikacyjnych}
 Ze względu na asymetryczną strukturę stóp zwrotu (rzadkie silne impulsy trendowe przy dominacji szumu i konsolidacji) tradycyjna miara dokładności klasyfikacji (Accuracy) nie odzwierciedla realnej użyteczności strategii. Ostateczną weryfikacją systemu jest symulacja portfelowa śledząca ciągłą krzywą kapitału (\textit{Equity Curve}) przy kapitale początkowym $10\,000$ USD.
 
-\subsection{Metodologia testowania historycznego i fizyka brokera ECN}
+\subsection{Metodologia testowania historycznego i specyfika mikrostruktury brokera ECN}
 Silnik symulacji giełdowej typu zdarzeniowego (\textit{Event-Driven}) odzwierciedla rzeczywiste mechanizmy mikrostruktury rynku walutowego:
 \begin{itemize}
     \item \textbf{Stałe ryzyko ułamkowe (Fixed Fractional Risk):} alokacja 2\% bieżącego kapitału na pojedynczą transakcję, z dynamicznym doborem wielkości pozycji na podstawie odległości do poziomu Stop Loss.
-    \item \textbf{Ograniczenie depozytu (Free Margin Limit):} wymóg zabezpieczenia 2\% wartości nominalnej pozycji (dźwignia 1:50); blokada otwierania nowych transakcji, gdy suma zablokowanego depozytu przekracza 80\% wolnych środków.
+    \item \textbf{Kontrola wolnych środków (Free Margin Limit):} wymóg zabezpieczenia 2\% wartości nominalnej pozycji jako depozytu (dźwignia 1:50); blokada otwierania nowych transakcji, gdy suma zablokowanego depozytu przekracza 80\% dostępnego kapitału (ochrona przed wyczerpaniem wolnych środków).
     \item \textbf{Spread Bid-Ask:} realizacja zleceń kupna po cenie Ask ($P_{\text{close}} + \text{Spread}$), co odsuwa poziom Take Profit i przybliża Stop Loss.
     \item \textbf{Punkty swapowe (Rollover Swap):} naliczanie ujemnych punktów swapowych za każdy dzień utrzymywania pozycji przez noc.
     \item \textbf{Prowizja maklerska:} opłata transakcyjna na poziomie 0,007\% wartości obrotu.
 \end{itemize}
 
 \subsection{Walk-Forward Optimization}
-W celu rzetelnej oceny i wyeliminowania błędu zaglądania w przyszłość (\textit{lookahead bias} / \textit{data snooping}) zastosowano procedurę kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018}. Parametry modeli aktualizowano na rosnącym oknie danych historycznych (\textit{Expanding Window}), natomiast pomiary ewaluacyjne prowadzono wyłącznie na kolejnych, nieznanych dotąd segmentach rynku (\textit{Out-Of-Sample}).
+W celu rzetelnej oceny i wyeliminowania błędu zaglądania w przyszłość (\textit{lookahead bias}) oraz błędu przeszukiwania danych (\textit{data snooping bias}) zastosowano procedurę kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018}. Parametry modeli aktualizowano na rosnącym oknie danych historycznych (\textit{Expanding Window}), natomiast pomiary ewaluacyjne prowadzono wyłącznie na kolejnych, nieznanych dotąd segmentach rynku (\textit{Out-Of-Sample}).
 
 \chapter{Przegląd literatury i pokrewne badania}
 
@@ -159,15 +176,15 @@ Zastosowanie metod sztucznej inteligencji w prognozowaniu rynków finansowych pr
 \section{Ewolucja modelowania szeregów czasowych w finansach}
 Przez dziesięciolecia dominującym podejściem w analizie rynków finansowych były modele autoregresyjne (ARIMA, GARCH). Ze względu na założenie o stacjonarności i liniowości procesów rynkowych modele te okazywały się bezradne w obliczu gwałtownych szoków płynnościowych i zjawiska zmienności w czasie (\textit{volatility clustering}). Wprowadzenie sieci rekurencyjnych, a w szczególności architektury LSTM (\textit{Long Short-Term Memory}) przez Hochreitera i Schmidhubera~\cite{hochreiter1997lstm}, umożliwiło modelowanie nieliniowych zależności długoterminowych. Istotnym postępem w modelowaniu sekwencyjnym było zastosowanie dwukierunkowości (\textit{BiLSTM})~\cite{schuster1997bilstm} oraz mechanizmów uwagi (\textit{Attention Mechanism})~\cite{bahdanau2014attention}, które umożliwiły dynamiczne ważenie istotności historycznych zdarzeń rynkowych.
 
-\section{Wizja komputerowa w analizie rynków finansowych}
-Równolegle rozwinął się nurt badawczy traktujący prognozowanie cen jako zadanie rozpoznawania wzorców wizualnych. Inwestorzy giełdowi od stuleci posługują się wykresami świecowymi (\textit{candlestick charts}), analizując formacje cenowe i układy geometryczne. Nowym kierunkiem badawczym stała się adaptacja tej heurystyki za pomocą głębokich sieci konwolucyjnych (CNN)~\cite{sezer2020survey}. 
+\section{Widzenie komputerowe w analizie rynków finansowych}
+Równolegle rozwinął się nurt badawczy traktujący prognozowanie cen jako zadanie rozpoznawania wzorców wizualnych. Inwestorzy giełdowi od stuleci posługują się wykresami świecowymi (\textit{candlestick charts}), analizując formacje cenowe i układy geometryczne. Nowym kierunkiem badawczym stała się adaptacja tej heurystyki za pomocą głębokich sieci konwolucyjnych (CNN)~\cite{gudelek2017cnn, sezer2020survey}. 
 
-Badania Steinbachera~\cite{steinbacher2021} wykazały, że reprezentacja notowań giełdowych w postaci obrazów 2D pozwala sieciom CNN na skuteczną detekcję mikrostruktur rynkowych niewidocznych dla klasycznych wskaźników numerycznych. Podobne wnioski sformułowali Duong i in.~\cite{duong2021candlestick}, demonstrując przydatność głębokich splotów w ocenie siły trendu bezpośrednio z wykresów świecowych. Z kolei Liu~\cite{liu2022cvtrading} przedstawił kompleksowy przegląd metod wizyjnych w handlu aktywami cyfrowymi, wskazując na konieczność łączenia obrazów z danymi strukturalnymi. Najnowsze prace badawcze, takie jak publikacja Lee i in.~\cite{lee2023diffusion}, eksplorują nawet modele dyfuzyjne do generatywnego prognozowania ewolucji wykresów giełdowych.
+Badania Steinbachera i in.~\cite{steinbacher2025} wykazały, że reprezentacja notowań giełdowych w postaci obrazów 2D pozwala sieciom CNN na skuteczną detekcję mikrostruktur rynkowych niewidocznych dla klasycznych wskaźników numerycznych. Podobne wnioski sformułowali Duong i in.~\cite{duong2024candlestick}, demonstrując przydatność głębokich splotów w ocenie siły trendu bezpośrednio z wykresów świecowych. Z kolei Kim i Kim~\cite{kim2019fusion} zaproponowali pionierski model fuzji cech LSTM-CNN integrujący wielowymiarowe szeregi czasowe z wykresami świecowymi, dowodząc empirycznie przewagi architektury hybrydowej nad modelami jednorodnymi. Najnowsze prace badawcze, takie jak publikacja Lee i in.~\cite{lee2025diffusion}, eksplorują nawet modele dyfuzyjne do generatywnego prognozowania ewolucji wykresów giełdowych.
 
 \section{Fuzja multimodalna i rygor metodologiczny}
 Mimo obiecujących rezultatów modeli czysto wizyjnych, podejście to niesie ze sobą ryzyko utraty precyzyjnych informacji liczbowych (np. dokładnych wartości wolumenu czy relatywnej siły pędu). Odpowiedzią na to wyzwanie jest fuzja multimodalna (\textit{Multimodal Deep Learning})~\cite{baltrusaitis2018multimodal}, integrująca cechy wyekstrahowane z grafiki z cechami tabelarycznymi. 
 
-Równie istotny wkład do literatury wniósł Marcos Lopez de Prado~\cite{lopezdeprado2018}, wykazując, że większość dotychczasowych sukcesów publikowanych w literaturze akademickiej stanowiła rezultat przeuczenia i błędów metodologicznych (błąd zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym, brak uwzględnienia kosztów transakcyjnych). Zastosowanie metody potrójnej bariery (\textit{Triple-Barrier Method}) oraz kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018} stanowi współcześnie uznaną metodykę referencyjną weryfikacji algorytmów inwestycyjnych.
+Równie istotny wkład do literatury wniósł Marcos Lopez de Prado~\cite{lopezdeprado2018}, wykazując, że większość dotychczasowych sukcesów publikowanych w literaturze akademickiej stanowiła rezultat przeuczenia i błędów metodologicznych (błąd zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym, brak uwzględnienia kosztów transakcyjnych). Zastosowanie metody potrójnej bariery (\textit{Triple-Barrier Method}) oraz kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018} stanowi współcześnie uznaną metodykę referencyjną weryfikacji algorytmów inwestycyjnych. Podsumowanie kluczowych prac z zakresu sztucznej inteligencji, widzenia komputerowego i fuzji multimodalnej w finansach zestawiono w Tabeli~\ref{tab:literature_review}.
 
 \begin{table}[htbp]
 \centering
@@ -177,13 +194,13 @@ Równie istotny wkład do literatury wniósł Marcos Lopez de Prado~\cite{lopezd
 \begin{tabular}{|p{3.5cm}|p{5cm}|p{7.5cm}|}
 \hline
 \textbf{Autorzy i Źródło} & \textbf{Tytuł Publikacji} & \textbf{Kluczowy Wkład i Wnioski} \\ \hline
-Steinbacher (2021)~\cite{steinbacher2021} & \textit{Predicting Stock Price Movement as an Image Classification Problem} & Wykazanie skuteczności modeli CNN w klasyfikacji ruchu cen na podstawie dwuwymiarowych obrazów wykresów giełdowych. \\ \hline
-Duong i in. (2021)~\cite{duong2021candlestick} & \textit{Investigating Market Strength Prediction with CNNs on Candlestick Chart Images} & Ewaluacja zdolności głębokich sieci splotowych do ekstrakcji sygnałów siły trendu bezpośrednio z geometrycznych formacji świecowych. \\ \hline
-Liu (2022)~\cite{liu2022cvtrading} & \textit{Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection} & Kompleksowa synteza metod wizyjnych w handlu algorytmicznym; uzasadnienie konieczności fuzji danych obrazowych i sygnałów tabelarycznych. \\ \hline
-Lee i in. (2023)~\cite{lee2023diffusion} & \textit{Exploring Diffusion Models for Generative Forecasting of Financial Charts} & Zastosowanie modeli generatywnych do symulacji przyszłych trajektorii wykresów cenowych na rynkach kapitałowych. \\ \hline
+Steinbacher i in. (2025)~\cite{steinbacher2025} & \textit{Using CNN to Model Stock Prices} & Wykazanie skuteczności modeli CNN w klasyfikacji ruchu cen na podstawie dwuwymiarowych obrazów wykresów giełdowych. \\ \hline
+Duong i in. (2024)~\cite{duong2024candlestick} & \textit{Investigating Market Strength Prediction with CNNs on Candlestick Chart Images} & Ewaluacja zdolności głębokich sieci splotowych do ekstrakcji sygnałów siły trendu bezpośrednio z geometrycznych formacji świecowych. \\ \hline
+Kim i Kim (2019)~\cite{kim2019fusion} & \textit{Forecasting stock prices with a feature fusion LSTM-CNN model using different representations of the same data} & Pionierskie połączenie sieci splotowej (wykresy świecowe) z siecią LSTM (szeregi czasowe); wykazanie synergii fuzji cech nad modelami jednorodnymi. \\ \hline
+Lee i in. (2025)~\cite{lee2025diffusion} & \textit{Exploring Diffusion Models for Generative Forecasting of Financial Charts} & Zastosowanie modeli generatywnych do symulacji przyszłych trajektorii wykresów cenowych na rynkach kapitałowych. \\ \hline
 Sezer i in. (2020)~\cite{sezer2020survey} & \textit{Financial time series forecasting with deep learning: A systematic literature review} & Usystematyzowany przegląd ponad 140 prac badawczych z lat 2005--2019, dokumentujący przewagę architektur głębokich nad klasyczną ekonometrią. \\ \hline
 \end{tabular}
 }
-\caption{Przegląd kluczowych publikacji z zakresu sztucznej inteligencji i wizji komputerowej w finansach}
+\caption{Przegląd publikacji z zakresu sztucznej inteligencji i widzenia komputerowego w finansach}
 \label{tab:literature_review}
 \end{table}

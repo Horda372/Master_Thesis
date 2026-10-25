@@ -12,7 +12,7 @@ Podejście dwukierunkowe pozwala sieci analizować zależności wewnątrz 20-dni
 
 Aby model nie traktował każdego dnia z jednakową wagą, architekturę rozbudowano o addytywny mechanizm uwagi (\textit{Additive Attention Mechanism})~\cite{bahdanau2014attention}:
 \begin{equation}
-    u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^T v_a)}{\sum_{k=1}^{T} \exp(u_k^T v_a)}, \quad c = \sum_{t=1}^{T} \alpha_t h_t
+    u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^\top v_a)}{\sum_{k=1}^{T} \exp(u_k^\top v_a)}, \quad c = \sum_{t=1}^{T} \alpha_t h_t
 \end{equation}
 gdzie $\alpha_t$ to wagi uwagi przypisane poszczególnym dniom w oknie, a $c$ to wektor kontekstu. Mechanizm ten umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym i koncentrację na dniach charakteryzujących się nagłą zmianą wolumenu lub silnym impulsem zmienności.
 
@@ -29,61 +29,83 @@ Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi z
 \resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
     >=Latex,
-    node distance=1.1cm and 1.0cm,
     font=\small,
-    tensor/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners, align=center, inner sep=5pt},
-    bilstm/.style={draw=orange!80!black, fill=orange!10, thick, rounded corners, align=center, inner sep=5pt},
-    attn/.style={draw=purple!80!black, fill=purple!10, thick, rounded corners, align=center, inner sep=5pt},
-    norm/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners, align=center, inner sep=5pt},
-    head/.style={draw=gray!80!black, fill=gray!10, thick, rounded corners, align=center, inner sep=5pt}
+    tensor/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners=3pt, align=center, inner sep=4pt, minimum width=1.6cm},
+    bilstm/.style={draw=orange!85!black, fill=orange!10, thick, rounded corners=3pt, align=center, inner sep=4pt, minimum width=1.6cm},
+    state/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners=2pt, align=center, inner sep=3pt, font=\footnotesize},
+    boxwide/.style={draw=#1!80!black, fill=#1!8, thick, rounded corners=3pt, align=center, inner sep=6pt, text width=12.4cm}
 ]
-    % Sequence Inputs
-    \node[tensor] (x1) {$x_1 \in \mathbb{R}^{11}$};
-    \node[tensor, right=0.8cm of x1] (x2) {$x_2 \in \mathbb{R}^{11}$};
-    \node[right=0.6cm of x2] (xdots) {$\dots$};
-    \node[tensor, right=0.6cm of xdots] (x20) {$x_{20} \in \mathbb{R}^{11}$};
+    % 1. Sequence Inputs (Bottom Row)
+    \node[tensor] (x1) at (0, 0) {$x_1 \in \mathbb{R}^{11}$};
+    \node[tensor] (x2) at (2.4, 0) {$x_2 \in \mathbb{R}^{11}$};
+    \node[tensor] (x3) at (4.8, 0) {$x_3 \in \mathbb{R}^{11}$};
+    \node[font=\large] (xdots) at (7.0, 0) {$\dots$};
+    \node[tensor] (x20) at (9.2, 0) {$x_{20} \in \mathbb{R}^{11}$};
 
-    % BiLSTM Stack
-    \node[bilstm, above=1.1cm of x1] (b1) {$\text{BiLSTM}_1$\\$h_1 \in \mathbb{R}^{256}$};
-    \node[bilstm, above=1.1cm of x2] (b2) {$\text{BiLSTM}_2$\\$h_2 \in \mathbb{R}^{256}$};
-    \node[above=1.5cm of xdots] (bdots) {$\dots$};
-    \node[bilstm, above=1.1cm of x20] (b20) {$\text{BiLSTM}_{20}$\\$h_{20} \in \mathbb{R}^{256}$};
+    % 2. BiLSTM Cells
+    \node[bilstm, above=0.7cm of x1] (b1) {$\text{BiLSTM}_1$};
+    \node[bilstm, above=0.7cm of x2] (b2) {$\text{BiLSTM}_2$};
+    \node[bilstm, above=0.7cm of x3] (b3) {$\text{BiLSTM}_3$};
+    \node[font=\large, above=0.8cm of xdots] (bdots) {$\dots$};
+    \node[bilstm, above=0.7cm of x20] (b20) {$\text{BiLSTM}_{20}$};
 
-    % BiLSTM recurrence arrows
+    % Recurrence connections
     \draw[<->, thick, orange!80!black] (b1) -- (b2);
-    \draw[<->, thick, orange!80!black] (b2) -- (bdots);
+    \draw[<->, thick, orange!80!black] (b2) -- (b3);
+    \draw[<->, thick, orange!80!black] (b3) -- (bdots);
     \draw[<->, thick, orange!80!black] (bdots) -- (b20);
 
     % Inputs to BiLSTM
     \draw[->, thick] (x1) -- (b1);
     \draw[->, thick] (x2) -- (b2);
+    \draw[->, thick] (x3) -- (b3);
     \draw[->, thick] (x20) -- (b20);
 
-    % Attention Mechanism Block
-    \node[attn, above=1.3cm of bdots, text width=7.5cm] (attnbox) {
-        \textbf{Addytywny Mechanizm Uwagi (Additive Attention)}\\
-        $u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^T v_a)}{\sum_{k=1}^{20} \exp(u_k^T v_a)}$\\
-        Wagi uwagi: $[\alpha_1, \alpha_2, \dots, \alpha_{20}] \in \mathbb{R}^{20}$
+    % 3. Hidden states
+    \node[state, above=0.6cm of b1] (h1) {$h_1 \in \mathbb{R}^{256}$};
+    \node[state, above=0.6cm of b2] (h2) {$h_2 \in \mathbb{R}^{256}$};
+    \node[state, above=0.6cm of b3] (h3) {$h_3 \in \mathbb{R}^{256}$};
+    \node[font=\large, above=0.7cm of bdots] (hdots) {$\dots$};
+    \node[state, above=0.6cm of b20] (h20) {$h_{20} \in \mathbb{R}^{256}$};
+
+    \draw[->, thick] (b1) -- (h1);
+    \draw[->, thick] (b2) -- (h2);
+    \draw[->, thick] (b3) -- (h3);
+    \draw[->, thick] (b20) -- (h20);
+
+    % Midpoint coordinate directly above h3 for perfect centering
+    \coordinate (states_top_mid) at (4.6, 2.7);
+
+    % 4. Additive Attention Box (safely ABOVE all states with 0.8cm clearance)
+    \node[boxwide=purple, above=0.8cm of states_top_mid] (attnbox) {
+        \textbf{Addytywny Mechanizm Uwagi (Additive Attention Mechanism)}\\[2pt]
+        \footnotesize
+        Projekcja nieliniowa: $u_t = \tanh(W_a h_t + b_a) \in \mathbb{R}^{128}$\\[2pt]
+        Wagi uwagi: $\alpha_t = \frac{\exp(u_t^\top v_a)}{\sum_{k=1}^{20} \exp(u_k^\top v_a)}, \quad \sum_{t=1}^{20} \alpha_t = 1, \quad [\alpha_1, \alpha_2, \dots, \alpha_{20}] \in \mathbb{R}^{20}$
     };
 
-    % Connections to Attention
-    \draw[->, thick, purple!80!black] (b1.north) |- (attnbox.west);
-    \draw[->, thick, purple!80!black] (b2.north) -- ++(0,0.5) -| ([xshift=-1.5cm]attnbox.south);
-    \draw[->, thick, purple!80!black] (b20.north) |- (attnbox.east);
+    % Straight parallel vertical arrows from all states up into attention bottom
+    \draw[->, thick, teal!80!black] (h1.north) -- (h1.north |- attnbox.south);
+    \draw[->, thick, teal!80!black] (h2.north) -- (h2.north |- attnbox.south);
+    \draw[->, thick, teal!80!black] (h3.north) -- (h3.north |- attnbox.south);
+    \draw[->, thick, teal!80!black] (h20.north) -- (h20.north |- attnbox.south);
 
-    % Context Vector and Normalization
-    \node[norm, above=1.0cm of attnbox] (c_vec) {
-        \textbf{Wektor Kontekstu i Normalizacja Warstwowa}\\
-        $c = \sum_{t=1}^{20} \alpha_t h_t \in \mathbb{R}^{256} \quad \longrightarrow \quad c_{\text{norm}} = \text{LayerNorm}(c) \in \mathbb{R}^{256}$
+    % 5. Context Vector & Layer Normalization (safely ABOVE attention box)
+    \node[boxwide=teal, above=0.6cm of attnbox] (normbox) {
+        \textbf{Agregacja Kontekstu i Normalizacja Warstwowa (Layer Normalization)}\\[2pt]
+        \footnotesize
+        Wektor kontekstu: $c = \sum_{t=1}^{20} \alpha_t h_t \in \mathbb{R}^{256} \quad \longrightarrow \quad 
+        c_{\text{norm}} = \text{LayerNorm}(c) \in \mathbb{R}^{256}$
     };
-    \draw[->, thick] (attnbox) -- (c_vec);
+    \draw[->, thick] (attnbox) -- (normbox);
 
-    % Classification Head
-    \node[head, above=1.0cm of c_vec, text width=8.5cm] (chead) {
-        \textbf{Głowica Klasyfikacyjna (Model Samodzielny)}\\
-        Dropout ($p=0{,}4$) $\rightarrow$ Linear ($256 \rightarrow 64$) $\rightarrow$ ReLU $\rightarrow$ Linear ($64 \rightarrow 2$) $\rightarrow$ Softmax
+    % 6. Standalone Classification Head (safely ABOVE normbox with relative positioning)
+    \node[boxwide=gray, above=0.6cm of normbox] (headbox) {
+        \textbf{Głowica Klasyfikacyjna (Wariant Samodzielny)}\\[2pt]
+        \footnotesize
+        Dropout ($p = 0{,}4$) $\rightarrow$ Linear ($256 \rightarrow 64$) $\rightarrow$ ReLU $\rightarrow$ Linear ($64 \rightarrow 2$) $\rightarrow$ Softmax
     };
-    \draw[->, thick] (c_vec) -- (chead);
+    \draw[->, thick] (normbox) -- (headbox);
 
 \end{tikzpicture}%
 }

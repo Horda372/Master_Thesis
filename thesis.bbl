@@ -2,8 +2,8 @@
 
 \bibitem{bis2022survey}
 {Bank for International Settlements}.
-\newblock Triennial central bank survey: Otc foreign exchange turnover in april
-  2022.
+\newblock Triennial central bank survey: {OTC} foreign exchange turnover in
+  april 2022.
 \newblock Technical report, Bank for International Settlements, Basel,
   Switzerland, October 2022.
 
@@ -34,10 +34,10 @@ Omer~Berat Sezer, Mehmet~Ugur Gudelek, and Ahmet~Murat Ozbayoglu.
   literature review: 2005--2019.
 \newblock {\em Applied Soft Computing}, 90:106181, 2020.
 
-\bibitem{steinbacher2021}
-Matej Steinbacher.
-\newblock Predicting stock price movement as an image classification problem.
-\newblock {\em Expert Systems with Applications}, 186:115783, 2021.
+\bibitem{steinbacher2025}
+Mitja Steinbacher, Matej Steinbacher, and Matja{\v{z}} Steinbacher.
+\newblock Using {CNN} to model stock prices.
+\newblock {\em Computational Economics}, 66(6):5299--5340, 2025.
 
 \bibitem{he2016resnet}
 Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
@@ -72,7 +72,7 @@ Jimmy~Lei Ba, Jamie~Ryan Kiros, and Geoffrey~E. Hinton.
 Tadas Baltru{\v{s}}aitis, Chaitanya Ahuja, and Louis-Philippe Morency.
 \newblock Multimodal machine learning: A survey and taxonomy.
 \newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
-  41(2):423--443, 2018.
+  41(2):423--443, 2019.
 
 \bibitem{lin2017focalloss}
 Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
@@ -80,23 +80,38 @@ Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
 \newblock In {\em IEEE International Conference on Computer Vision (ICCV)},
   pages 2980--2988, 2017.
 
-\bibitem{duong2021candlestick}
-Thanh~Nam Duong, Van~Huan Nguyen, and Van~Hau Pham.
-\newblock Investigating market strength prediction with cnns on candlestick
+\bibitem{gudelek2017cnn}
+M.~Ugur Gudelek, S.~Arda Boluk, and A.~Murat Ozbayoglu.
+\newblock A deep learning based stock trading model with 2-{D} {CNN} trend
+  detection.
+\newblock In {\em IEEE Symposium Series on Computational Intelligence (SSCI)},
+  pages 1--8. IEEE, 2017.
+
+\bibitem{duong2024candlestick}
+Nam~Thanh Duong, Kien~Trung Hoang, Khanh~Quoc Duong, Dat~Quoc Dinh, Hoan~Duc
+  Le, Tuan~Huy Nguyen, Bach~Xuan Duong, Ban~Quy Tran, and Anh~Ngoc Bui.
+\newblock Investigating market strength prediction with {CNN}s on candlestick
   chart images.
-\newblock In {\em Proceedings of the International Conference on Advances in
-  Information Technology}, pages 112--119, 2021.
+\newblock In {\em Proceedings of the 2024 6th Asia Conference on Machine
+  Learning and Computing (ACMLC 2024)}, pages 105--111, New York, NY, USA,
+  2024. Association for Computing Machinery.
 
-\bibitem{liu2022cvtrading}
-Jung-Hua Liu.
-\newblock Computer vision for cryptocurrency trading: Chart analysis,
-  sentiment, and anomaly detection.
-\newblock {\em IEEE Access}, 10:65241--65255, 2022.
+\bibitem{kim2019fusion}
+Taewook Kim and Ha~Young Kim.
+\newblock Forecasting stock prices with a feature fusion {LSTM-CNN} model using
+  different representations of the same data.
+\newblock {\em PLOS ONE}, 14(2):e0212320, 2019.
 
-\bibitem{lee2023diffusion}
-Taegyeong Lee, Donghee Choi, and Minho Lee.
+\bibitem{lee2025diffusion}
+Taegyeong Lee, Jiwon Park, Kyunga Bang, Seunghyun Hwang, and Ung-Jin Jang.
 \newblock Exploring diffusion models for generative forecasting of financial
   charts.
-\newblock {\em Quantitative Finance and Economics}, 7(4):540--562, 2023.
+\newblock {\em arXiv preprint arXiv:2509.02308}, 2025.
+
+\bibitem{kingma2014adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2015.
 
 \end{thebibliography}

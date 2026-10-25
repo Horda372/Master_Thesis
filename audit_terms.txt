@@ -1,0 +1,1540 @@
+[abstract.tex:2]
+  TEXT: Głównym celem pracy jest zbadanie skuteczności wykorzystania metod widzenia komputerowego (Computer Vision) oraz fuzji multimodalnej w prognozowaniu cen na rynku walutowym (Forex). Ze względu na wysoką niestacjonarność i szum informacyjny klasyczne modele oparte wyłącznie na jednowymiarowych szeregach czasowych bywają w tym środowisku zawodne. W pracy zaproponowano podejście polegające na przekształceniu danych numerycznych w wielopanelowe wykresy świecowe (wzbogacone o średnie kroczące, wstęgi wolumenu oraz oscylatory RSI i MACD) i poddaniu ich analizie przez dedykowaną, 4-warstwową konwolucyjną sieć neuronową (CustomCandlestickCNN). Następnie opracowano model hybrydowy integrujący ekstrakcję cech przestrzennych z dwukierunkową pamięcią rekurencyjną BiLSTM wyposażoną w mechanizm uwagi (Attention Mechanism).
+  PARENS: ['Computer Vision', 'Forex', 'wzbogacone o średnie kroczące, wstęgi wolumenu oraz oscylatory RSI i MACD', 'CustomCandlestickCNN', 'Attention Mechanism']
+
+[abstract.tex:4]
+  TEXT: Aby uniknąć problemu niedoboru danych treningowych, zastosowano mechanizm uczenia transferowego (Transfer Learning) na reprezentatywnym koszyku 10 najpłynniejszych par walutowych świata (G10 Currency Universe, ponad 25 tys. próbek), natomiast ostateczną weryfikację rynkową przeprowadzono w procedurze kroczącej Walk-Forward Optimization (WFO) wyłącznie na danych testowych typu Out-of-Sample dla głównej pary walutowej EUR/USD. Środowisko symulacyjne wiernie odwzorowywało warunki rynkowe brokera ECN (spread Bid-Ask, ujemne punkty swapowe za rolowanie pozycji, prowizje oraz dynamiczne blokowanie depozytu zabezpieczającego Free Margin). Przeprowadzone badanie ablacyjne wykazało wyraźną przewagę architektury multimodalnej: model hybrydowy osiągnął stopę zwrotu na poziomie +51,54\% przy maksymalnym obsunięciu kapitału -9,46\%, przewyższając wyniki modelu wizyjnego CNN (+24,56\%) oraz modelu sekwencyjnego LSTM (+14,59\%). Uzyskane rezultaty dowodzą zjawiska synergii cech przestrzennych i numerycznych w handlu algorytmicznym.
+  PARENS: ['Transfer Learning', 'G10 Currency Universe, ponad 25 tys. próbek', 'WFO', 'spread Bid-Ask, ujemne punkty swapowe za rolowanie pozycji, prowizje oraz dynamiczne blokowanie depozytu zabezpieczającego Free Margin', '+24,56\\%', '+14,59\\%']
+
+[abstract.tex:6]
+  TEXT: The main objective of this thesis is to investigate the effectiveness of Computer Vision methods and multimodal fusion for financial market forecasting, specifically in the foreign exchange (Forex) market. Due to high non-stationarity and statistical noise, traditional models relying solely on one-dimensional time series often fail to generalize. This research proposes an approach that transforms numerical market data into multi-panel candlestick chart representations (augmented with moving averages, volume, RSI, and MACD indicators) analyzed by a dedicated four-layer convolutional neural network (CustomCandlestickCNN). Furthermore, a multimodal hybrid architecture was developed, integrating spatial visual feature extraction with a bidirectional long short-term memory network (BiLSTM) enhanced by an attention mechanism.
+  PARENS: ['Forex', 'augmented with moving averages, volume, RSI, and MACD indicators', 'CustomCandlestickCNN', 'BiLSTM']
+
+[abstract.tex:8]
+  TEXT: To mitigate data starvation and avoid overfitting, a cross-asset transfer learning strategy was implemented across the G10 Currency Universe (10 most liquid currency pairs, over 25,000 daily samples), while rigorous out-of-sample market verification was executed via Walk-Forward Optimization (WFO) exclusively on the benchmark EUR/USD currency pair. The event-driven backtesting environment rigorously simulated institutional ECN broker conditions, incorporating bid-ask spreads, overnight rollover swaps, transaction fees, and dynamic free margin constraints. The comprehensive ablation study demonstrated the clear superiority of the multimodal approach: the hybrid model attained a net return on investment (ROI) of +51.54\% with a maximum drawdown of only -9.46\%, outperforming the standalone CNN vision model (+24.56\%) and the standalone LSTM sequential model (+14.59\%). These empirical findings provide robust evidence of feature synergy between visual pattern recognition and sequential numerical modeling in quantitative algorithmic trading.
+  PARENS: ['10 most liquid currency pairs, over 25,000 daily samples', 'WFO', 'ROI', '+24.56\\%', '+14.59\\%']
+
+[chapter2-theory.tex:8]
+  TEXT: Rynek wymiany walut (Forex) pozbawiony jest centralnego parkietu transakcyjnego (rynek pozagiełdowy OTC, ang. \textit{Over-The-Counter}), co gwarantuje najwyższą globalną płynność i handel w trybie ciągłym (24/5), z dziennym obrotem przekraczającym 7,5 biliona dolarów według raportu Banku Rozrachunków Międzynarodowych~\cite{bis2022survey}. W analizie rynków finansowych kluczowe jest zrozumienie podstawowych pojęć, takich jak waluta bazowa i kwotowana, cena kupna (Ask), cena sprzedaży (Bid) oraz różnica między nimi (Spread). Ze względu na powszechne wykorzystanie dźwigni finansowej (\textit{Margin}) systemy transakcyjne obracają kapitałem wielokrotnie przewyższającym zdeponowane środki (np. dźwignia 1:30 lub 1:50). Generuje to potencjał asymetrycznych zysków, ale jednocześnie wymusza rygorystyczne zarządzanie ryzykiem chroniące rachunek przed bankructwem.
+  ANG: ['\\textit{Over-The-Counter}']
+  TEXTIT: ['Over-The-Counter', 'Margin']
+  PARENS: ['Forex', 'rynek pozagiełdowy OTC, ang. \\textit{Over-The-Counter}', '24/5', 'Ask', 'Bid', 'Spread', '\\textit{Margin}', 'np. dźwignia 1:30 lub 1:50']
+
+[chapter2-theory.tex:13]
+  TEXT: \item \textbf{Domena wizualna (obrazy wykresów):} Zastosowano lokalne skalowanie Min-Max do przedziału $[0, 1]$. Podejście to pozwala modelowi splotowemu (CNN) na naukę uniwersalnych zależności geometrycznych i relatywnych formacji świecowych, uniezależniając wagi filtrów od bezwzględnego, nominalnego poziomu kursu walutowego.
+  PARENS: ['obrazy wykresów', 'CNN']
+
+[chapter2-theory.tex:14]
+  TEXT: \item \textbf{Domena numeryczna (szeregi czasowe):} Szeregi tabelaryczne poddano lokalnej standaryzacji Z-Score w oknie, opartej na średniej i odchyleniu standardowym ceny zamknięcia. Pozwala to sieci rekurencyjnej (BiLSTM) zachować informację o dynamice trendu oraz wielkości odchyleń cenowych, unikając zniekształceń skali typowych dla prostego skalowania liniowego.
+  PARENS: ['szeregi czasowe', 'BiLSTM']
+
+[chapter2-theory.tex:15]
+  TEXT: \item \textbf{ATR (Average True Range):} Aby model numeryczny zachował świadomość bezwzględnej skali zmienności rynku, do wektora cech jawnie wpięto znormalizowaną miarę zmienności Average True Range opracowaną przez Wildera~\cite{wilder1978}.
+  PARENS: ['Average True Range']
+
+[chapter2-theory.tex:19]
+  TEXT: Rynki finansowe mają naturę wysoce niestacjonarną, a surowe szeregi cenowe cechuje niski stosunek sygnału do szumu. Aby wyodrębnić jednoznaczne sygnały inwestycyjne i przygotować zbiór dla algorytmów uczenia maszynowego, zastosowano metodę potrójnej bariery (\textit{Triple-Barrier Method}) zaproponowaną przez Marcosa Lopeza de Prado~\cite{lopezdeprado2018}, opartą na zmienności rynkowej mierzonej wskaźnikiem ATR:
+  TEXTIT: ['Triple-Barrier Method']
+  PARENS: ['\\textit{Triple-Barrier Method}']
+
+[chapter2-theory.tex:22]
+  TEXT: \item \textbf{Okno przesuwne (Sliding Window):} 20-dniowe okno obserwacji, stanowiące podstawę do generowania obrazu wykresu oraz tensora liczbowego.
+  PARENS: ['Sliding Window']
+
+[chapter2-theory.tex:23]
+  TEXT: \item \textbf{Take Profit (Bariera Górna):} poziom realizacji zysku zdefiniowany dynamicznie jako $+2{,}0 \times \text{ATR}$ od ceny wejścia powiększonej o spread.
+  PARENS: ['Bariera Górna']
+
+[chapter2-theory.tex:24]
+  TEXT: \item \textbf{Stop Loss (Bariera Dolna):} poziom cięcia strat zdefiniowany jako $-1{,}0 \times \text{ATR}$ od ceny wejścia, co gwarantuje asymetryczny stosunek zysku do ryzyka równy 2:1.
+  PARENS: ['Bariera Dolna']
+
+[chapter2-theory.tex:25]
+  TEXT: \item \textbf{Horyzont czasowy (Bariera Czasowa):} maksymalny czas przetrzymywania pozycji ograniczony do 20 dni giełdowych, po których następuje zamknięcie transakcji po cenie rynkowej.
+  PARENS: ['Bariera Czasowa']
+
+[chapter2-theory.tex:26]
+  TEXT: \item \textbf{Eliminacja niejednoznaczności wewnątrzświecowej (Intrabar Ambiguity):} próbki, w których w ramach pojedynczej świecy dziennej cena dotknęła jednocześnie bariery TP i SL, są traktowane konserwatywnie jako realizacja Stop Loss, co całkowicie wyklucza błąd zaglądania w przyszłość (\textit{lookahead bias})~\cite{lopezdeprado2018}.
+  TEXTIT: ['lookahead bias']
+  PARENS: ['Intrabar Ambiguity', '\\textit{lookahead bias}']
+
+[chapter2-theory.tex:46]
+  TEXT: \draw[->, thick] (0,0) -- (9.2,0) node[right, font=\footnotesize] {Czas $t$ (dni)};
+  PARENS: ['0,0', '9.2,0', 'dni']
+
+[chapter2-theory.tex:47]
+  TEXT: \draw[->, thick] (0,0) -- (0,5.0) node[above, font=\footnotesize] {Cena ($P$)};
+  PARENS: ['0,0', '0,5.0', '$P$']
+
+[chapter2-theory.tex:50]
+  TEXT: \draw (0,0.1) -- (0,-0.1) node[below=3pt, font=\footnotesize] {$t_0$ (Wejście)};
+  PARENS: ['0,0.1', '0,-0.1', 'Wejście']
+
+[chapter2-theory.tex:51]
+  TEXT: \draw (7.0,0.1) -- (7.0,-0.1) node[below=3pt, font=\footnotesize] {$t_0 + 20$ (Horyzont)};
+  PARENS: ['7.0,0.1', '7.0,-0.1', 'Horyzont']
+
+[chapter2-theory.tex:60]
+  TEXT: \draw[tp_line] (0,\Ptp) -- (\Thoriz,\Ptp);
+  PARENS: ['0,\\Ptp', '\\Thoriz,\\Ptp']
+
+[chapter2-theory.tex:61]
+  TEXT: \draw[sl_line] (0,\Psl) -- (\Thoriz,\Psl);
+  PARENS: ['0,\\Psl', '\\Thoriz,\\Psl']
+
+[chapter2-theory.tex:62]
+  TEXT: \draw[time_line] (\Thoriz,0.1) -- (\Thoriz,4.4);
+  PARENS: ['\\Thoriz,0.1', '\\Thoriz,4.4']
+
+[chapter2-theory.tex:65]
+  TEXT: \draw[dotted, gray!60, thick] (0,\Pzero) -- (\Thoriz,\Pzero);
+  PARENS: ['0,\\Pzero', '\\Thoriz,\\Pzero']
+
+[chapter2-theory.tex:66]
+  TEXT: \node[left, font=\footnotesize] at (0,\Pzero) {$P_{\text{entry}}$};
+  PARENS: ['0,\\Pzero']
+
+[chapter2-theory.tex:67]
+  TEXT: \filldraw[black] (0,\Pzero) circle (2pt);
+  PARENS: ['0,\\Pzero', '2pt']
+
+[chapter2-theory.tex:70]
+  TEXT: \node[right=5pt, font=\footnotesize, align=left, text=teal!90!black] at (\Thoriz,\Ptp) {
+  PARENS: ['\\Thoriz,\\Ptp']
+
+[chapter2-theory.tex:71]
+  TEXT: \textbf{Bariera Górna (Take Profit)}\\
+  PARENS: ['Take Profit']
+
+[chapter2-theory.tex:72]
+  TEXT: $P_{\text{entry}} + 2{,}0 \times \text{ATR} \quad \longrightarrow \quad \textbf{Klasa 1 (Buy)}$
+  PARENS: ['Buy']
+
+[chapter2-theory.tex:74]
+  TEXT: \node[right=5pt, font=\footnotesize, align=left, text=red!85!black] at (\Thoriz,\Psl) {
+  PARENS: ['\\Thoriz,\\Psl']
+
+[chapter2-theory.tex:75]
+  TEXT: \textbf{Bariera Dolna (Stop Loss)}\\
+  PARENS: ['Stop Loss']
+
+[chapter2-theory.tex:76]
+  TEXT: $P_{\text{entry}} - 1{,}0 \times \text{ATR} \quad \longrightarrow \quad \textbf{Klasa 0 (No-Buy)}$
+  PARENS: ['No-Buy']
+
+[chapter2-theory.tex:78]
+  TEXT: \node[above=2pt, font=\footnotesize, align=center, text=gray!80!black] at (\Thoriz,4.4) {
+  PARENS: ['\\Thoriz,4.4']
+
+[chapter2-theory.tex:84]
+  TEXT: \draw[{Latex}-{Latex}, teal!80!black, thick] (-0.35,\Pzero) -- (-0.35,\Ptp)
+  PARENS: ['-0.35,\\Pzero', '-0.35,\\Ptp']
+
+[chapter2-theory.tex:86]
+  TEXT: \draw[{Latex}-{Latex}, red!80!black, thick] (-0.35,\Pzero) -- (-0.35,\Psl)
+  PARENS: ['-0.35,\\Pzero', '-0.35,\\Psl']
+
+[chapter2-theory.tex:91]
+  TEXT: (0,\Pzero) (1.0, 2.2) (2.0, 2.0) (3.0, 2.8) (4.0, 2.7) (5.2, \Ptp)
+  PARENS: ['0,\\Pzero', '1.0, 2.2', '2.0, 2.0', '3.0, 2.8', '4.0, 2.7', '5.2, \\Ptp']
+
+[chapter2-theory.tex:93]
+  TEXT: \filldraw[teal!85!black] (5.2,\Ptp) circle (2.5pt);
+  PARENS: ['5.2,\\Ptp', '2.5pt']
+
+[chapter2-theory.tex:94]
+  TEXT: \node[above=3pt, font=\scriptsize\bfseries, text=teal!90!black] at (4.6,\Ptp) {Sukces (TP: klasa 1)};
+  PARENS: ['4.6,\\Ptp', 'TP: klasa 1']
+
+[chapter2-theory.tex:98]
+  TEXT: (0,\Pzero) (0.9, 1.6) (1.8, 1.4) (2.8, 1.6) (3.6, 1.1) (4.4, \Psl)
+  PARENS: ['0,\\Pzero', '0.9, 1.6', '1.8, 1.4', '2.8, 1.6', '3.6, 1.1', '4.4, \\Psl']
+
+[chapter2-theory.tex:100]
+  TEXT: \filldraw[red!75!black] (4.4,\Psl) circle (2.5pt);
+  PARENS: ['4.4,\\Psl', '2.5pt']
+
+[chapter2-theory.tex:101]
+  TEXT: \node[below=3pt, font=\scriptsize\bfseries, text=red!80!black] at (3.7,\Psl) {Porażka (SL: klasa 0)};
+  PARENS: ['3.7,\\Psl', 'SL: klasa 0']
+
+[chapter2-theory.tex:105]
+  TEXT: (0,\Pzero) (1.2, 2.3) (2.5, 1.7) (3.8, 2.4) (5.0, 1.8) (6.0, 2.3) (\Thoriz, 2.1)
+  PARENS: ['0,\\Pzero', '1.2, 2.3', '2.5, 1.7', '3.8, 2.4', '5.0, 1.8', '6.0, 2.3', '\\Thoriz, 2.1']
+
+[chapter2-theory.tex:107]
+  TEXT: \filldraw[blue!75!black] (\Thoriz, 2.1) circle (2.5pt);
+  PARENS: ['\\Thoriz, 2.1', '2.5pt']
+
+[chapter2-theory.tex:108]
+  TEXT: \node[right=3pt, font=\scriptsize\bfseries, text=blue!85!black] at (\Thoriz, 2.1) {Timeout (klasa 0)};
+  PARENS: ['\\Thoriz, 2.1', 'klasa 0']
+
+[chapter2-theory.tex:111]
+  TEXT: \node[draw=gray!40, fill=gray!5, rounded corners=3pt, inner sep=6pt, font=\scriptsize, align=left, text width=13.5cm] at (4.8,-1.7) {
+  PARENS: ['4.8,-1.7']
+
+[chapter2-theory.tex:112]
+  TEXT: \textbf{Zasada konserwatywnego rozstrzygania niejednoznaczności wewnątrzświecowej (\textit{Intrabar Ambiguity}):}\\
+  TEXTIT: ['Intrabar Ambiguity']
+  PARENS: ['\\textit{Intrabar Ambiguity}']
+
+[chapter2-theory.tex:113]
+  TEXT: Jeżeli w trakcie trwania pojedynczej świecy dziennej cena osiągnie zarówno poziom bariery górnej, jak i dolnej, próbka zostaje jednoznacznie sklasyfikowana jako Stop Loss (0), co wyklucza błąd zaglądania w przyszłość.
+  PARENS: ['0']
+
+[chapter2-theory.tex:117]
+  TEXT: \caption{Koncepcja etykietowania metodą potrójnej bariery (\textit{Triple-Barrier Method}) opartej na wskaźniku ATR z asymetrią zysku do ryzyka 2:1}
+  TEXTIT: ['Triple-Barrier Method']
+  PARENS: ['\\textit{Triple-Barrier Method}']
+
+[chapter2-theory.tex:121]
+  TEXT: \section{Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne)}
+  PARENS: ['Podejście wizyjne']
+
+[chapter2-theory.tex:123]
+  TEXT: \subsection{Konwolucyjne Sieci Neuronowe (CNN)}
+  PARENS: ['CNN']
+
+[chapter2-theory.tex:124]
+  TEXT: Głównym zadaniem sieci wizyjnej w analizie giełdowej jest automatyczna ekstrakcja relacji geometrycznych z formacji świecowych za pomocą filtrów splotowych~\cite{sezer2020survey, steinbacher2021}. W ramach wstępnego przetwarzania wygenerowano obrazy o wymiarach $224 \times 224$ pikseli, całkowicie pozbawione osi współrzędnych i wartości liczbowych, co zmusza sieć do analizy czystych wzorców przestrzennych bez zakłóceń numerycznych. Architektura bazuje na kolejnych warstwach splotowych (Conv2d) o rosnącej liczbie kanałów (16, 32, 64, 128) z filtrami $3 \times 3$ oraz warstwach próbkowania w dół (MaxPooling), redukujących wymiarowość przestrzenną i zagęszczających reprezentację cech.
+  PARENS: ['Conv2d', '16, 32, 64, 128', 'MaxPooling']
+
+[chapter2-theory.tex:127]
+  TEXT: Jednolicie czarne tło wykresów stwarza ryzyko memorizacji pustych pikseli. Aby temu zapobiec, wprowadzono warstwę Dropout ($p=0{,}3$ w klasyfikatorze splotowym oraz $p=0{,}4$ w module rekurencyjnym i warstwach fuzji), co wymusza korzystanie z alternatywnych ścieżek decyzyjnych. Stabilność rozkładu aktywacji pomiędzy kolejnymi splotami zapewnia normalizacja wsadowa (Batch Normalization).
+  PARENS: ['$p=0{,}3$ w klasyfikatorze splotowym oraz $p=0{,}4$ w module rekurencyjnym i warstwach fuzji', 'Batch Normalization']
+
+[chapter2-theory.tex:130]
+  TEXT: Wykorzystanie głębokich architektur trenowanych na zbiorze ImageNet (np. z rodziny ResNet~\cite{he2016resnet}) w ramach uczenia transferowego bywa nieoptymalne w przypadku syntetycznych obrazów geometrycznych. Z tego względu opracowano autorską strukturę \textbf{CustomCandlestickCNN}, dostosowaną do specyfiki wykresów giełdowych. Przejście danych przez cztery bloki splotowe prowadzi do uzyskania spłaszczonego wektora wyjściowego o wymiarze 25\,088 cech przestrzennych ($128 \times 14 \times 14$).
+  PARENS: ['np. z rodziny ResNet~\\cite{he2016resnet}', '$128 \\times 14 \\times 14$']
+
+[chapter2-theory.tex:132]
+  TEXT: \section{Analiza szeregów czasowych (Podejście numeryczne)}
+  PARENS: ['Podejście numeryczne']
+
+[chapter2-theory.tex:134]
+  TEXT: \subsection{Rekurencyjne Sieci Neuronowe (RNN)}
+  PARENS: ['RNN']
+
+[chapter2-theory.tex:135]
+  TEXT: Ekstrakcję cech wizualnych wspiera analiza ustrukturyzowanych danych liczbowych. Klasyczne sieci rekurencyjne (RNN) ulegają jednak degradacji na dłuższych sekwencjach chronologicznych ze względu na niestabilność propagacji wstecznej w czasie (zanikający lub eksplodujący gradient). Wymusza to zastosowanie architektur wyposażonych w dedykowane bramki sterujące przepływem informacji.
+  PARENS: ['RNN', 'zanikający lub eksplodujący gradient']
+
+[chapter2-theory.tex:137]
+  TEXT: \subsection{Architektura LSTM (Long Short-Term Memory)}
+  PARENS: ['Long Short-Term Memory']
+
+[chapter2-theory.tex:138]
+  TEXT: Architektura LSTM rozwiązuje problem zanikającego gradientu poprzez zastosowanie komórek pamięci oraz bramek wejściowej, wyjściowej i zapominania~\cite{hochreiter1997lstm}. W celu pełniejszego uchwycenia kontekstu 20-dniowych szeregów czasowych zastosowano wariant dwukierunkowy (\textbf{BiLSTM})~\cite{schuster1997bilstm}, umożliwiający równoległe przetwarzanie sekwencji w przód i w tył osi czasu. Moduł ten generuje zwartą reprezentację sekwencyjną w postaci 256-wymiarowego wektora cech ($128 \times 2$).
+  PARENS: ['\\textbf{BiLSTM}', '$128 \\times 2$']
+
+[chapter2-theory.tex:141]
+  TEXT: Wpływ poszczególnych dni w oknie obserwacji na przyszły ruch cenowy jest zróżnicowany. Wdrożenie addytywnego mechanizmu uwagi (\textit{Attention Mechanism})~\cite{bahdanau2014attention} umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym sekwencji i koncentrację na okresach o największej zmienności lub nagłych zmianach wolumenu. Uzyskany wektor kontekstu jest stabilizowany za pomocą normalizacji warstwowej (\textit{Layer Normalization})~\cite{ba2016layernorm}.
+  TEXTIT: ['Attention Mechanism', 'Layer Normalization']
+  PARENS: ['\\textit{Attention Mechanism}', '\\textit{Layer Normalization}']
+
+[chapter2-theory.tex:145]
+  TEXT: \subsection{Łączenie różnych domen danych (tabelaryczne i obrazowe)}
+  PARENS: ['tabelaryczne i obrazowe']
+
+[chapter2-theory.tex:146]
+  TEXT: Połączenie informacji geometrycznej z danymi ilościowymi zrealizowano za pomocą paradygmatu późnej fuzji (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. Umożliwia on niezależną ekstrakcję cech z poszczególnych modalności (obrazu i liczb) przez wyspecjalizowane sieci bazowe, po czym połączone wektory reprezentacji trafiają do wspólnej głowy decyzyjnej optymalizowanej z wykorzystaniem funkcji straty Focal Loss~\cite{lin2017focalloss}.
+  TEXTIT: ['Late Fusion']
+  PARENS: ['\\textit{Late Fusion}', 'obrazu i liczb']
+
+[chapter2-theory.tex:149]
+  TEXT: Bezpośrednie sprzężenie obu domen ujawniło problem dysproporcji wymiarowej: wektor splotowy (25\,088 cech) zdominował wektor rekurencyjny (256 cech), powodując zjawisko utonięcia gradientu (\textit{Gradient Drowning}), w którym składowa numeryczna traciła wpływ na proces uczenia. Dodatkowo zaobserwowano asynchroniczne przeuczenie (\textit{Asynchronous Overfitting}), wynikające z odmiennego tempa zbieżności modułu CNN (12--15 epok) w porównaniu z siecią BiLSTM (około 40 epok).
+  TEXTIT: ['Gradient Drowning', 'Asynchronous Overfitting']
+  PARENS: ['25\\,088 cech', '256 cech', '\\textit{Gradient Drowning}', '\\textit{Asynchronous Overfitting}', '12--15 epok', 'około 40 epok']
+
+[chapter2-theory.tex:152]
+  TEXT: W celu zrównoważenia udziału obu modalności wprowadzono moduł kompresujący \textbf{CNN Bottleneck}, który redukuje wymiar wektora wizyjnego z 25\,088 do 256 cech (sekwencja: Linear $\rightarrow$ ReLU $\rightarrow$ BatchNorm). Z kolei problem asynchronicznej optymalizacji rozwiązano poprzez dwufazową procedurę uczenia (\textbf{Two-Step Training}): po niezależnym wytrenowaniu modułów bazowych ich wagi zamrożono (\textit{Frozen Backbones}), a w kolejnym etapie trenowano wyłącznie warstwy fuzji.
+  TEXTIT: ['Frozen Backbones']
+  PARENS: ['sekwencja: Linear $\\rightarrow$ ReLU $\\rightarrow$ BatchNorm', '\\textbf{Two-Step Training}', '\\textit{Frozen Backbones}']
+
+[chapter2-theory.tex:157]
+  TEXT: Ze względu na asymetryczną strukturę stóp zwrotu (rzadkie silne impulsy trendowe przy dominacji szumu i konsolidacji) tradycyjna miara dokładności klasyfikacji (Accuracy) nie odzwierciedla realnej użyteczności strategii. Ostateczną weryfikacją systemu jest symulacja portfelowa śledząca ciągłą krzywą kapitału (\textit{Equity Curve}) przy kapitale początkowym $10\,000$ USD.
+  TEXTIT: ['Equity Curve']
+  PARENS: ['rzadkie silne impulsy trendowe przy dominacji szumu i konsolidacji', 'Accuracy', '\\textit{Equity Curve}']
+
+[chapter2-theory.tex:160]
+  TEXT: Silnik symulacji giełdowej typu zdarzeniowego (\textit{Event-Driven}) odzwierciedla rzeczywiste mechanizmy mikrostruktury rynku walutowego:
+  TEXTIT: ['Event-Driven']
+  PARENS: ['\\textit{Event-Driven}']
+
+[chapter2-theory.tex:162]
+  TEXT: \item \textbf{Stałe ryzyko ułamkowe (Fixed Fractional Risk):} alokacja 2\% bieżącego kapitału na pojedynczą transakcję, z dynamicznym doborem wielkości pozycji na podstawie odległości do poziomu Stop Loss.
+  PARENS: ['Fixed Fractional Risk']
+
+[chapter2-theory.tex:163]
+  TEXT: \item \textbf{Ograniczenie depozytu (Free Margin Limit):} wymóg zabezpieczenia 2\% wartości nominalnej pozycji (dźwignia 1:50); blokada otwierania nowych transakcji, gdy suma zablokowanego depozytu przekracza 80\% wolnych środków.
+  PARENS: ['Free Margin Limit', 'dźwignia 1:50']
+
+[chapter2-theory.tex:164]
+  TEXT: \item \textbf{Spread Bid-Ask:} realizacja zleceń kupna po cenie Ask ($P_{\text{close}} + \text{Spread}$), co odsuwa poziom Take Profit i przybliża Stop Loss.
+  PARENS: ['$P_{\\text{close}} + \\text{Spread}$']
+
+[chapter2-theory.tex:165]
+  TEXT: \item \textbf{Punkty swapowe (Rollover Swap):} naliczanie ujemnych punktów swapowych za każdy dzień utrzymywania pozycji przez noc.
+  PARENS: ['Rollover Swap']
+
+[chapter2-theory.tex:170]
+  TEXT: W celu rzetelnej oceny i wyeliminowania błędu zaglądania w przyszłość (\textit{lookahead bias} / \textit{data snooping}) zastosowano procedurę kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018}. Parametry modeli aktualizowano na rosnącym oknie danych historycznych (\textit{Expanding Window}), natomiast pomiary ewaluacyjne prowadzono wyłącznie na kolejnych, nieznanych dotąd segmentach rynku (\textit{Out-Of-Sample}).
+  TEXTIT: ['lookahead bias', 'data snooping', 'Walk-Forward Optimization', 'Expanding Window', 'Out-Of-Sample']
+  PARENS: ['\\textit{lookahead bias} / \\textit{data snooping}', '\\textit{Expanding Window}', '\\textit{Out-Of-Sample}']
+
+[chapter2-theory.tex:177]
+  TEXT: Przez dziesięciolecia dominującym podejściem w analizie rynków finansowych były modele autoregresyjne (ARIMA, GARCH). Ze względu na założenie o stacjonarności i liniowości procesów rynkowych modele te okazywały się bezradne w obliczu gwałtownych szoków płynnościowych i zjawiska zmienności w czasie (\textit{volatility clustering}). Wprowadzenie sieci rekurencyjnych, a w szczególności architektury LSTM (\textit{Long Short-Term Memory}) przez Hochreitera i Schmidhubera~\cite{hochreiter1997lstm}, umożliwiło modelowanie nieliniowych zależności długoterminowych. Istotnym postępem w modelowaniu sekwencyjnym było zastosowanie dwukierunkowości (\textit{BiLSTM})~\cite{schuster1997bilstm} oraz mechanizmów uwagi (\textit{Attention Mechanism})~\cite{bahdanau2014attention}, które umożliwiły dynamiczne ważenie istotności historycznych zdarzeń rynkowych.
+  TEXTIT: ['volatility clustering', 'Long Short-Term Memory', 'BiLSTM', 'Attention Mechanism']
+  PARENS: ['ARIMA, GARCH', '\\textit{volatility clustering}', '\\textit{Long Short-Term Memory}', '\\textit{BiLSTM}', '\\textit{Attention Mechanism}']
+
+[chapter2-theory.tex:180]
+  TEXT: Równolegle rozwinął się nurt badawczy traktujący prognozowanie cen jako zadanie rozpoznawania wzorców wizualnych. Inwestorzy giełdowi od stuleci posługują się wykresami świecowymi (\textit{candlestick charts}), analizując formacje cenowe i układy geometryczne. Nowym kierunkiem badawczym stała się adaptacja tej heurystyki za pomocą głębokich sieci konwolucyjnych (CNN)~\cite{sezer2020survey}.
+  TEXTIT: ['candlestick charts']
+  PARENS: ['\\textit{candlestick charts}', 'CNN']
+
+[chapter2-theory.tex:185]
+  TEXT: Mimo obiecujących rezultatów modeli czysto wizyjnych, podejście to niesie ze sobą ryzyko utraty precyzyjnych informacji liczbowych (np. dokładnych wartości wolumenu czy relatywnej siły pędu). Odpowiedzią na to wyzwanie jest fuzja multimodalna (\textit{Multimodal Deep Learning})~\cite{baltrusaitis2018multimodal}, integrująca cechy wyekstrahowane z grafiki z cechami tabelarycznymi.
+  TEXTIT: ['Multimodal Deep Learning']
+  PARENS: ['np. dokładnych wartości wolumenu czy relatywnej siły pędu', '\\textit{Multimodal Deep Learning}']
+
+[chapter2-theory.tex:187]
+  TEXT: Równie istotny wkład do literatury wniósł Marcos Lopez de Prado~\cite{lopezdeprado2018}, wykazując, że większość dotychczasowych sukcesów publikowanych w literaturze akademickiej stanowiła rezultat przeuczenia i błędów metodologicznych (błąd zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym, brak uwzględnienia kosztów transakcyjnych). Zastosowanie metody potrójnej bariery (\textit{Triple-Barrier Method}) oraz kroczącej optymalizacji \textit{Walk-Forward Optimization}~\cite{pardo2008wfo, lopezdeprado2018} stanowi współcześnie uznaną metodykę referencyjną weryfikacji algorytmów inwestycyjnych.
+  TEXTIT: ['Triple-Barrier Method', 'Walk-Forward Optimization']
+  PARENS: ['błąd zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym, brak uwzględnienia kosztów transakcyjnych', '\\textit{Triple-Barrier Method}']
+
+[chapter2-theory.tex:197]
+  TEXT: Steinbacher (2021)~\cite{steinbacher2021} & \textit{Predicting Stock Price Movement as an Image Classification Problem} & Wykazanie skuteczności modeli CNN w klasyfikacji ruchu cen na podstawie dwuwymiarowych obrazów wykresów giełdowych. \\ \hline
+  TEXTIT: ['Predicting Stock Price Movement as an Image Classification Problem']
+  PARENS: ['2021']
+
+[chapter2-theory.tex:198]
+  TEXT: Duong i in. (2021)~\cite{duong2021candlestick} & \textit{Investigating Market Strength Prediction with CNNs on Candlestick Chart Images} & Ewaluacja zdolności głębokich sieci splotowych do ekstrakcji sygnałów siły trendu bezpośrednio z geometrycznych formacji świecowych. \\ \hline
+  TEXTIT: ['Investigating Market Strength Prediction with CNNs on Candlestick Chart Images']
+  PARENS: ['2021']
+
+[chapter2-theory.tex:199]
+  TEXT: Liu (2022)~\cite{liu2022cvtrading} & \textit{Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection} & Kompleksowa synteza metod wizyjnych w handlu algorytmicznym; uzasadnienie konieczności fuzji danych obrazowych i sygnałów tabelarycznych. \\ \hline
+  TEXTIT: ['Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection']
+  PARENS: ['2022']
+
+[chapter2-theory.tex:200]
+  TEXT: Lee i in. (2023)~\cite{lee2023diffusion} & \textit{Exploring Diffusion Models for Generative Forecasting of Financial Charts} & Zastosowanie modeli generatywnych do symulacji przyszłych trajektorii wykresów cenowych na rynkach kapitałowych. \\ \hline
+  TEXTIT: ['Exploring Diffusion Models for Generative Forecasting of Financial Charts']
+  PARENS: ['2023']
+
+[chapter2-theory.tex:201]
+  TEXT: Sezer i in. (2020)~\cite{sezer2020survey} & \textit{Financial time series forecasting with deep learning: A systematic literature review} & Usystematyzowany przegląd ponad 140 prac badawczych z lat 2005--2019, dokumentujący przewagę architektur głębokich nad klasyczną ekonometrią. \\ \hline
+  TEXTIT: ['Financial time series forecasting with deep learning: A systematic literature review']
+  PARENS: ['2020']
+
+[chapter3-Vision_model.tex:3]
+  TEXT: \chapter{Metodologia, Inżynieria Danych i Model Wizyjny (CNN)}
+  PARENS: ['CNN']
+
+[chapter3-Vision_model.tex:7]
+  TEXT: \section{Zarządzanie ryzykiem i symulacja mikrostruktury rynku (Event-Driven)}
+  PARENS: ['Event-Driven']
+
+[chapter3-Vision_model.tex:9]
+  TEXT: Tradycyjne modele ekonometryczne często stosują nierealistyczne założenia dotyczące natychmiastowego księgowania zysków czy braku kosztów transakcyjnych. W celu uzyskania wiarygodnych wyników o wysokiej wartości aplikacyjnej w pracy zaimplementowano w pełni zdarzeniowy silnik symulacji giełdowej (\textit{Event-Driven Backtester}) uwzględniający kluczowe elementy mikrostruktury rynku oraz zasady zarządzania kapitałem~\cite{lopezdeprado2018}:
+  TEXTIT: ['Event-Driven Backtester']
+  PARENS: ['\\textit{Event-Driven Backtester}']
+
+[chapter3-Vision_model.tex:11]
+  TEXT: \item \textbf{Zarządzanie kapitałem (Fixed Fractional Risk):} Zastosowano podejście ułamkowego ryzyka portfela, alokując stałe 2\% bieżącego kapitału na pojedynczą transakcję. Wielkość pozycji ($Position\_Size$) wyznaczano na podstawie odległości do zlecenia Stop Loss:
+  PARENS: ['Fixed Fractional Risk', '$Position\\_Size$']
+
+[chapter3-Vision_model.tex:15]
+  TEXT: Dla pary EUR/USD przyjęto ustandaryzowany dystans Stop Loss równy 1\% ceny (co odpowiada przeciętnej 14-dniowej zmienności ATR dla tego instrumentu), co przy ryzyku 2\% kapitału ustala bazową ekspozycję rynkową na poziomie dwukrotności dostępnych środków.
+  PARENS: ['co odpowiada przeciętnej 14-dniowej zmienności ATR dla tego instrumentu']
+
+[chapter3-Vision_model.tex:16]
+  TEXT: \item \textbf{Fizyka depozytu zabezpieczającego (Free Margin Constraint):} Przyjęto standardową dla rynku walutowego dźwignię 1:50, co wymusza zamrożenie 2\% wartości nominalnej pozycji jako depozytu (\textit{Margin}). Wprowadzono twardą regułę bezpieczeństwa: jeśli suma zablokowanego depozytu we wszystkich otwartych transakcjach przekracza 80\% dostępnego kapitału, kolejne sygnały kupna są bezwzględnie odrzucane z powodu braku wolnych środków (\textit{Free Margin}).
+  TEXTIT: ['Margin', 'Free Margin']
+  PARENS: ['Free Margin Constraint', '\\textit{Margin}', '\\textit{Free Margin}']
+
+[chapter3-Vision_model.tex:17]
+  TEXT: \item \textbf{Spread Bid-Ask:} Symulacja wymusza realizację zleceń po gorszej cenie rynkowej. Otwarcie pozycji następuje po cenie Ask ($P_{\text{entry}} = P_{\text{close}} + \text{Spread}$), gdzie wielkość spreadu przyjęto na poziomie 1,5 pipsa ($0{,}00015$), co odsuwa poziom Take Profit i przybliża Stop Loss.
+  PARENS: ['$P_{\\text{entry}} = P_{\\text{close}} + \\text{Spread}$', '$0{,}00015$']
+
+[chapter3-Vision_model.tex:18]
+  TEXT: \item \textbf{Koszty przetrzymania pozycji (Rollover Swap):} Zgodnie z realiami międzybankowymi za każdy dzień przetrzymania pozycji przez noc naliczano ujemne punkty swapowe w wysokości 0,005\% dziennie, pomniejszając ostateczny zwrot netto z transakcji.
+  PARENS: ['Rollover Swap']
+
+[chapter3-Vision_model.tex:20]
+  TEXT: \item \textbf{Realistyczny wektor czasu:} Zysk lub strata z transakcji trafia na saldo rachunku dopiero w dniu faktycznego wyjścia z pozycji (dotknięcie bariery TP, SL lub timeout), co całkowicie eliminuje błąd natychmiastowego reinwestowania niezrealizowanych zysków.
+  PARENS: ['dotknięcie bariery TP, SL lub timeout']
+
+[chapter3-Vision_model.tex:25]
+  TEXT: Głębokie sieci konwolucyjne przetwarzające obrazy wymagają dziesiątek tysięcy próbek, aby uniknąć przeuczenia i posiąść zdolność generalizacji formacji geometrycznych. Pojedyncza para walutowa na interwale dziennym (1D) w okresie 10 lat dostarcza jedynie około 2\,500 świec, co stanowi zbyt mały zbiór dla sieci o dziesiątkach tysięcy parametrów.
+  PARENS: ['1D']
+
+[chapter3-Vision_model.tex:27]
+  TEXT: Aby zapobiec problemowi deficytu danych treningowych, w pracy zastosowano podejście uczenia transferowego pomiędzy aktywami (\textit{Cross-Asset Transfer Learning}). Do budowy głównego korpusu wiedzy wykorzystano reprezentatywny koszyk 10 najbardziej płynnych par walutowych świata, sklasyfikowanych przez Bank Rozrachunków Międzynarodowych (\textbf{BIS}, ang. \textit{Bank for International Settlements})~\cite{bis2022survey} jako tzw. \textbf{G10 Currency Universe}:
+  ANG: ['\\textit{Bank for International Settlements}']
+  TEXTIT: ['Cross-Asset Transfer Learning', 'Bank for International Settlements']
+  PARENS: ['\\textit{Cross-Asset Transfer Learning}', '\\textbf{BIS}, ang. \\textit{Bank for International Settlements}']
+
+[chapter3-Vision_model.tex:29]
+  TEXT: \item 7 par głównych (\textit{The Majors}): EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD.
+  TEXTIT: ['The Majors']
+  PARENS: ['\\textit{The Majors}']
+
+[chapter3-Vision_model.tex:30]
+  TEXT: \item 3 najpłynniejsze pary krzyżowe (\textit{Top Minor Crosses}): EUR/GBP, EUR/JPY, GBP/JPY.
+  TEXTIT: ['Top Minor Crosses']
+  PARENS: ['\\textit{Top Minor Crosses}']
+
+[chapter3-Vision_model.tex:42]
+  TEXT: \textbf{Para Walutowa} & \textbf{Typ Instrumentu} & \textbf{Udział BIS 2022} & \textbf{Średni Spread} & \textbf{Liczba Okien (20D)} & \textbf{Próbki Zyskowne (TP: 1)} \\
+  PARENS: ['20D', 'TP: 1']
+
+[chapter3-Vision_model.tex:44]
+  TEXT: EUR/USD & Główna (\textit{Major})  & 22,7\% & 1,5 pips & 2\,542 & 802 (31,55\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '31,55\\%']
+
+[chapter3-Vision_model.tex:45]
+  TEXT: USD/JPY & Główna (\textit{Major})  & 13,5\% & 1,5 pips & 2\,542 & 902 (35,48\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '35,48\\%']
+
+[chapter3-Vision_model.tex:46]
+  TEXT: GBP/USD & Główna (\textit{Major})  & 9,5\%  & 1,8 pips & 2\,542 & 795 (31,27\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '31,27\\%']
+
+[chapter3-Vision_model.tex:47]
+  TEXT: AUD/USD & Główna (\textit{Major})  & 6,4\%  & 1,8 pips & 2\,542 & 781 (30,72\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '30,72\\%']
+
+[chapter3-Vision_model.tex:48]
+  TEXT: USD/CAD & Główna (\textit{Major})  & 5,5\%  & 2,0 pips & 2\,542 & 886 (34,85\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '34,85\\%']
+
+[chapter3-Vision_model.tex:49]
+  TEXT: USD/CHF & Główna (\textit{Major})  & 3,9\%  & 1,8 pips & 2\,542 & 762 (29,98\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '29,98\\%']
+
+[chapter3-Vision_model.tex:50]
+  TEXT: NZD/USD & Główna (\textit{Major})  & 1,7\%  & 2,2 pips & 2\,542 & 809 (31,83\%) \\
+  TEXTIT: ['Major']
+  PARENS: ['\\textit{Major}', '31,83\\%']
+
+[chapter3-Vision_model.tex:51]
+  TEXT: EUR/GBP & Krzyżowa (\textit{Cross})& 2,0\%  & 1,8 pips & 2\,543 & 775 (30,48\%) \\
+  TEXTIT: ['Cross']
+  PARENS: ['\\textit{Cross}', '30,48\\%']
+
+[chapter3-Vision_model.tex:52]
+  TEXT: EUR/JPY & Krzyżowa (\textit{Cross})& 1,9\%  & 2,0 pips & 2\,543 & 836 (32,87\%) \\
+  TEXTIT: ['Cross']
+  PARENS: ['\\textit{Cross}', '32,87\\%']
+
+[chapter3-Vision_model.tex:53]
+  TEXT: GBP/JPY & Krzyżowa (\textit{Cross})& 1,4\%  & 2,2 pips & 2\,543 & 829 (32,60\%) \\
+  TEXTIT: ['Cross']
+  PARENS: ['\\textit{Cross}', '32,60\\%']
+
+[chapter3-Vision_model.tex:55]
+  TEXT: \textbf{Łącznie (Korpus G10)} & -- & \textbf{68,5\%} & -- & \textbf{25\,423} & \textbf{8\,177 (32,16\%)} \\
+  PARENS: ['Korpus G10', '32,16\\%']
+
+[chapter3-Vision_model.tex:63]
+  TEXT: Surowe notowania dzienne w formacie OHLCV (Open, High, Low, Close, Volume) pozyskano za pomocą interfejsu API Yahoo Finance (biblioteka \textit{yfinance}) dla 10-letniego okresu od 2016 do 2026 roku. Dane ujednolicono do strefy czasowej UTC, a luki wynikające ze świąt bankowych oraz weekendów oczyszczono z wartości pustych (\textit{NaN}).
+  TEXTIT: ['yfinance', 'NaN']
+  PARENS: ['Open, High, Low, Close, Volume', 'biblioteka \\textit{yfinance}', '\\textit{NaN}']
+
+[chapter3-Vision_model.tex:65]
+  TEXT: Z metodycznego punktu widzenia istotne znaczenie miała właściwa sekwencja obliczeń: wskaźniki analizy technicznej (SMA-10, SMA-20, RSI-14, MACD, ATR-14) wyznaczono na pełnych, ciągłych szeregach czasowych przed etapem podziału na okna. Pozwoliło to wyeliminować zjawisko braku danych początkowych (\textit{cold-start}) dla oscylatorów o długich oknach rozbiegowych. Po usunięciu początkowych wierszy rozbiegowych szeregi pocięto z jednodniowym krokiem przesunięcia (\textit{stride} = 1) na 20-dniowe okna obserwacji, uzyskując łącznie spójną bazę \textbf{25\,423 próbek dziennych}. Taki dobór danych umożliwił modelowi wizyjnemu poznanie uniwersalnej geometrii świecowej w zróżnicowanych reżimach rynkowych (trendy, kryzysy, konsolidacje). Następnie ostateczną weryfikację rynkową przeprowadzono wyłącznie na danych niewidzianych (\textit{Out-Of-Sample}) dla głównej pary walutowej \textbf{EUR/USD}.
+  TEXTIT: ['cold-start', 'stride', 'Out-Of-Sample']
+  PARENS: ['SMA-10, SMA-20, RSI-14, MACD, ATR-14', '\\textit{cold-start}', '\\textit{stride} = 1', 'trendy, kryzysy, konsolidacje', '\\textit{Out-Of-Sample}']
+
+[chapter3-Vision_model.tex:69]
+  TEXT: Dla każdego 20-dniowego okna obserwacji (\textit{Sliding Window}) wygenerowano równolegle dwie komplementarne reprezentacje wejściowe dopasowane do specyfiki modułów uczących:
+  TEXTIT: ['Sliding Window']
+  PARENS: ['\\textit{Sliding Window}']
+
+[chapter3-Vision_model.tex:71]
+  TEXT: \subsection{Reprezentacja wizualna: Wielopanelowy wykres świecowy \texorpdfstring{(224$\times$224 px)}{(224x224 px)}}
+  PARENS: ['224$\\times$224 px', '224x224 px']
+
+[chapter3-Vision_model.tex:72]
+  TEXT: Wykresy generowano w trybie bezinterfejsowym (ang. \textit{headless}) za pomocą biblioteki \textit{mplfinance} na jednolitym, czarnym tle. Zgodnie z założeniami metodycznymi zrezygnowano z renderowania jakichkolwiek osi współrzędnych, siatek podziału oraz etykiet tekstowych (\textit{axisoff = True}), eliminując ryzyko dopasowania wag filtrów splotowych do artefaktów numerycznych. Każdy obraz podzielono na 4 wyspecjalizowane panele w proporcjach wysokości $4:1:1:1$:
+  ANG: ['\\textit{headless}']
+  TEXTIT: ['headless', 'mplfinance', 'axisoff = True']
+  PARENS: ['ang. \\textit{headless}', '\\textit{axisoff = True}']
+
+[chapter3-Vision_model.tex:74]
+  TEXT: \item \textbf{Panel główny (Panel 0, udział wysokości: 4/7):} Świece japońskie (zielone dla świec wzrostowych, czerwone dla spadkowych) oraz wygładzone linie średnich kroczących SMA-10 i SMA-20. Wartości cenowe w oknie poddano lokalnej normalizacji Min-Max do przedziału $[0, 1]$:
+  PARENS: ['Panel 0, udział wysokości: 4/7', 'zielone dla świec wzrostowych, czerwone dla spadkowych']
+
+[chapter3-Vision_model.tex:76]
+  TEXT: p_{\text{norm}, t} = \frac{p_t - \min_{k \in W}(\text{Low}_k)}{\max_{k \in W}(\text{High}_k) - \min_{k \in W}(\text{Low}_k)}
+  PARENS: ['\\text{Low}_k', '\\text{High}_k', '\\text{Low}_k']
+
+[chapter3-Vision_model.tex:79]
+  TEXT: \item \textbf{Panel wolumenu (Panel 1, udział wysokości: 1/7):} Wstęgi słupkowe wolumenu znormalizowane względem skrajnych wartości wolumenu w oknie: $V_{\text{norm}, t} = (V_t - V_{\min}) / (V_{\max} - V_{\min})$.
+  PARENS: ['Panel 1, udział wysokości: 1/7', 'V_t - V_{\\min}', 'V_{\\max} - V_{\\min}']
+
+[chapter3-Vision_model.tex:80]
+  TEXT: \item \textbf{Panel oscylatora RSI (Panel 2, udział wysokości: 1/7):} 14-okresowy wskaźnik Relative Strength Index (żółta linia ciągła) przeskalowany liniowo do $[0, 1]$ jako $\text{RSI}_t / 100$.
+  PARENS: ['Panel 2, udział wysokości: 1/7', 'żółta linia ciągła']
+
+[chapter3-Vision_model.tex:81]
+  TEXT: \item \textbf{Panel wskaźnika MACD (Panel 3, udział wysokości: 1/7):} Linia wskaźnika MACD (różnica EMA-12 i EMA-26, kolor cyjan) oraz linia sygnałowa (9-okresowa EMA z MACD, kolor magenta), przeskalowane wspólnym zakresem Min-Max do przedziału $[0, 1]$.
+  PARENS: ['Panel 3, udział wysokości: 1/7', 'różnica EMA-12 i EMA-26, kolor cyjan', '9-okresowa EMA z MACD, kolor magenta']
+
+[chapter3-Vision_model.tex:84]
+  TEXT: Wykresy zapisywano jako bezstratne pliki graficzne PNG, a na etapie ładowania danych przez klasę \texttt{CandlestickDataset} poddawano je deterministycznemu potokowi transformacji w bibliotece \textit{torchvision}:
+  TEXTIT: ['torchvision']
+
+[chapter3-Vision_model.tex:86]
+  TEXT: \item \textbf{Konwersja RGB:} Plik graficzny wczytywano za pomocą biblioteki PIL i rzutowano na 3-kanałową przestrzeń barwną (\texttt{convert("RGB")}).
+  PARENS: ['\\texttt{convert("RGB"']
+
+[chapter3-Vision_model.tex:87]
+  TEXT: \item \textbf{Skalowanie wymiarów:} Operacja \texttt{transforms.Resize((224, 224))} sprowadzała siatkę pikseli do docelowego formatu wejściowego sieci splotowej.
+  PARENS: ['(224, 224']
+
+[chapter3-Vision_model.tex:88]
+  TEXT: \item \textbf{Normalizacja kanałowa:} Wartości pikseli konwertowano do tensora zmiennoprzecinkowego (\texttt{transforms.ToTensor()}) w zakresie $[0, 1]$, a następnie standaryzowano kanałowo:
+  PARENS: ['\\texttt{transforms.ToTensor(']
+
+[chapter3-Vision_model.tex:92]
+  TEXT: z parametrami $\mu = [0{,}485, 0{,}456, 0{,}406]$ oraz $\sigma = [0{,}229, 0{,}224, 0{,}225]$, co zapewnia stabilność propagacji gradientu w początkowych filtrach splotowych \texttt{Conv2d(3, 16)}.
+  PARENS: ['3, 16']
+
+[chapter3-Vision_model.tex:96]
+  TEXT: W klasycznych zagadnieniach widzenia komputerowego (np. klasyfikacji obiektów świata rzeczywistego) powszechnym standardem jest augmentacja zbioru treningowego poprzez losowe transformacje afiniczne (\textit{Data Augmentation}), takie jak odbicia lustrzane (\textit{Horizontal Flip}), losowe obroty (\textit{Rotation}) czy przycinanie (\textit{Random Crop}). W analizie wykresów finansowych zastosowanie takich heurystyk stanowi błąd metodyczny, ponieważ odbicie lustrzane w osi poziomej odwraca relacje przyczynowo-skutkowe w czasie, natomiast transformacje w osi pionowej zniekształcają kierunek trendu oraz relacje popytu i podaży. Z tego względu zrezygnowano ze sztucznej augmentacji geometrycznej, zachowując nienaruszoną strukturę danych rynkowych. Przykładową wygenerowaną próbkę wielopanelową przedstawiono na Rysunku~\ref{fig:multipanel_sample}.
+  TEXTIT: ['Data Augmentation', 'Horizontal Flip', 'Rotation', 'Random Crop']
+  PARENS: ['np. klasyfikacji obiektów świata rzeczywistego', '\\textit{Data Augmentation}', '\\textit{Horizontal Flip}', '\\textit{Rotation}', '\\textit{Random Crop}']
+
+[chapter3-Vision_model.tex:105]
+  TEXT: \subsection{Reprezentacja tabelaryczna: Znormalizowany tensor cech \texorpdfstring{($20 \times 11$)}{(20x11)}}
+  PARENS: ['$20 \\times 11$', '20x11']
+
+[chapter3-Vision_model.tex:108]
+  TEXT: \item \textbf{Ceny i średnie kroczące (6 cech):} Standaryzowane względem rozkładu ceny zamknięcia w oknie:
+  PARENS: ['6 cech']
+
+[chapter3-Vision_model.tex:113]
+  TEXT: \item \textbf{Wolumen transakcyjny (1 cecha):} Standaryzowany średnią i odchyleniem wolumenu: $V_{\text{norm}, t} = (V_t - \mu_V) / (\sigma_V + \epsilon)$.
+  PARENS: ['1 cecha', 'V_t - \\mu_V', '\\sigma_V + \\epsilon']
+
+[chapter3-Vision_model.tex:114]
+  TEXT: \item \textbf{Oscylator RSI (1 cecha):} Znormalizowany liniowo: $\text{RSI}_{\text{norm}, t} = \text{RSI}_t / 100$.
+  PARENS: ['1 cecha']
+
+[chapter3-Vision_model.tex:115]
+  TEXT: \item \textbf{Dynamika MACD (2 cechy):} Skalowane odchyleniem cenowym okna: $\text{MACD}_t / \sigma_{\text{Close}}$ oraz $\text{Signal}_t / \sigma_{\text{Close}}$.
+  PARENS: ['2 cechy']
+
+[chapter3-Vision_model.tex:116]
+  TEXT: \item \textbf{Zmienność względna ATR (1 cecha):} Udział procentowy zmienności True Range względem średniej ceny: $\text{ATR}_t / \mu_{\text{Close}}$.
+  PARENS: ['1 cecha']
+
+[chapter3-Vision_model.tex:119]
+  TEXT: \subsection{Etykietowanie metodą potrójnej bariery (Triple-Barrier Method)}
+  PARENS: ['Triple-Barrier Method']
+
+[chapter3-Vision_model.tex:121]
+  TEXT: Do każdego 20-dniowego okna przypisano etykietę decyzyjną w oparciu o metodę potrójnej bariery (\textit{Triple-Barrier Method}) zaproponowaną przez Lopeza de Prado~\cite{lopezdeprado2018}, skorelowaną ze wskaźnikiem zmienności \textbf{ATR (Average True Range)} o okresie 14 dni~\cite{wilder1978} wyznaczonym na ostatniej świecy okna ($P_{\text{close}}$):
+  TEXTIT: ['Triple-Barrier Method']
+  PARENS: ['\\textit{Triple-Barrier Method}', 'Average True Range', '$P_{\\text{close}}$']
+
+[chapter3-Vision_model.tex:123]
+  TEXT: \item \textbf{Bariera Take Profit (klasa 1: Buy):} Wybicie w przód poziomu $P_{\text{close}} + 2{,}0 \times \text{ATR}$ przed dotknięciem bariery Stop Loss w horyzoncie 20 dni.
+  PARENS: ['klasa 1: Buy']
+
+[chapter3-Vision_model.tex:124]
+  TEXT: \item \textbf{Bariera Stop Loss (klasa 0: No-Buy):} Dotknięcie poziomu $P_{\text{close}} - 1{,}0 \times \text{ATR}$ przed zrealizowaniem zysku lub upływ maksymalnego horyzontu 20 dni giełdowych (\textit{timeout}).
+  TEXTIT: ['timeout']
+  PARENS: ['klasa 0: No-Buy', '\\textit{timeout}']
+
+[chapter3-Vision_model.tex:127]
+  TEXT: W całym korpusie 25\,423 próbek uzyskano 8\,177 próbek klasy pozytywnej (32,16\%) oraz 17\,246 próbek klasy negatywnej (67,84\%), co wiernie odzwierciedla naturalną rynkową dysproporcję pomiędzy rzadkimi impulsami silnego trendu a fazami konsolidacji.
+  PARENS: ['32,16\\%', '67,84\\%']
+
+[chapter3-Vision_model.tex:143]
+  TEXT: \node[stepbox] (raw) {
+  PARENS: ['raw']
+
+[chapter3-Vision_model.tex:144]
+  TEXT: \textbf{1. Pozyskanie Surowych Notowań OHLCV (2016--2026)}\\
+  PARENS: ['2016--2026']
+
+[chapter3-Vision_model.tex:145]
+  TEXT: \footnotesize Koszyk 10 najbardziej płynnych par walutowych G10 Universe (Yahoo Finance API, interwał 1D)
+  PARENS: ['Yahoo Finance API, interwał 1D']
+
+[chapter3-Vision_model.tex:148]
+  TEXT: \node[stepbox, below=0.6cm of raw] (ind) {
+  PARENS: ['ind']
+
+[chapter3-Vision_model.tex:150]
+  TEXT: \footnotesize SMA-10, SMA-20, RSI-14, MACD (12, 26, 9), ATR-14 na pełnych szeregach (\textit{eliminacja błędu cold-start})
+  TEXTIT: ['eliminacja błędu cold-start']
+  PARENS: ['12, 26, 9', '\\textit{eliminacja błędu cold-start}']
+
+[chapter3-Vision_model.tex:153]
+  TEXT: \node[stepbox, below=0.6cm of ind] (seg) {
+  PARENS: ['seg']
+
+[chapter3-Vision_model.tex:159]
+  TEXT: \node[colbox, below left=0.8cm and 0.25cm of seg.south] (vis) {
+  PARENS: ['vis']
+
+[chapter3-Vision_model.tex:160]
+  TEXT: \centering\textbf{Ścieżka Wizyjna (2D)}\par
+  PARENS: ['2D']
+
+[chapter3-Vision_model.tex:163]
+  TEXT: $\bullet$ Silnik graficzny \textit{mplfinance} (headless)\\
+  TEXTIT: ['mplfinance']
+  PARENS: ['headless']
+
+[chapter3-Vision_model.tex:165]
+  TEXT: $\bullet$ Usunięcie osi i siatek (\textit{axisoff})\\
+  TEXTIT: ['axisoff']
+  PARENS: ['\\textit{axisoff}']
+
+[chapter3-Vision_model.tex:170]
+  TEXT: \node[colbox, below right=0.8cm and 0.25cm of seg.south] (num) {
+  PARENS: ['num']
+
+[chapter3-Vision_model.tex:171]
+  TEXT: \centering\textbf{Ścieżka Numeryczna (1D)}\par
+  PARENS: ['1D']
+
+[chapter3-Vision_model.tex:182]
+  TEXT: \path (vis.south) -- (num.south) coordinate[midway] (col_bottom_mid);
+  PARENS: ['vis.south', 'num.south', 'col_bottom_mid']
+
+[chapter3-Vision_model.tex:185]
+  TEXT: \node[labelbox, below=0.8cm of col_bottom_mid] (lab) {
+  PARENS: ['lab']
+
+[chapter3-Vision_model.tex:186]
+  TEXT: \textbf{4. Etykietowanie: Metoda Potrójnej Bariery (Triple-Barrier Method)}\\
+  PARENS: ['Triple-Barrier Method']
+
+[chapter3-Vision_model.tex:188]
+  TEXT: Bariera górna ($+2{,}0 \times \text{ATR}$) $\longrightarrow$ Klasa 1 (Buy)\\
+  PARENS: ['$+2{,}0 \\times \\text{ATR}$', 'Buy']
+
+[chapter3-Vision_model.tex:189]
+  TEXT: Bariera dolna ($-1{,}0 \times \text{ATR}$) lub upływ horyzontu czasowego $\longrightarrow$ Klasa 0 (No-Buy)
+  PARENS: ['$-1{,}0 \\times \\text{ATR}$', 'No-Buy']
+
+[chapter3-Vision_model.tex:193]
+  TEXT: \node[outbox, below=0.6cm of lab] (out) {
+  PARENS: ['out']
+
+[chapter3-Vision_model.tex:195]
+  TEXT: \footnotesize Każda próbka: $\langle \text{Obraz } (3 \times 224 \times 224), \; \text{Tensor } (20 \times 11), \; \text{Etykieta } y \in \{0, 1\} \rangle$
+  PARENS: ['3 \\times 224 \\times 224', '20 \\times 11']
+
+[chapter3-Vision_model.tex:199]
+  TEXT: \draw[->, thick] (raw) -- (ind);
+  PARENS: ['raw', 'ind']
+
+[chapter3-Vision_model.tex:200]
+  TEXT: \draw[->, thick] (ind) -- (seg);
+  PARENS: ['ind', 'seg']
+
+[chapter3-Vision_model.tex:203]
+  TEXT: \draw[->, thick] (seg.south) -- ++(0,-0.35) -| (vis.north);
+  PARENS: ['seg.south', '0,-0.35', 'vis.north']
+
+[chapter3-Vision_model.tex:204]
+  TEXT: \draw[->, thick] (seg.south) -- ++(0,-0.35) -| (num.north);
+  PARENS: ['seg.south', '0,-0.35', 'num.north']
+
+[chapter3-Vision_model.tex:207]
+  TEXT: \draw[->, thick] (vis.south) -- (vis.south |- lab.north);
+  PARENS: ['vis.south', 'vis.south |- lab.north']
+
+[chapter3-Vision_model.tex:208]
+  TEXT: \draw[->, thick] (num.south) -- (num.south |- lab.north);
+  PARENS: ['num.south', 'num.south |- lab.north']
+
+[chapter3-Vision_model.tex:211]
+  TEXT: \draw[->, thick] (lab) -- (out);
+  PARENS: ['lab', 'out']
+
+[chapter3-Vision_model.tex:221]
+  TEXT: Pierwszym modułem bazowym w systemie multimodalnym jest sieć odpowiedzialna za przetwarzanie graficznych reprezentacji rynku. Zaprojektowano dedykowaną architekturę \textbf{Custom\-Candle\-stick\-CNN} zamiast stosowania gotowych architektur ogólnego przeznaczenia, takich jak ResNet-18~\cite{he2016resnet}. Modele trenowane na zbiorze ImageNet posiadają miliony wag wyspecjalizowanych w detekcji faktur świata organicznego (np. sierść, liście). Wykresy giełdowe są natomiast syntetycznymi obrazami geometrycznymi o wysokim stopniu regularności, gdzie nadmiernie sparametryzowane sieci prowadzą do szybkiego przeuczenia na jednolitym tle.
+  PARENS: ['np. sierść, liście']
+
+[chapter3-Vision_model.tex:225]
+  TEXT: \item \textbf{Blok 1:} Conv2d ($3 \rightarrow 16$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+  PARENS: ['$3 \\rightarrow 16$, kernel 3x3, padding 1', '2x2']
+
+[chapter3-Vision_model.tex:226]
+  TEXT: \item \textbf{Blok 2:} Conv2d ($16 \rightarrow 32$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+  PARENS: ['$16 \\rightarrow 32$, kernel 3x3, padding 1', '2x2']
+
+[chapter3-Vision_model.tex:227]
+  TEXT: \item \textbf{Blok 3:} Conv2d ($32 \rightarrow 64$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+  PARENS: ['$32 \\rightarrow 64$, kernel 3x3, padding 1', '2x2']
+
+[chapter3-Vision_model.tex:228]
+  TEXT: \item \textbf{Blok 4:} Conv2d ($64 \rightarrow 128$, kernel 3x3, padding 1) $\rightarrow$ BatchNorm2d $\rightarrow$ ReLU $\rightarrow$ MaxPool2d (2x2).
+  PARENS: ['$64 \\rightarrow 128$, kernel 3x3, padding 1', '2x2']
+
+[chapter3-Vision_model.tex:231]
+  TEXT: Wyjście z ostatniej warstwy splotowej jest spłaszczane do wektora o rozmiarze \textbf{25\,088 cech przestrzennych} ($128 \times 14 \times 14$). W wariancie klasyfikacyjnym wektor ten trafia do warstwy liniowej o 64 neuronach, regularyzowanej warstwą Dropout ($p=0{,}3$), a następnie do wyjściowej warstwy decyzyjnej z aktywacją Softmax.
+  PARENS: ['$128 \\times 14 \\times 14$', '$p=0{,}3$']
+
+[chapter3-Vision_model.tex:246]
+  TEXT: \multirow{4}{*}{\textbf{Blok Splotowy 1}} & Conv2d ($3 \rightarrow 16$, jądro $3\times3$, pad 1) & $3 \times 224 \times 224$ & $16 \times 224 \times 224$ & 448 \\
+  PARENS: ['$3 \\rightarrow 16$, jądro $3\\times3$, pad 1']
+
+[chapter3-Vision_model.tex:247]
+  TEXT: & BatchNorm2d(16) & $16 \times 224 \times 224$ & $16 \times 224 \times 224$ & 32 \\
+  PARENS: ['16']
+
+[chapter3-Vision_model.tex:249]
+  TEXT: & MaxPool2d (okno $2\times2$, krok 2) & $16 \times 224 \times 224$ & $16 \times 112 \times 112$ & 0 \\
+  PARENS: ['okno $2\\times2$, krok 2']
+
+[chapter3-Vision_model.tex:251]
+  TEXT: \multirow{4}{*}{\textbf{Blok Splotowy 2}} & Conv2d ($16 \rightarrow 32$, jądro $3\times3$, pad 1) & $16 \times 112 \times 112$ & $32 \times 112 \times 112$ & 4\,640 \\
+  PARENS: ['$16 \\rightarrow 32$, jądro $3\\times3$, pad 1']
+
+[chapter3-Vision_model.tex:252]
+  TEXT: & BatchNorm2d(32) & $32 \times 112 \times 112$ & $32 \times 112 \times 112$ & 64 \\
+  PARENS: ['32']
+
+[chapter3-Vision_model.tex:254]
+  TEXT: & MaxPool2d (okno $2\times2$, krok 2) & $32 \times 112 \times 112$ & $32 \times 56 \times 56$ & 0 \\
+  PARENS: ['okno $2\\times2$, krok 2']
+
+[chapter3-Vision_model.tex:256]
+  TEXT: \multirow{4}{*}{\textbf{Blok Splotowy 3}} & Conv2d ($32 \rightarrow 64$, jądro $3\times3$, pad 1) & $32 \times 56 \times 56$ & $64 \times 56 \times 56$ & 18\,496 \\
+  PARENS: ['$32 \\rightarrow 64$, jądro $3\\times3$, pad 1']
+
+[chapter3-Vision_model.tex:257]
+  TEXT: & BatchNorm2d(64) & $64 \times 56 \times 56$ & $64 \times 56 \times 56$ & 128 \\
+  PARENS: ['64']
+
+[chapter3-Vision_model.tex:259]
+  TEXT: & MaxPool2d (okno $2\times2$, krok 2) & $64 \times 56 \times 56$ & $64 \times 28 \times 28$ & 0 \\
+  PARENS: ['okno $2\\times2$, krok 2']
+
+[chapter3-Vision_model.tex:261]
+  TEXT: \multirow{4}{*}{\textbf{Blok Splotowy 4}} & Conv2d ($64 \rightarrow 128$, jądro $3\times3$, pad 1) & $64 \times 28 \times 28$ & $128 \times 28 \times 28$ & 73\,856 \\
+  PARENS: ['$64 \\rightarrow 128$, jądro $3\\times3$, pad 1']
+
+[chapter3-Vision_model.tex:262]
+  TEXT: & BatchNorm2d(128) & $128 \times 28 \times 28$ & $128 \times 28 \times 28$ & 256 \\
+  PARENS: ['128']
+
+[chapter3-Vision_model.tex:264]
+  TEXT: & MaxPool2d (okno $2\times2$, krok 2) & $128 \times 28 \times 28$ & $128 \times 14 \times 14$ & 0 \\
+  PARENS: ['okno $2\\times2$, krok 2']
+
+[chapter3-Vision_model.tex:266]
+  TEXT: \textbf{Spłaszczenie} & Flatten ($128 \times 14 \times 14$) & $128 \times 14 \times 14$ & 25\,088 & 0 \\
+  PARENS: ['$128 \\times 14 \\times 14$']
+
+[chapter3-Vision_model.tex:268]
+  TEXT: \multicolumn{2}{l}{\textbf{Suma Szkieletu Splotowego (Ekstrakcja Cech)}} & \multicolumn{2}{c}{\textbf{Wyjście cech: 25\,088}} & \textbf{97\,920} \\
+  PARENS: ['Ekstrakcja Cech']
+
+[chapter3-Vision_model.tex:270]
+  TEXT: \multirow{4}{*}{\textbf{Głowica Klasyfikacyjna}} & Linear ($25\,088 \rightarrow 64$) + ReLU & 25\,088 & 64 & 1\,605\,696 \\
+  PARENS: ['$25\\,088 \\rightarrow 64$']
+
+[chapter3-Vision_model.tex:271]
+  TEXT: & Dropout ($p = 0{,}3$) & 64 & 64 & 0 \\
+  PARENS: ['$p = 0{,}3$']
+
+[chapter3-Vision_model.tex:272]
+  TEXT: & Linear ($64 \rightarrow 2$) & 64 & 2 & 130 \\
+  PARENS: ['$64 \\rightarrow 2$']
+
+[chapter4-lstm.tex:1]
+  TEXT: \chapter{Model Numeryczny (LSTM)}
+  PARENS: ['LSTM']
+
+[chapter4-lstm.tex:5]
+  TEXT: \section{Architektura BiLSTM z Mechanizmem Uwagi (Attention Mechanism)}
+  PARENS: ['Attention Mechanism']
+
+[chapter4-lstm.tex:7]
+  TEXT: Do analizy 11-wymiarowych sekwencji numerycznych w oknach 20-dniowych zaprojektowano architekturę \textbf{LSTMBaseline}. W odróżnieniu od jednokierunkowych sieci rekurencyjnych zastosowano dwukierunkową sieć z pamięcią krótko- i długoterminową (\textbf{BiLSTM}, ang. \textit{Bidirectional LSTM})~\cite{schuster1997bilstm, hochreiter1997lstm} o 3 warstwach ukrytych i 128 jednostkach ukrytych w każdym kierunku:
+  ANG: ['\\textit{Bidirectional LSTM}']
+  TEXTIT: ['Bidirectional LSTM']
+  PARENS: ['\\textbf{BiLSTM}, ang. \\textit{Bidirectional LSTM}']
+
+[chapter4-lstm.tex:9]
+  TEXT: \overrightarrow{h_t} = \text{LSTM}(x_t, \overrightarrow{h_{t-1}}), \quad \overleftarrow{h_t} = \text{LSTM}(x_t, \overleftarrow{h_{t+1}}), \quad h_t = [\overrightarrow{h_t}; \overleftarrow{h_t}]
+  PARENS: ['x_t, \\overrightarrow{h_{t-1}}', 'x_t, \\overleftarrow{h_{t+1}}']
+
+[chapter4-lstm.tex:13]
+  TEXT: Aby model nie traktował każdego dnia z jednakową wagą, architekturę rozbudowano o addytywny mechanizm uwagi (\textit{Additive Attention Mechanism})~\cite{bahdanau2014attention}:
+  TEXTIT: ['Additive Attention Mechanism']
+  PARENS: ['\\textit{Additive Attention Mechanism}']
+
+[chapter4-lstm.tex:15]
+  TEXT: u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^T v_a)}{\sum_{k=1}^{T} \exp(u_k^T v_a)}, \quad c = \sum_{t=1}^{T} \alpha_t h_t
+  PARENS: ['W_a h_t + b_a', 'u_t^T v_a', 'u_k^T v_a']
+
+[chapter4-lstm.tex:19]
+  TEXT: Wektor kontekstu stabilizowany jest za pomocą normalizacji warstwowej (\textbf{Layer Normalization})~\cite{ba2016layernorm}:
+  PARENS: ['\\textbf{Layer Normalization}']
+
+[chapter4-lstm.tex:21]
+  TEXT: c_{\text{norm}} = \text{LayerNorm}(c)
+  PARENS: ['c']
+
+[chapter4-lstm.tex:23]
+  TEXT: Wyjście modułu numerycznego stanowi zwarty wektor o rozmiarze \textbf{256 cech sekwencyjnych} ($128 \times 2$), przygotowany do integracji z modułem wizyjnym w procesie fuzji multimodalnej. W wariancie samodzielnego klasyfikatora wektor ten jest przekazywany do głowicy decyzyjnej: warstwy Dropout ($p=0{,}4$), warstwy gęstej Linear ($256 \rightarrow 64$), aktywacji ReLU oraz warstwy wyjściowej Linear ($64 \rightarrow 2$).
+  PARENS: ['$128 \\times 2$', '$p=0{,}4$', '$256 \\rightarrow 64$', '$64 \\rightarrow 2$']
+
+[chapter4-lstm.tex:39]
+  TEXT: \node[tensor] (x1) at (0, 0) {$x_1 \in \mathbb{R}^{11}$};
+  PARENS: ['x1', '0, 0']
+
+[chapter4-lstm.tex:40]
+  TEXT: \node[tensor] (x2) at (2.4, 0) {$x_2 \in \mathbb{R}^{11}$};
+  PARENS: ['x2', '2.4, 0']
+
+[chapter4-lstm.tex:41]
+  TEXT: \node[tensor] (x3) at (4.8, 0) {$x_3 \in \mathbb{R}^{11}$};
+  PARENS: ['x3', '4.8, 0']
+
+[chapter4-lstm.tex:42]
+  TEXT: \node[font=\large] (xdots) at (7.0, 0) {$\dots$};
+  PARENS: ['xdots', '7.0, 0']
+
+[chapter4-lstm.tex:43]
+  TEXT: \node[tensor] (x20) at (9.2, 0) {$x_{20} \in \mathbb{R}^{11}$};
+  PARENS: ['x20', '9.2, 0']
+
+[chapter4-lstm.tex:46]
+  TEXT: \node[bilstm, above=0.7cm of x1] (b1) {$\text{BiLSTM}_1$};
+  PARENS: ['b1']
+
+[chapter4-lstm.tex:47]
+  TEXT: \node[bilstm, above=0.7cm of x2] (b2) {$\text{BiLSTM}_2$};
+  PARENS: ['b2']
+
+[chapter4-lstm.tex:48]
+  TEXT: \node[bilstm, above=0.7cm of x3] (b3) {$\text{BiLSTM}_3$};
+  PARENS: ['b3']
+
+[chapter4-lstm.tex:49]
+  TEXT: \node[font=\large, above=0.8cm of xdots] (bdots) {$\dots$};
+  PARENS: ['bdots']
+
+[chapter4-lstm.tex:50]
+  TEXT: \node[bilstm, above=0.7cm of x20] (b20) {$\text{BiLSTM}_{20}$};
+  PARENS: ['b20']
+
+[chapter4-lstm.tex:53]
+  TEXT: \draw[<->, thick, orange!80!black] (b1) -- (b2);
+  PARENS: ['b1', 'b2']
+
+[chapter4-lstm.tex:54]
+  TEXT: \draw[<->, thick, orange!80!black] (b2) -- (b3);
+  PARENS: ['b2', 'b3']
+
+[chapter4-lstm.tex:55]
+  TEXT: \draw[<->, thick, orange!80!black] (b3) -- (bdots);
+  PARENS: ['b3', 'bdots']
+
+[chapter4-lstm.tex:56]
+  TEXT: \draw[<->, thick, orange!80!black] (bdots) -- (b20);
+  PARENS: ['bdots', 'b20']
+
+[chapter4-lstm.tex:59]
+  TEXT: \draw[->, thick] (x1) -- (b1);
+  PARENS: ['x1', 'b1']
+
+[chapter4-lstm.tex:60]
+  TEXT: \draw[->, thick] (x2) -- (b2);
+  PARENS: ['x2', 'b2']
+
+[chapter4-lstm.tex:61]
+  TEXT: \draw[->, thick] (x3) -- (b3);
+  PARENS: ['x3', 'b3']
+
+[chapter4-lstm.tex:62]
+  TEXT: \draw[->, thick] (x20) -- (b20);
+  PARENS: ['x20', 'b20']
+
+[chapter4-lstm.tex:65]
+  TEXT: \node[state, above=0.6cm of b1] (h1) {$h_1 \in \mathbb{R}^{256}$};
+  PARENS: ['h1']
+
+[chapter4-lstm.tex:66]
+  TEXT: \node[state, above=0.6cm of b2] (h2) {$h_2 \in \mathbb{R}^{256}$};
+  PARENS: ['h2']
+
+[chapter4-lstm.tex:67]
+  TEXT: \node[state, above=0.6cm of b3] (h3) {$h_3 \in \mathbb{R}^{256}$};
+  PARENS: ['h3']
+
+[chapter4-lstm.tex:68]
+  TEXT: \node[font=\large, above=0.7cm of bdots] (hdots) {$\dots$};
+  PARENS: ['hdots']
+
+[chapter4-lstm.tex:69]
+  TEXT: \node[state, above=0.6cm of b20] (h20) {$h_{20} \in \mathbb{R}^{256}$};
+  PARENS: ['h20']
+
+[chapter4-lstm.tex:71]
+  TEXT: \draw[->, thick] (b1) -- (h1);
+  PARENS: ['b1', 'h1']
+
+[chapter4-lstm.tex:72]
+  TEXT: \draw[->, thick] (b2) -- (h2);
+  PARENS: ['b2', 'h2']
+
+[chapter4-lstm.tex:73]
+  TEXT: \draw[->, thick] (b3) -- (h3);
+  PARENS: ['b3', 'h3']
+
+[chapter4-lstm.tex:74]
+  TEXT: \draw[->, thick] (b20) -- (h20);
+  PARENS: ['b20', 'h20']
+
+[chapter4-lstm.tex:77]
+  TEXT: \coordinate (states_top_mid) at (4.6, 2.7);
+  PARENS: ['states_top_mid', '4.6, 2.7']
+
+[chapter4-lstm.tex:80]
+  TEXT: \node[boxwide=purple, above=0.8cm of states_top_mid] (attnbox) {
+  PARENS: ['attnbox']
+
+[chapter4-lstm.tex:81]
+  TEXT: \textbf{Addytywny Mechanizm Uwagi (Additive Attention Mechanism)}\\[2pt]
+  PARENS: ['Additive Attention Mechanism']
+
+[chapter4-lstm.tex:83]
+  TEXT: Projekcja nieliniowa: $u_t = \tanh(W_a h_t + b_a) \in \mathbb{R}^{128}$\\[2pt]
+  PARENS: ['W_a h_t + b_a']
+
+[chapter4-lstm.tex:84]
+  TEXT: Wagi uwagi: $\alpha_t = \frac{\exp(u_t^\top v_a)}{\sum_{k=1}^{20} \exp(u_k^\top v_a)}, \quad \sum_{t=1}^{20} \alpha_t = 1, \quad [\alpha_1, \alpha_2, \dots, \alpha_{20}] \in \mathbb{R}^{20}$
+  PARENS: ['u_t^\\top v_a', 'u_k^\\top v_a']
+
+[chapter4-lstm.tex:88]
+  TEXT: \draw[->, thick, teal!80!black] (h1.north) -- (h1.north |- attnbox.south);
+  PARENS: ['h1.north', 'h1.north |- attnbox.south']
+
+[chapter4-lstm.tex:89]
+  TEXT: \draw[->, thick, teal!80!black] (h2.north) -- (h2.north |- attnbox.south);
+  PARENS: ['h2.north', 'h2.north |- attnbox.south']
+
+[chapter4-lstm.tex:90]
+  TEXT: \draw[->, thick, teal!80!black] (h3.north) -- (h3.north |- attnbox.south);
+  PARENS: ['h3.north', 'h3.north |- attnbox.south']
+
+[chapter4-lstm.tex:91]
+  TEXT: \draw[->, thick, teal!80!black] (h20.north) -- (h20.north |- attnbox.south);
+  PARENS: ['h20.north', 'h20.north |- attnbox.south']
+
+[chapter4-lstm.tex:94]
+  TEXT: \node[boxwide=teal, above=0.6cm of attnbox] (normbox) {
+  PARENS: ['normbox']
+
+[chapter4-lstm.tex:95]
+  TEXT: \textbf{Agregacja Kontekstu i Normalizacja Warstwowa (Layer Normalization)}\\[2pt]
+  PARENS: ['Layer Normalization']
+
+[chapter4-lstm.tex:98]
+  TEXT: c_{\text{norm}} = \text{LayerNorm}(c) \in \mathbb{R}^{256}$
+  PARENS: ['c']
+
+[chapter4-lstm.tex:100]
+  TEXT: \draw[->, thick] (attnbox) -- (normbox);
+  PARENS: ['attnbox', 'normbox']
+
+[chapter4-lstm.tex:103]
+  TEXT: \node[boxwide=gray, above=0.6cm of normbox] (headbox) {
+  PARENS: ['headbox']
+
+[chapter4-lstm.tex:104]
+  TEXT: \textbf{Głowica Klasyfikacyjna (Wariant Samodzielny)}\\[2pt]
+  PARENS: ['Wariant Samodzielny']
+
+[chapter4-lstm.tex:106]
+  TEXT: Dropout ($p = 0{,}4$) $\rightarrow$ Linear ($256 \rightarrow 64$) $\rightarrow$ ReLU $\rightarrow$ Linear ($64 \rightarrow 2$) $\rightarrow$ Softmax
+  PARENS: ['$p = 0{,}4$', '$256 \\rightarrow 64$', '$64 \\rightarrow 2$']
+
+[chapter4-lstm.tex:108]
+  TEXT: \draw[->, thick] (normbox) -- (headbox);
+  PARENS: ['normbox', 'headbox']
+
+[chapter4-lstm.tex:129]
+  TEXT: \multirow{3}{*}{\textbf{BiLSTM (3 warstwy)}}
+  PARENS: ['3 warstwy']
+
+[chapter4-lstm.tex:130]
+  TEXT: & Warstwa 1: BiLSTM ($11 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 11$ & $20 \times 256$ & 145\,408 \\
+  PARENS: ['$11 \\rightarrow 128 \\times 2$, dropout 0,4']
+
+[chapter4-lstm.tex:131]
+  TEXT: & Warstwa 2: BiLSTM ($256 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
+  PARENS: ['$256 \\rightarrow 128 \\times 2$, dropout 0,4']
+
+[chapter4-lstm.tex:132]
+  TEXT: & Warstwa 3: BiLSTM ($256 \rightarrow 128 \times 2$) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
+  PARENS: ['$256 \\rightarrow 128 \\times 2$']
+
+[chapter4-lstm.tex:136]
+  TEXT: \multirow{2}{*}{\textbf{Mechanizm Uwagi}} & Linear ($256 \rightarrow 128$) + Tanh & $20 \times 256$ & $20 \times 128$ & 32\,896 \\
+  PARENS: ['$256 \\rightarrow 128$']
+
+[chapter4-lstm.tex:137]
+  TEXT: & Linear ($128 \rightarrow 1$) + Softmax (oś czasu) & $20 \times 128$ & $20 \times 1$ & 129 \\
+  PARENS: ['$128 \\rightarrow 1$', 'oś czasu']
+
+[chapter4-lstm.tex:139]
+  TEXT: \textbf{Agregacja i Norm.} & Suma ważona $\sum \alpha_t h_t$ + LayerNorm(256) & $20 \times 256$ & 256 & 512 \\
+  PARENS: ['256']
+
+[chapter4-lstm.tex:143]
+  TEXT: \multirow{3}{*}{\textbf{Głowica Klasyfikacyjna}} & Dropout ($p = 0{,}4$) & 256 & 256 & 0 \\
+  PARENS: ['$p = 0{,}4$']
+
+[chapter4-lstm.tex:144]
+  TEXT: & Linear ($256 \rightarrow 64$) + ReLU & 256 & 64 & 16\,448 \\
+  PARENS: ['$256 \\rightarrow 64$']
+
+[chapter4-lstm.tex:145]
+  TEXT: & Linear ($64 \rightarrow 2$) + Softmax & 64 & 2 & 130 \\
+  PARENS: ['$64 \\rightarrow 2$']
+
+[chapter5-hybrid.tex:3]
+  TEXT: Sercem projektowanego systemu jest architektura fuzji multimodalnej, integrująca cechy wyekstrahowane niezależnie z domeny wizualnej (wykresy świecowe) oraz domeny numerycznej (szeregi czasowe)~\cite{baltrusaitis2018multimodal}. W trakcie prac implementacyjnych zidentyfikowano i rozwiązano dwa istotne wyzwania architektoniczne związane ze stabilnością fuzji multimodalnej.
+  PARENS: ['wykresy świecowe', 'szeregi czasowe']
+
+[chapter5-hybrid.tex:5]
+  TEXT: \section{Architektura Fuzji Późnej (Late Fusion)}
+  PARENS: ['Late Fusion']
+
+[chapter5-hybrid.tex:7]
+  TEXT: W pracy zastosowano paradygmat fuzji późnej (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. W odróżnieniu od wczesnej fuzji (polegającej na próbie kodowania cech w surowych kanałach obrazu), fuzja późna pozwala wyspecjalizowanym modułom bazowym (CustomCandlestickCNN oraz LSTMBaseline) na niezależną ekstrakcję optymalnych cech reprezentatywnych dla swojej domeny. Dopiero wysokopoziomowe wektory reprezentacji są łączone i przekazywane do wspólnej głowy klasyfikatora decyzyjnego.
+  TEXTIT: ['Late Fusion']
+  PARENS: ['\\textit{Late Fusion}', 'polegającej na próbie kodowania cech w surowych kanałach obrazu', 'CustomCandlestickCNN oraz LSTMBaseline']
+
+[chapter5-hybrid.tex:9]
+  TEXT: \section{Zjawisko utonięcia gradientu (Gradient Drowning) i CNN Bottleneck}
+  PARENS: ['Gradient Drowning']
+
+[chapter5-hybrid.tex:13]
+  TEXT: \item Moduł konwolucyjny (CNN) po spłaszczeniu map cech generował wektor o rozmiarze \textbf{25\,088}.
+  PARENS: ['CNN']
+
+[chapter5-hybrid.tex:14]
+  TEXT: \item Moduł rekurencyjny (BiLSTM) po mechanizmie uwagi dostarczał wektor o rozmiarze \textbf{256}.
+  PARENS: ['BiLSTM']
+
+[chapter5-hybrid.tex:16]
+  TEXT: W połączonym wektorze cechy wizualne stanowiły niemal 99\% wszystkich wejść klasyfikatora. W procesie wstecznej propagacji błędu gradienty z warstwy w pełni połączonej były niemal całkowicie zdominowane przez wagi powiązane z obrazem, marginalizując wpływ cech numerycznych. Zjawisko to nazwano \textbf{utonięciem gradientu} (\textit{Gradient Drowning}).
+  TEXTIT: ['Gradient Drowning']
+  PARENS: ['\\textit{Gradient Drowning}']
+
+[chapter5-hybrid.tex:20]
+  TEXT: x_{\text{cnn\_bottleneck}} = \text{BatchNorm1d}(\text{ReLU}(\text{Linear}(25088, 256)(x_{\text{cnn}})))
+  PARENS: ['\\text{ReLU}(\\text{Linear}(25088, 256', 'x_{\\text{cnn}}']
+
+[chapter5-hybrid.tex:26]
+  TEXT: Głowa fuzji składa się z warstwy gęstej (512 neuronów na 256), normalizacji partii, aktywacji ReLU, warstwy Dropout ($p=0{,}4$) oraz wyjściowej warstwy liniowej generującej prawdopodobieństwa a posteriori.
+  PARENS: ['512 neuronów na 256', '$p=0{,}4$']
+
+[chapter5-hybrid.tex:43]
+  TEXT: \node[inp] (img_in) at (0, 0) {
+  PARENS: ['img_in', '0, 0']
+
+[chapter5-hybrid.tex:44]
+  TEXT: \textbf{Wejście Wizyjne (2D)}\\
+  PARENS: ['2D']
+
+[chapter5-hybrid.tex:48]
+  TEXT: \node[frozen, below=0.6cm of img_in] (cnn_bb) {
+  PARENS: ['cnn_bb']
+
+[chapter5-hybrid.tex:50]
+  TEXT: \footnotesize 4 bloki splotowe (Conv2d, BN, MaxPool)\\
+  PARENS: ['Conv2d, BN, MaxPool']
+
+[chapter5-hybrid.tex:51]
+  TEXT: \textit{Wagi zamrożone po Fazie 1}\\
+  TEXTIT: ['Wagi zamrożone po Fazie 1']
+
+[chapter5-hybrid.tex:52]
+  TEXT: Wyjście cech: \textbf{25\,088} ($128 \times 14 \times 14$)
+  PARENS: ['$128 \\times 14 \\times 14$']
+
+[chapter5-hybrid.tex:55]
+  TEXT: \node[trainable, below=0.6cm of cnn_bb] (bottleneck) {
+  PARENS: ['bottleneck']
+
+[chapter5-hybrid.tex:56]
+  TEXT: \textbf{CNN Bottleneck (Uczony)}\\
+  PARENS: ['Uczony']
+
+[chapter5-hybrid.tex:57]
+  TEXT: \footnotesize Linear ($25\,088 \rightarrow 256$) + ReLU + BatchNorm1d\\
+  PARENS: ['$25\\,088 \\rightarrow 256$']
+
+[chapter5-hybrid.tex:61]
+  TEXT: \draw[->, thick] (img_in) -- (cnn_bb);
+  PARENS: ['img_in', 'cnn_bb']
+
+[chapter5-hybrid.tex:62]
+  TEXT: \draw[->, thick] (cnn_bb) -- (bottleneck);
+  PARENS: ['cnn_bb', 'bottleneck']
+
+[chapter5-hybrid.tex:65]
+  TEXT: \node[inp] (tab_in) at (6.4, 0) {
+  PARENS: ['tab_in', '6.4, 0']
+
+[chapter5-hybrid.tex:66]
+  TEXT: \textbf{Wejście Numeryczne (1D)}\\
+  PARENS: ['1D']
+
+[chapter5-hybrid.tex:70]
+  TEXT: \node[frozen, below=0.6cm of tab_in] (lstm_bb) {
+  PARENS: ['lstm_bb']
+
+[chapter5-hybrid.tex:71]
+  TEXT: \textbf{LSTMBaseline (3x BiLSTM)}\\
+  PARENS: ['3x BiLSTM']
+
+[chapter5-hybrid.tex:73]
+  TEXT: \textit{Wagi zamrożone po Fazie 1}\\
+  TEXTIT: ['Wagi zamrożone po Fazie 1']
+
+[chapter5-hybrid.tex:74]
+  TEXT: Stany ukryte: $20 \times 256$ ($128 \times 2$)
+  PARENS: ['$128 \\times 2$']
+
+[chapter5-hybrid.tex:77]
+  TEXT: \node[frozen, below=0.6cm of lstm_bb] (lstm_ctx) {
+  PARENS: ['lstm_ctx']
+
+[chapter5-hybrid.tex:79]
+  TEXT: \footnotesize Additive Attention + LayerNorm(256)\\
+  PARENS: ['256']
+
+[chapter5-hybrid.tex:80]
+  TEXT: \textit{Wagi zamrożone po Fazie 1}\\
+  TEXTIT: ['Wagi zamrożone po Fazie 1']
+
+[chapter5-hybrid.tex:84]
+  TEXT: \draw[->, thick] (tab_in) -- (lstm_bb);
+  PARENS: ['tab_in', 'lstm_bb']
+
+[chapter5-hybrid.tex:85]
+  TEXT: \draw[->, thick] (lstm_bb) -- (lstm_ctx);
+  PARENS: ['lstm_bb', 'lstm_ctx']
+
+[chapter5-hybrid.tex:88]
+  TEXT: \path (bottleneck.south) -- (lstm_ctx.south) coordinate[midway] (streams_mid);
+  PARENS: ['bottleneck.south', 'lstm_ctx.south', 'streams_mid']
+
+[chapter5-hybrid.tex:90]
+  TEXT: \node[fuse, below=0.8cm of streams_mid] (concat) {
+  PARENS: ['concat']
+
+[chapter5-hybrid.tex:91]
+  TEXT: \textbf{Konkatenacja Wektorów Cech (Późna Fuzja / Late Fusion)}\\
+  PARENS: ['Późna Fuzja / Late Fusion']
+
+[chapter5-hybrid.tex:96]
+  TEXT: \draw[->, thick] (bottleneck.south) -- (bottleneck.south |- concat.north);
+  PARENS: ['bottleneck.south', 'bottleneck.south |- concat.north']
+
+[chapter5-hybrid.tex:97]
+  TEXT: \draw[->, thick] (lstm_ctx.south) -- (lstm_ctx.south |- concat.north);
+  PARENS: ['lstm_ctx.south', 'lstm_ctx.south |- concat.north']
+
+[chapter5-hybrid.tex:100]
+  TEXT: \node[head, below=0.6cm of concat] (fhead) {
+  PARENS: ['fhead']
+
+[chapter5-hybrid.tex:101]
+  TEXT: \textbf{Głowica Decyzyjna Fuzji (Uczona w Fazie 2)}\\
+  PARENS: ['Uczona w Fazie 2']
+
+[chapter5-hybrid.tex:103]
+  TEXT: Linear ($512 \rightarrow 256$) $\rightarrow$ BatchNorm1d(256) $\rightarrow$ ReLU $\rightarrow$ Dropout ($p=0{,}4$)\\
+  PARENS: ['$512 \\rightarrow 256$', '256', '$p=0{,}4$']
+
+[chapter5-hybrid.tex:104]
+  TEXT: Linear ($256 \rightarrow 2$) $\rightarrow$ Softmax $\rightarrow$ $[P(\text{No-Buy}), \; P(\text{Buy})]$
+  PARENS: ['$256 \\rightarrow 2$', '\\text{No-Buy}', '\\text{Buy}']
+
+[chapter5-hybrid.tex:106]
+  TEXT: \draw[->, thick] (concat) -- (fhead);
+  PARENS: ['concat', 'fhead']
+
+[chapter5-hybrid.tex:109]
+  TEXT: \node[draw=gray!40, fill=white, rounded corners=3pt, font=\scriptsize, align=center, inner sep=5pt, below=0.6cm of fhead] (legend) {
+  PARENS: ['legend']
+
+[chapter5-hybrid.tex:111]
+  TEXT: \tikz[baseline=-0.5ex]\node[draw=gray!70!black, fill=gray!15, rounded corners=2pt, inner sep=3pt, font=\scriptsize]{Zamrożone szkielety bazowe (Faza 1)}; \qquad
+  PARENS: ['Faza 1']
+
+[chapter5-hybrid.tex:112]
+  TEXT: \tikz[baseline=-0.5ex]\node[draw=teal!80!black, fill=teal!15, rounded corners=2pt, inner sep=3pt, font=\scriptsize]{Warstwy uczone w procesie fuzji (Faza 2)};
+  PARENS: ['Faza 2']
+
+[chapter5-hybrid.tex:121]
+  TEXT: \section{Asynchroniczne przeuczenie i Trening Dwufazowy (Two-Step Training)}
+  PARENS: ['Two-Step Training']
+
+[chapter5-hybrid.tex:123]
+  TEXT: Drugim zdiagnozowanym wyzwaniem była drastyczna asymetria tempa zbieżności obu gałęzi sieci podczas równoczesnego treningu od podstaw (\textit{end-to-end}):
+  TEXTIT: ['end-to-end']
+  PARENS: ['\\textit{end-to-end}']
+
+[chapter5-hybrid.tex:128]
+  TEXT: Równoczesny trening prowadził do sytuacji, w której mechanizm wczesnego zatrzymania (\textit{Early Stopping}) przerywał uczenie w momencie, gdy moduł numeryczny nie osiągnął jeszcze zbieżności.
+  TEXTIT: ['Early Stopping']
+  PARENS: ['\\textit{Early Stopping}']
+
+[chapter5-hybrid.tex:130]
+  TEXT: Rozwiązaniem tego problemu było wdrożenie procedury \textbf{Treningu Dwufazowego (Two-Step Training)}:
+  PARENS: ['Two-Step Training']
+
+[chapter5-hybrid.tex:132]
+  TEXT: \item \textbf{Faza 1 (Niezależne uczenie modułów bazowych):} Sieć CustomCandlestickCNN oraz sieć LSTMBaseline były optymalizowane osobno na zadaniu klasyfikacji rynkowej, z indywidualnie dobranymi hiperparametrami i współczynnikami uczenia, aż do osiągnięcia minimum błędu walidacyjnego.
+  PARENS: ['Niezależne uczenie modułów bazowych']
+
+[chapter5-hybrid.tex:133]
+  TEXT: \item \textbf{Faza 2 (Zamrożenie wag i fuzja multimodalna):} Wyuczone wagi modułów bazowych zostały zamrożone (\textit{Freezing Backbones}), wyłączając obliczanie dla nich gradientów. W drugiej fazie trenowano wyłącznie moduł CNN Bottleneck oraz wspólną głowę decyzyjną. Pozwoliło to modelowi skupić się wyłącznie na odkrywaniu zależności synergicznych pomiędzy wyekstrahowanymi uprzednio cechami obrazu i szeregów czasowych.
+  TEXTIT: ['Freezing Backbones']
+  PARENS: ['Zamrożenie wag i fuzja multimodalna', '\\textit{Freezing Backbones}']
+
+[chapter5-hybrid.tex:138]
+  TEXT: Ze względu na naturalną asymetrię rynkową (gdzie silne wybicia cenowe występują rzadziej niż okresy konsolidacji), klasyczna funkcja straty Cross-Entropy faworyzuje pasywność modelu. W pracy zastosowano funkcję \textbf{Focal Loss}~\cite{lin2017focalloss} z dynamicznym ważeniem wartością bezwzględną zwrotu z transakcji:
+  PARENS: ['gdzie silne wybicia cenowe występują rzadziej niż okresy konsolidacji']
+
+[chapter5-hybrid.tex:140]
+  TEXT: FL(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t) \times \left(1 + 3 \cdot \min\left(\left|\frac{\Delta P}{100}\right|, 1\right)\right)
+  PARENS: ['p_t', '1 - p_t', 'p_t', '1 + 3 \\cdot \\min\\left(\\left|\\frac{\\Delta P}{100}\\right|, 1\\right']
+
+[chapter5-hybrid.tex:155]
+  TEXT: Modalność Wejściowa & Obraz RGB ($3 \times 224 \times 224$) & Tensor ($20 \times 11$) & Obraz RGB + Tensor cech \\
+  PARENS: ['$3 \\times 224 \\times 224$', '$20 \\times 11$']
+
+[chapter5-hybrid.tex:157]
+  TEXT: Współczynnik Uczenia (Learning Rate) & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ & $5 \times 10^{-4}$ (Faza 2) \\
+  PARENS: ['Learning Rate', 'Faza 2']
+
+[chapter5-hybrid.tex:158]
+  TEXT: Rozmiar Partii (Batch Size) & 32 & 32 & 32 \\
+  PARENS: ['Batch Size']
+
+[chapter5-hybrid.tex:161]
+  TEXT: Funkcja Straty & Focal Loss ($\gamma = 2{,}0$) & Focal Loss ($\gamma = 2{,}0$) & Return-Weighted Focal Loss \\
+  PARENS: ['$\\gamma = 2{,}0$', '$\\gamma = 2{,}0$']
+
+[chapter5-hybrid.tex:162]
+  TEXT: Wczesne Zatrzymanie (Patience) & 4 epoki & 4 epoki & 4 epoki \\
+  PARENS: ['Patience']
+
+[chapter5-hybrid.tex:163]
+  TEXT: Procedura Uczenia & Jednofazowa & Jednofazowa & Dwufazowa (Two-Step) \\
+  PARENS: ['Two-Step']
+
+[chapter5-hybrid.tex:165]
+  TEXT: Parametry Zamrożone (Backbones) & 0 & 0 & 1\,066\,393 \\
+  PARENS: ['Backbones']
+
+[chapter5-hybrid.tex:166]
+  TEXT: Parametry Uczone (Aktywne) & 1\,703\,746 & 985\,027 & 6\,555\,626 \\
+  PARENS: ['Aktywne']
+
+[chapter6-Summary.tex:1]
+  TEXT: \chapter{Ewaluacja Rynkowa i Badanie Ablacyjne (Walk-Forward Optimization)}
+  PARENS: ['Walk-Forward Optimization']
+
+[chapter6-Summary.tex:3]
+  TEXT: Wiarygodna ocena algorytmicznych systemów transakcyjnych w środowisku niestacjonarnym wymaga metodologii wykluczającej wszelkie formy błędu poznawczego (\textit{data snooping bias})~\cite{lopezdeprado2018}. W rozdziale tym przedstawiono wyniki eksperymentów rynkowych przeprowadzonych w procedurze kroczącej walidacji z oknem rozszerzającym się (\textit{Walk-Forward Optimization})~\cite{pardo2008wfo} na danych całkowicie niewidzianych (\textit{Out-Of-Sample}) dla benchmarkowej pary walutowej \textbf{EUR/USD}.
+  TEXTIT: ['data snooping bias', 'Walk-Forward Optimization', 'Out-Of-Sample']
+  PARENS: ['\\textit{data snooping bias}', '\\textit{Walk-Forward Optimization}', '\\textit{Out-Of-Sample}']
+
+[chapter6-Summary.tex:5]
+  TEXT: \section{Metodologia Kroczącej Walidacji Walk-Forward (Expanding Window)}
+  PARENS: ['Expanding Window']
+
+[chapter6-Summary.tex:7]
+  TEXT: Klasyczna walidacja krzyżowa ($k$-fold cross-validation), powszechnie stosowana w zadaniach widzenia komputerowego, w analizie szeregów finansowych prowadzi do kardynalnego błędu metodologicznego: losowe mieszanie próbek powoduje, że model uczy się na danych z przyszłości, aby prognozować przeszłość~\cite{lopezdeprado2018}.
+  PARENS: ['$k$-fold cross-validation']
+
+[chapter6-Summary.tex:9]
+  TEXT: Aby zagwarantować pełną zgodność z wektorem czasu, zaimplementowano procedurę \textbf{Walk-Forward Optimization (WFO)} z oknem rozszerzającym się (\textit{Expanding Window})~\cite{pardo2008wfo}. Całość 10-letniego korpusu danych (2016--2026) podzielono na 3 kolejne, nienakładające się na siebie fazy ewaluacyjne:
+  TEXTIT: ['Expanding Window']
+  PARENS: ['WFO', '\\textit{Expanding Window}', '2016--2026']
+
+[chapter6-Summary.tex:11]
+  TEXT: \item \textbf{Fold 1:} Zbiór treningowy: 2016--2022 (60\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: sierpień 2022 -- listopad 2023 (330 dni transakcyjnych EUR/USD).
+  PARENS: ['60\\% historii z koszyka G10', '330 dni transakcyjnych EUR/USD']
+
+[chapter6-Summary.tex:12]
+  TEXT: \item \textbf{Fold 2:} Zbiór treningowy: 2016--2023 (73\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: listopad 2023 -- marzec 2025 (331 dni transakcyjnych EUR/USD).
+  PARENS: ['73\\% historii z koszyka G10', '331 dni transakcyjnych EUR/USD']
+
+[chapter6-Summary.tex:13]
+  TEXT: \item \textbf{Fold 3:} Zbiór treningowy: 2016--2025 (86\% historii z koszyka G10) $\rightarrow$ Ewaluacja OOS: marzec 2025 -- lipiec 2026 (356 dni transakcyjnych EUR/USD).
+  PARENS: ['86\\% historii z koszyka G10', '356 dni transakcyjnych EUR/USD']
+
+[chapter6-Summary.tex:15]
+  TEXT: Łączny horyzont testowy obejmuje \textbf{ponad 1\,000 dni transakcyjnych} (4 lata nieprzerwanej symulacji rynkowej na danych niewidzianych). W każdym foldzie modele były trenowane od podstaw, a następnie poddawane testowi na danych z kolejnego, przyszłego okresu.
+  PARENS: ['4 lata nieprzerwanej symulacji rynkowej na danych niewidzianych']
+
+[chapter6-Summary.tex:29]
+  TEXT: \draw[->, thick] (0,0) -- (12.5,0) node[right] {Oś Czasu (Lata)};
+  PARENS: ['0,0', '12.5,0', 'Lata']
+
+[chapter6-Summary.tex:31]
+  TEXT: \draw (\x,0.1) -- (\x,-0.1) node[below] {\yr};
+  PARENS: ['\\x,0.1', '\\x,-0.1']
+
+[chapter6-Summary.tex:35]
+  TEXT: \node[left, font=\bfseries] at (0, 3.2) {Fold 1:};
+  PARENS: ['0, 3.2']
+
+[chapter6-Summary.tex:36]
+  TEXT: \draw[bar_train] (0, 2.9) rectangle (6.5, 3.5) node[midway] {\footnotesize Trening: 2016--2022 (60\% G10)};
+  PARENS: ['0, 2.9', '6.5, 3.5', '60\\% G10']
+
+[chapter6-Summary.tex:37]
+  TEXT: \draw[bar_test] (6.5, 2.9) rectangle (8.0, 3.5) node[midway] {\footnotesize OOS 1};
+  PARENS: ['6.5, 2.9', '8.0, 3.5']
+
+[chapter6-Summary.tex:38]
+  TEXT: \node[right, font=\scriptsize] at (8.1, 3.2) {330 dni EUR/USD (VIII 2022 -- XI 2023)};
+  PARENS: ['8.1, 3.2', 'VIII 2022 -- XI 2023']
+
+[chapter6-Summary.tex:41]
+  TEXT: \node[left, font=\bfseries] at (0, 2.0) {Fold 2:};
+  PARENS: ['0, 2.0']
+
+[chapter6-Summary.tex:42]
+  TEXT: \draw[bar_train] (0, 1.7) rectangle (8.0, 2.3) node[midway] {\footnotesize Trening: 2016--2023 (73\% G10)};
+  PARENS: ['0, 1.7', '8.0, 2.3', '73\\% G10']
+
+[chapter6-Summary.tex:43]
+  TEXT: \draw[bar_test] (8.0, 1.7) rectangle (9.5, 2.3) node[midway] {\footnotesize OOS 2};
+  PARENS: ['8.0, 1.7', '9.5, 2.3']
+
+[chapter6-Summary.tex:44]
+  TEXT: \node[right, font=\scriptsize] at (9.6, 2.0) {331 dni EUR/USD (XI 2023 -- III 2025)};
+  PARENS: ['9.6, 2.0', 'XI 2023 -- III 2025']
+
+[chapter6-Summary.tex:47]
+  TEXT: \node[left, font=\bfseries] at (0, 0.8) {Fold 3:};
+  PARENS: ['0, 0.8']
+
+[chapter6-Summary.tex:48]
+  TEXT: \draw[bar_train] (0, 0.5) rectangle (9.5, 1.1) node[midway] {\footnotesize Trening: 2016--2025 (86\% G10)};
+  PARENS: ['0, 0.5', '9.5, 1.1', '86\\% G10']
+
+[chapter6-Summary.tex:49]
+  TEXT: \draw[bar_test] (9.5, 0.5) rectangle (11.0, 1.1) node[midway] {\footnotesize OOS 3};
+  PARENS: ['9.5, 0.5', '11.0, 1.1']
+
+[chapter6-Summary.tex:50]
+  TEXT: \node[right, font=\scriptsize] at (11.1, 0.8) {356 dni EUR/USD (III 2025 -- VII 2026)};
+  PARENS: ['11.1, 0.8', 'III 2025 -- VII 2026']
+
+[chapter6-Summary.tex:53]
+  TEXT: \node[draw=gray!40, fill=white, rounded corners, font=\scriptsize, align=left] at (6.0,-1.2) {
+  PARENS: ['6.0,-1.2']
+
+[chapter6-Summary.tex:55]
+  TEXT: \tikz[baseline=-0.5ex]\draw[bar_train] (0,0) rectangle (0.8,0.3); \ Okno treningowe In-Sample (G10 Universe) \qquad
+  PARENS: ['0,0', '0.8,0.3', 'G10 Universe']
+
+[chapter6-Summary.tex:56]
+  TEXT: \tikz[baseline=-0.5ex]\draw[bar_test] (0,0) rectangle (0.8,0.3); \ Ewaluacja rynkowa Out-Of-Sample (EUR/USD)
+  PARENS: ['0,0', '0.8,0.3', 'EUR/USD']
+
+[chapter6-Summary.tex:61]
+  TEXT: \caption{Harmonogram kroczącej walidacji Walk-Forward Optimization z oknem rozszerzającym się (\textit{Expanding Window}) na parze EUR/USD}
+  TEXTIT: ['Expanding Window']
+  PARENS: ['\\textit{Expanding Window}']
+
+[chapter6-Summary.tex:67]
+  TEXT: Ewaluację przeprowadzono w reżimie brokerskim ECN przy kapitale początkowym $10\,000{,}00$ USD, z uwzględnieniem stałego ryzyka 2\% na pozycję, blokady depozytu zabezpieczającego (maksymalnie 80\% Free Margin), spreadu 1,5 pipsa, dziennych punktów swapowych oraz prowizji maklerskiej 0,007\%.
+  PARENS: ['maksymalnie 80\\% Free Margin']
+
+[chapter6-Summary.tex:78]
+  TEXT: \textbf{Model / Okres} & \textbf{Fold 1 (2022--2023)} & \textbf{Fold 2 (2023--2025)} & \textbf{Fold 3 (2025--2026)} & \textbf{Wynik Końcowy} \\ \hline
+  PARENS: ['2022--2023', '2023--2025', '2025--2026']
+
+[chapter6-Summary.tex:79]
+  TEXT: \textbf{LSTM} & $12\,409{,}57$ USD (53 tr.) & $11\,459{,}07$ USD (24 tr.) & $11\,459{,}07$ USD (0 tr.) & \textbf{11 459,07 USD} \\
+  PARENS: ['53 tr.', '24 tr.', '0 tr.']
+
+[chapter6-Summary.tex:80]
+  TEXT: \textbf{CNN} & $10\,000{,}00$ USD (0 tr.) & $11\,419{,}86$ USD (31 tr.) & $12\,456{,}46$ USD (13 tr.) & \textbf{12 456,46 USD} \\
+  PARENS: ['0 tr.', '31 tr.', '13 tr.']
+
+[chapter6-Summary.tex:81]
+  TEXT: \textbf{HYBRID} & $13\,056{,}68$ USD (34 tr.) & $14\,735{,}43$ USD (34 tr.) & $15\,153{,}90$ USD (13 tr.) & \textbf{15 153,90 USD} \\ \hline
+  PARENS: ['34 tr.', '34 tr.', '13 tr.']
+
+[chapter6-Summary.tex:88]
+  TEXT: \section{Badanie Ablacyjne (Ablation Study) i Weryfikacja Hipotezy}
+  PARENS: ['Ablation Study']
+
+[chapter6-Summary.tex:90]
+  TEXT: W celu precyzyjnego zweryfikowania hipotezy badawczej o synergii cech multimodalnych, przeprowadzono formalne \textbf{badanie ablacyjne (Ablation Study)}. Porównano zachowanie trzech wariantów architektonicznych poddanych identycznym warunkom rynkowym:
+  PARENS: ['Ablation Study']
+
+[chapter6-Summary.tex:92]
+  TEXT: \item \textbf{Grupa kontrolna 1 (model sekwencyjny: LSTMBaseline):} Podejście klasyczne oparte wyłącznie na 11-wymiarowych wektorach liczbowych.
+  PARENS: ['model sekwencyjny: LSTMBaseline']
+
+[chapter6-Summary.tex:93]
+  TEXT: \item \textbf{Grupa kontrolna 2 (model wizyjny: CustomCandlestickCNN):} Podejście oparte wyłącznie na analizie obrazów wykresów świecowych.
+  PARENS: ['model wizyjny: CustomCandlestickCNN']
+
+[chapter6-Summary.tex:94]
+  TEXT: \item \textbf{Model docelowy (hybryda multimodalna: Hybrid\_CNN\_LSTM):} Zintegrowana architektura fuzji późnej z modułem CNN Bottleneck i mechanizmem uwagi.
+  PARENS: ['hybryda multimodalna: Hybrid\\_CNN\\_LSTM']
+
+[chapter6-Summary.tex:104]
+  TEXT: \textbf{Model Badawczy} & \textbf{Kapitał Końcowy} & \textbf{Zwrot Netto (ROI)} & \textbf{Transakcje} & \textbf{Win Rate} & \textbf{Maksymalny DD} & \textbf{Wskaźnik Calmara} \\
+  PARENS: ['ROI']
+
+[chapter6-Summary.tex:112]
+  TEXT: \caption{Zbiorcze zestawienie wyników badania ablacyjnego i wskaźników ryzyka na parze EUR/USD (2022--2026)}
+  PARENS: ['2022--2026']
+
+[chapter6-Summary.tex:119]
+  TEXT: \caption{Krzywe kapitału modeli w badaniu Walk-Forward na EUR/USD (Out-Of-Sample 2022--2026)}
+  PARENS: ['Out-Of-Sample 2022--2026']
+
+[chapter6-Summary.tex:125]
+  TEXT: Analiza porównawcza krzywych kapitału (Rysunek \ref{fig:wfo_eurusd_curve}) oraz wskaźników statystycznych (Tabela \ref{tab:ablation_study_summary}) prowadzi do następujących wniosków badawczych:
+  PARENS: ['Rysunek \\ref{fig:wfo_eurusd_curve}', 'Tabela \\ref{tab:ablation_study_summary}']
+
+[chapter6-Summary.tex:127]
+  TEXT: \item \textbf{Potwierdzenie hipotezy o synergii multimodalnej:} Model hybrydowy wygenerował skumulowany zysk na poziomie \textbf{+51,54\%}, co stanowi wynik ponad dwukrotnie wyższy od modelu czysto wizyjnego CNN (+24,56\%) oraz ponad trzykrotnie wyższy od modelu numerycznego LSTM (+14,59\%). Dowodzi to, że fuzja modalności nie jest prostą sumą cech, lecz tworzy nową jakość predykcyjną.
+  PARENS: ['+24,56\\%', '+14,59\\%']
+
+[chapter6-Summary.tex:128]
+  TEXT: \item \textbf{Asymetria ryzyka i obsunięcia kapitału (Drawdown):} Model sekwencyjny LSTM zanotował bardzo wysokie maksymalne obsunięcie kapitału ($-19{,}31\%$). Szeregi liczbowe bez kontekstu przestrzennego są podatne na fałszywe sygnały w okresach nagłych skoków zmienności. Model hybrydowy dzięki korekcie z modułu CNN ograniczył maksymalny Drawdown do zaledwie \textbf{$-9{,}46\%$}, oferując najwyższy profil bezpieczeństwa inwestycyjnego.
+  PARENS: ['Drawdown', '$-19{,}31\\%$']
+
+[chapter6-Summary.tex:129]
+  TEXT: \item \textbf{Selektywność i odporność na koszty transakcyjne:} Przy stosunku zysku do ryzyka 2:1 (Take Profit 2 ATR, Stop Loss 1 ATR), teoretyczny próg rentowności wynosi 33,33\%. Wszystkie trzy modele przekroczyły ten próg na danych niewidzianych (36{,}4\%--47{,}7\%), jednak to model hybrydowy wykazał największą stabilność, generując zysk we wszystkich trzech oknach czasowych.
+  PARENS: ['Take Profit 2 ATR, Stop Loss 1 ATR', '36{,}4\\%--47{,}7\\%']
+
+[introduction.tex:6]
+  TEXT: Prognozowanie zachowań rynków finansowych to jedno z najbardziej wymagających zagadnień współczesnej informatyki stosowanej i analizy danych. Dynamiczny przepływ informacji, zjawisko mikrosekundowych transakcji algorytmicznych oraz wpływ nagłych komunikatów makroekonomicznych sprawiają, że rynki cechują się skrajną niestacjonarnością oraz wysokim poziomem szumu stochastycznego. W tych warunkach tradycyjne modele ekonometryczne oraz klasyczne sieci neuronowe zorientowane wyłącznie na jednowymiarowe szeregi czasowe wykazują tendencję do nadmiernego dopasowywania się do szumu losowego (overfitting), tracąc zdolność generalizacji w zmieniających się reżimach rynkowych.
+  PARENS: ['overfitting']
+
+[introduction.tex:10]
+  TEXT: W niniejszej pracy magisterskiej zaadaptowano to podejście, przekształcając klasyczny problem analizy numerycznej w zadanie widzenia komputerowego (Computer Vision) oraz fuzji multimodalnej. W pracy zaproponowano autorską architekturę konwolucyjną \textbf{CustomCandlestickCNN}, zoptymalizowaną pod kątem ekstrakcji cech z geometrycznych wykresów świecowych, a następnie zintegrowano ją z dwukierunkową pamięcią rekurencyjną \textbf{BiLSTM} wyposażoną w mechanizm uwagi (\textit{Attention Mechanism}).
+  TEXTIT: ['Attention Mechanism']
+  PARENS: ['Computer Vision', '\\textit{Attention Mechanism}']
+
+[introduction.tex:12]
+  TEXT: Głównym celem badawczym pracy jest weryfikacja hipotezy o synergii cech multimodalnych: wykazanie, że model łączący wzrokowe rozpoznawanie formacji geometrycznych z analityczną pamięcią sekwencyjną osiąga istotnie wyższą skuteczność inwestycyjną i odporność na wstrząsy rynkowe niż izolowane modele bazowe (badanie ablacyjne).
+  PARENS: ['badanie ablacyjne']
+
+[introduction.tex:16]
+  TEXT: \item Zastosowano podejście uczenia transferowego (\textit{Transfer Learning}): sieci uczyły się reprezentacji rynkowej na reprezentatywnym koszyku 10 najpłynniejszych par walutowych świata (\textbf{G10 Currency Universe})~\cite{bis2022survey}, obejmującym ponad 25 tysięcy próbek dziennych z lat 2016--2026.
+  TEXTIT: ['Transfer Learning']
+  PARENS: ['\\textit{Transfer Learning}', '\\textbf{G10 Currency Universe}']
+
+[introduction.tex:17]
+  TEXT: \item Ostateczną ewaluację rynkową przeprowadzono ściśle na benchmarkowej, najbardziej płynnej parze walutowej świata: \textbf{EUR/USD}, w oparciu o procedurę kroczącej walidacji krzyżowej \textbf{Walk-Forward Optimization (WFO)}~\cite{pardo2008wfo, lopezdeprado2018}.
+  PARENS: ['WFO']
+
+[introduction.tex:18]
+  TEXT: \item Opracowano autorski silnik symulacji giełdowej typu \textit{Event-Driven}, w pełni eliminujący błąd zaglądania w przyszłość (\textit{lookahead bias})~\cite{lopezdeprado2018} oraz uwzględniający realne tarcie rynkowe: spready Bid-Ask, ujemne punkty swapowe za przetrzymanie pozycji przez noc, prowizje ECN oraz ograniczenia depozytu zabezpieczającego (\textit{Free Margin}).
+  TEXTIT: ['Event-Driven', 'lookahead bias', 'Free Margin']
+  PARENS: ['\\textit{lookahead bias}', '\\textit{Free Margin}']
+
+[introduction.tex:28]
+  TEXT: \item \textbf{Rozdział 6} zawiera opis procedury Walk-Forward Optimization, analizę wyników badań eksperymentalnych dla pary EUR/USD oraz formalne badanie ablacyjne (Ablation Study).
+  PARENS: ['Ablation Study']
+
+[summary.tex:6]
+  TEXT: Praca poświęcona została badaniu efektywności metod widzenia komputerowego (Computer Vision) oraz fuzji multimodalnej w zadaniu prognozowania cen na globalnym rynku walutowym (Forex). Zrealizowano pełny łańcuch inżynierii uczenia maszynowego: od pozyskania surowych kwotowań, przez konstrukcję wielopanelowych reprezentacji graficznych i tensorowych, aż po budowę autorskich architektur sieci głębokich i ich rygorystyczną weryfikację rynkową.
+  PARENS: ['Computer Vision', 'Forex']
+
+[summary.tex:12]
+  TEXT: \item \textbf{Projekt i implementacja reprezentacji wielomodalnych:} Opracowano algorytm automatycznej konwersji surowych danych rynkowych do 4-panelowych wykresów świecowych (224x224 px) zawierających świece japońskie, średnie kroczące (SMA-10, SMA-20), wstęgi wolumenu oraz oscylatory RSI i MACD. Równolegle skonstruowano znormalizowane tensory tablicowe (20x11) oparte na lokalnej standaryzacji Z-Score w oknie i zmienności względnej ATR.
+  PARENS: ['224x224 px', 'SMA-10, SMA-20', '20x11']
+
+[summary.tex:13]
+  TEXT: \item \textbf{Opracowanie autorskiej architektury wizyjnej CustomCandlestickCNN:} Zamiast stosowania gotowych, nadmiernie sparametryzowanych modeli transferu wiedzy (np. ResNet-18), zaprojektowano kompaktową, 4-warstwową sieć splotową dostosowaną do abstrakcyjnej geometrii wykresów giełdowych, wyodrębniającą 25 088 cech przestrzennych.
+  PARENS: ['np. ResNet-18']
+
+[summary.tex:14]
+  TEXT: \item \textbf{Konstrukcja modelu sekwencyjnego BiLSTM z mechanizmem uwagi:} Zaimplementowano 3-warstwową dwukierunkową sieć rekurencyjną z mechanizmem uwagi (\textit{Additive Attention}) oraz normalizacją warstwową (\textit{Layer Normalization}), generującą skompresowany 256-wymiarowy wektor kontekstu.
+  TEXTIT: ['Additive Attention', 'Layer Normalization']
+  PARENS: ['\\textit{Additive Attention}', '\\textit{Layer Normalization}']
+
+[summary.tex:15]
+  TEXT: \item \textbf{Rozwiązanie problemów fuzji multimodalnej:} Zdiagnozowano i wyeliminowano zjawisko \textbf{utonięcia gradientu} (\textit{Gradient Drowning}) poprzez zaprojektowanie warstwy kompresującej \textbf{CNN Bottleneck} (redukcja z 25 088 do 256 cech). Rozwiązano również problem \textbf{asynchronicznego przeuczenia} (\textit{Asynchronous Overfitting}) poprzez wdrożenie procedury \textbf{Treningu Dwufazowego (Two-Step Training)} z zamrażaniem wag wyuczonych modułów bazowych.
+  TEXTIT: ['Gradient Drowning', 'Asynchronous Overfitting']
+  PARENS: ['\\textit{Gradient Drowning}', 'redukcja z 25 088 do 256 cech', '\\textit{Asynchronous Overfitting}', 'Two-Step Training']
+
+[summary.tex:16]
+  TEXT: \item \textbf{Kompilacja zbioru G10 i Transfer Learning:} W celu wyeliminowania deficytu danych treningowych przygotowano korpus 25 423 próbek z 10 najpłynniejszych par walutowych świata (G10 Currency Universe) z lat 2016--2026, umożliwiając sieciom naukę uniwersalnej dynamiki rynkowej.
+  PARENS: ['G10 Currency Universe']
+
+[summary.tex:17]
+  TEXT: \item \textbf{Autorski silnik symulacji giełdowej (Event-Driven):} Stworzono realistyczne środowisko brokera ECN uwzględniające spready Bid-Ask, ujemne punkty swapowe, prowizje maklerskie, blokowanie depozytu (\textit{Free Margin Limit}) oraz rygorystyczną eliminację błędu zaglądania w przyszłość.
+  TEXTIT: ['Free Margin Limit']
+  PARENS: ['Event-Driven', '\\textit{Free Margin Limit}']
+
+[summary.tex:22]
+  TEXT: Przeprowadzone badania eksperymentalne w procedurze kroczącej \textbf{Walk-Forward Optimization} na danych niewidzianych (\textit{Out-Of-Sample}) dla pary EUR/USD pozwoliły sformułować następujące wnioski:
+  TEXTIT: ['Out-Of-Sample']
+  PARENS: ['\\textit{Out-Of-Sample}']
+
+[summary.tex:24]
+  TEXT: \item \textbf{Empiryczne potwierdzenie synergii multimodalnej:} Model hybrydowy osiągnął stopę zwrotu \textbf{+51,54\%}, przewyższając wyniki modelu czysto wizyjnego CNN (+24,56\%) oraz modelu numerycznego LSTM (+14,59\%). Eksperyment dowiódł, że fuzja modalności pozwala na redukcję błędnych sygnałów generowanych przez pojedyncze gałęzie sieci.
+  PARENS: ['+24,56\\%', '+14,59\\%']
+
+[summary.tex:25]
+  TEXT: \item \textbf{Rola widzenia komputerowego w redukcji ryzyka:} Moduł wizyjny CNN cechował się najwyższą precyzją sygnałów (Win Rate: 47,7\% vs 36,4\% dla LSTM). Włączenie cech obrazowych do modelu hybrydowego obniżyło maksymalne obsunięcie kapitału (Drawdown) z -19,31\% (dla LSTM) do zaledwie \textbf{$-9{,}46\%$}.
+  PARENS: ['Win Rate: 47,7\\% vs 36,4\\% dla LSTM', 'Drawdown', 'dla LSTM']
+
+[summary.tex:26]
+  TEXT: \item \textbf{Wpływ tarcia rynkowego na systemy głębokie:} Uwzględnienie realnych kosztów brokera (spread i swap) okazało się krytycznym czynnikiem weryfikującym odporność strategii w warunkach rynkowych. Zastosowanie asymetrycznego stosunku zysku do ryzyka 2:1 (Take Profit 2 ATR, Stop Loss 1 ATR) pozwoliło modelowi generować stabilny zysk pomimo obciążeń transakcyjnych.
+  PARENS: ['spread i swap', 'Take Profit 2 ATR, Stop Loss 1 ATR']
+
+[summary.tex:33]
+  TEXT: \item \textbf{Architektury Vision Transformer (ViT):} Zbadanie możliwości zastąpienia splotów konwolucyjnych mechanizmem samo-uwagi przestrzennej (\textit{Spatial Self-Attention}) w celu analizy odległych korelacji pomiędzy formacjami świecowymi na wykresie.
+  TEXTIT: ['Spatial Self-Attention']
+  PARENS: ['ViT', '\\textit{Spatial Self-Attention}']
+
+[summary.tex:34]
+  TEXT: \item \textbf{Wieloskalowa analiza czasowa (Multi-Timeframe Fusion):} Równoległe przetwarzanie wykresów z różnych interwałów (np. 1D dla trendu nadrzędnego oraz 4H/1H dla precyzyjnego timingu wejścia).
+  PARENS: ['Multi-Timeframe Fusion', 'np. 1D dla trendu nadrzędnego oraz 4H/1H dla precyzyjnego timingu wejścia']
+
+[summary.tex:35]
+  TEXT: \item \textbf{Uczenie ze wzmocnieniem (Reinforcement Learning):} Zastąpienie statycznego zarządzania wielkością pozycji (Fixed Fractional Risk) adaptacyjnym agentem decyzyjnym (np. PPO lub SAC), który dynamicznie dostosowuje wielkość depozytu do niepewności modelu.
+  PARENS: ['Reinforcement Learning', 'Fixed Fractional Risk', 'np. PPO lub SAC']
+
+[thesis.tex:34]
+  TEXT: \fieldofstudy{Informatyka}      %(TEL)
+  PARENS: ['TEL']
+
+[thesis.tex:40]
+  TEXT: \specialisation{Telekomunikacja mobilna (TEM)}                         % Uncomment if applicable
+  PARENS: ['TEM']
+

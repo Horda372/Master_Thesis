@@ -1,6 +1,6 @@
 \chapter{Ewaluacja Rynkowa i Badanie Ablacyjne (Walk-Forward Optimization)}
 
-Wiarygodna ocena algorytmicznych systemów transakcyjnych w środowisku niestacjonarnym wymaga metodologii wykluczającej wszelkie formy błędu poznawczego (\textit{data snooping bias})~\cite{lopezdeprado2018}. W rozdziale tym przedstawiono wyniki eksperymentów rynkowych przeprowadzonych w procedurze kroczącej walidacji z oknem rozszerzającym się (\textit{Walk-Forward Optimization})~\cite{pardo2008wfo} na danych całkowicie niewidzianych (\textit{Out-Of-Sample}) dla benchmarkowej pary walutowej \textbf{EUR/USD}.
+Wiarygodna ocena algorytmicznych systemów transakcyjnych w środowisku niestacjonarnym wymaga metodologii wykluczającej wszelkie formy błędu przeszukiwania danych (\textit{data snooping bias})~\cite{lopezdeprado2018}. W rozdziale tym przedstawiono wyniki eksperymentów rynkowych przeprowadzonych w procedurze kroczącej walidacji z oknem rozszerzającym się (\textit{Walk-Forward Optimization})~\cite{pardo2008wfo} na danych całkowicie niewidzianych (\textit{Out-Of-Sample}) dla benchmarkowej pary walutowej \textbf{EUR/USD}.
 
 \section{Metodologia Kroczącej Walidacji Walk-Forward (Expanding Window)}
 
@@ -64,9 +64,9 @@ Chronologiczny podział zbioru danych na kolejne rozszerzające się okna trenin
 
 \section{Wyniki symulacji funduszowej na parze EUR/USD}
 
-Ewaluację przeprowadzono w reżimie brokerskim ECN przy kapitale początkowym $10\,000{,}00$ USD, z uwzględnieniem stałego ryzyka 2\% na pozycję, blokady depozytu zabezpieczającego (maksymalnie 80\% Free Margin), spreadu 1,5 pipsa, dziennych punktów swapowych oraz prowizji maklerskiej 0,007\%.
+Ewaluację przeprowadzono w reżimie brokerskim ECN przy kapitale początkowym $10\,000{,}00$ USD, z uwzględnieniem stałego ryzyka 2\% na pozycję, wymogu utrzymania wolnych środków (blokada nowych zleceń przy zaangażowaniu ponad 80\% kapitału w depozyt), spreadu 1,5 pipsa, dziennych punktów swapowych oraz prowizji maklerskiej 0,007\%.
 
-Otwarcie pozycji uzależniono od przekroczenia skalibrowanego progu prawdopodobieństwa klasy wzrostowej: 0,60 dla modelu LSTM, 0,70 dla CNN oraz 0,75 dla modelu hybrydowego. Wyższy próg decyzyjny dla architektury hybrydowej wymusza zgodność sygnałów z obu gałęzi sieci przed realizacją zlecenia, co eliminuje pozycje o niskiej pewności.
+Otwarcie pozycji uzależniono od przekroczenia skalibrowanego progu prawdopodobieństwa klasy wzrostowej: 0,60 dla modelu LSTM, 0,70 dla CNN oraz 0,75 dla modelu hybrydowego. Wyższy próg decyzyjny dla architektury hybrydowej wymusza zgodność sygnałów z obu gałęzi sieci przed realizacją zlecenia, co eliminuje pozycje o niskiej pewności. Dynamikę narastania kapitału oraz liczbę zrealizowanych transakcji w poszczególnych oknach testowych Out-Of-Sample zestawiono w Tabeli~\ref{tab:wfo_folds_eurusd}.
 
 \begin{table}[htbp]
 \centering
@@ -76,9 +76,9 @@ Otwarcie pozycji uzależniono od przekroczenia skalibrowanego progu prawdopodobi
 \begin{tabular}{|l|c|c|c|c|}
 \hline
 \textbf{Model / Okres} & \textbf{Fold 1 (2022--2023)} & \textbf{Fold 2 (2023--2025)} & \textbf{Fold 3 (2025--2026)} & \textbf{Wynik Końcowy} \\ \hline
-\textbf{LSTM} & $12\,409{,}57$ USD (53 tr.) & $11\,459{,}07$ USD (24 tr.) & $11\,459{,}07$ USD (0 tr.) & \textbf{11 459,07 USD} \\ 
-\textbf{CNN} & $10\,000{,}00$ USD (0 tr.) & $11\,419{,}86$ USD (31 tr.) & $12\,456{,}46$ USD (13 tr.) & \textbf{12 456,46 USD} \\ 
-\textbf{HYBRID} & $13\,056{,}68$ USD (34 tr.) & $14\,735{,}43$ USD (34 tr.) & $15\,153{,}90$ USD (13 tr.) & \textbf{15 153,90 USD} \\ \hline
+\textbf{LSTM} & $12\,409{,}57$ USD (53 tr.) & $11\,459{,}07$ USD (24 tr.) & $11\,459{,}07$ USD (0 tr.) & $\mathbf{11\,459{,}07\text{ \textbf{USD}}}$ \\
+\textbf{CNN} & $10\,000{,}00$ USD (0 tr.) & $11\,419{,}86$ USD (31 tr.) & $12\,456{,}46$ USD (13 tr.) & $\mathbf{12\,456{,}46\text{ \textbf{USD}}}$ \\
+\textbf{HYBRID} & $13\,056{,}68$ USD (34 tr.) & $14\,735{,}43$ USD (34 tr.) & $15\,153{,}90$ USD (13 tr.) & $\mathbf{15\,153{,}90\text{ \textbf{USD}}}$ \\ \hline
 \end{tabular}
 }
 \caption{Przebieg kapitału w kolejnych oknach Out-Of-Sample dla pary EUR/USD}
@@ -122,7 +122,7 @@ W celu precyzyjnego zweryfikowania hipotezy badawczej o synergii cech multimodal
 
 \section{Interpretacja Wyników i Wnioski Jakościowe}
 
-Analiza porównawcza krzywych kapitału (Rysunek \ref{fig:wfo_eurusd_curve}) oraz wskaźników statystycznych (Tabela \ref{tab:ablation_study_summary}) prowadzi do następujących wniosków badawczych:
+Analiza porównawcza krzywych kapitału (Rysunek~\ref{fig:wfo_eurusd_curve}) oraz wskaźników statystycznych (Tabela~\ref{tab:ablation_study_summary}) prowadzi do następujących wniosków badawczych:
 \begin{enumerate}
     \item \textbf{Potwierdzenie hipotezy o synergii multimodalnej:} Model hybrydowy wygenerował skumulowany zysk na poziomie \textbf{+51,54\%}, co stanowi wynik ponad dwukrotnie wyższy od modelu czysto wizyjnego CNN (+24,56\%) oraz ponad trzykrotnie wyższy od modelu numerycznego LSTM (+14,59\%). Dowodzi to, że fuzja modalności nie jest prostą sumą cech, lecz tworzy nową jakość predykcyjną.
     \item \textbf{Asymetria ryzyka i obsunięcia kapitału (Drawdown):} Model sekwencyjny LSTM zanotował bardzo wysokie maksymalne obsunięcie kapitału ($-19{,}31\%$). Szeregi liczbowe bez kontekstu przestrzennego są podatne na fałszywe sygnały w okresach nagłych skoków zmienności. Model hybrydowy dzięki korekcie z modułu CNN ograniczył maksymalny Drawdown do zaledwie \textbf{$-9{,}46\%$}, oferując najwyższy profil bezpieczeństwa inwestycyjnego.

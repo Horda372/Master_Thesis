@@ -6,7 +6,7 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1.}{\ignorespaces Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary EUR/USD: panel świec z nałożonymi SMA-10 i SMA-20, panel wolumenu, panel oscylatora RSI-14 oraz panel oscylatora MACD}}{18}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2.}{\ignorespaces Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych}}{19}{figure.3.2}%
+\contentsline {figure}{\numberline {3.2.}{\ignorespaces Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych}}{20}{figure.3.2}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1.}{\ignorespaces Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi i normalizacją warstwową}}{23}{figure.4.1}%
 \addvspace {10\p@ }

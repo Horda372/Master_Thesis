@@ -1,0 +1,99 @@
+chapter2-theory.tex:8 [textit] Over-The-Counter
+chapter2-theory.tex:8 [textit] Margin
+chapter2-theory.tex:8 [ang] \textit{Over-The-Counter}
+chapter2-theory.tex:19 [textit] Triple-Barrier Method
+chapter2-theory.tex:26 [textit] lookahead bias
+chapter2-theory.tex:112 [textit] Intrabar Ambiguity
+chapter2-theory.tex:117 [textit] Triple-Barrier Method
+chapter2-theory.tex:141 [textit] Attention Mechanism
+chapter2-theory.tex:141 [textit] Layer Normalization
+chapter2-theory.tex:146 [textit] Late Fusion
+chapter2-theory.tex:149 [textit] Gradient Drowning
+chapter2-theory.tex:149 [textit] Asynchronous Overfitting
+chapter2-theory.tex:152 [textit] Frozen Backbones
+chapter2-theory.tex:157 [textit] Equity Curve
+chapter2-theory.tex:160 [textit] Event-Driven
+chapter2-theory.tex:170 [textit] lookahead bias
+chapter2-theory.tex:170 [textit] data snooping
+chapter2-theory.tex:170 [textit] Walk-Forward Optimization
+chapter2-theory.tex:170 [textit] Expanding Window
+chapter2-theory.tex:170 [textit] Out-Of-Sample
+chapter2-theory.tex:177 [textit] volatility clustering
+chapter2-theory.tex:177 [textit] Long Short-Term Memory
+chapter2-theory.tex:177 [textit] BiLSTM
+chapter2-theory.tex:177 [textit] Attention Mechanism
+chapter2-theory.tex:180 [textit] candlestick charts
+chapter2-theory.tex:185 [textit] Multimodal Deep Learning
+chapter2-theory.tex:187 [textit] Triple-Barrier Method
+chapter2-theory.tex:187 [textit] Walk-Forward Optimization
+chapter2-theory.tex:197 [textit] Predicting Stock Price Movement as an Image Classification Problem
+chapter2-theory.tex:198 [textit] Investigating Market Strength Prediction with CNNs on Candlestick Chart Images
+chapter2-theory.tex:199 [textit] Computer Vision for Cryptocurrency Trading: Chart Analysis, Sentiment, and Anomaly Detection
+chapter2-theory.tex:200 [textit] Exploring Diffusion Models for Generative Forecasting of Financial Charts
+chapter2-theory.tex:201 [textit] Financial time series forecasting with deep learning: A systematic literature review
+chapter3-Vision_model.tex:9 [textit] Event-Driven Backtester
+chapter3-Vision_model.tex:16 [textit] Margin
+chapter3-Vision_model.tex:16 [textit] Free Margin
+chapter3-Vision_model.tex:27 [textit] Cross-Asset Transfer Learning
+chapter3-Vision_model.tex:27 [textit] Bank for International Settlements
+chapter3-Vision_model.tex:27 [ang] \textit{Bank for International Settlements}
+chapter3-Vision_model.tex:29 [textit] The Majors
+chapter3-Vision_model.tex:30 [textit] Top Minor Crosses
+chapter3-Vision_model.tex:44 [textit] Major
+chapter3-Vision_model.tex:45 [textit] Major
+chapter3-Vision_model.tex:46 [textit] Major
+chapter3-Vision_model.tex:47 [textit] Major
+chapter3-Vision_model.tex:48 [textit] Major
+chapter3-Vision_model.tex:49 [textit] Major
+chapter3-Vision_model.tex:50 [textit] Major
+chapter3-Vision_model.tex:51 [textit] Cross
+chapter3-Vision_model.tex:52 [textit] Cross
+chapter3-Vision_model.tex:53 [textit] Cross
+chapter3-Vision_model.tex:63 [textit] yfinance
+chapter3-Vision_model.tex:63 [textit] NaN
+chapter3-Vision_model.tex:65 [textit] cold-start
+chapter3-Vision_model.tex:65 [textit] stride
+chapter3-Vision_model.tex:65 [textit] Out-Of-Sample
+chapter3-Vision_model.tex:69 [textit] Sliding Window
+chapter3-Vision_model.tex:72 [textit] headless
+chapter3-Vision_model.tex:72 [textit] mplfinance
+chapter3-Vision_model.tex:72 [textit] axisoff = True
+chapter3-Vision_model.tex:72 [ang] \textit{headless}
+chapter3-Vision_model.tex:84 [textit] torchvision
+chapter3-Vision_model.tex:96 [textit] Data Augmentation
+chapter3-Vision_model.tex:96 [textit] Horizontal Flip
+chapter3-Vision_model.tex:96 [textit] Rotation
+chapter3-Vision_model.tex:96 [textit] Random Crop
+chapter3-Vision_model.tex:121 [textit] Triple-Barrier Method
+chapter3-Vision_model.tex:124 [textit] timeout
+chapter3-Vision_model.tex:150 [textit] eliminacja błędu cold-start
+chapter3-Vision_model.tex:163 [textit] mplfinance
+chapter3-Vision_model.tex:165 [textit] axisoff
+chapter4-lstm.tex:7 [textit] Bidirectional LSTM
+chapter4-lstm.tex:7 [ang] \textit{Bidirectional LSTM}
+chapter4-lstm.tex:13 [textit] Additive Attention Mechanism
+chapter5-hybrid.tex:7 [textit] Late Fusion
+chapter5-hybrid.tex:16 [textit] Gradient Drowning
+chapter5-hybrid.tex:51 [textit] Wagi zamrożone po Fazie 1
+chapter5-hybrid.tex:73 [textit] Wagi zamrożone po Fazie 1
+chapter5-hybrid.tex:80 [textit] Wagi zamrożone po Fazie 1
+chapter5-hybrid.tex:123 [textit] end-to-end
+chapter5-hybrid.tex:128 [textit] Early Stopping
+chapter5-hybrid.tex:133 [textit] Freezing Backbones
+chapter6-Summary.tex:3 [textit] data snooping bias
+chapter6-Summary.tex:3 [textit] Walk-Forward Optimization
+chapter6-Summary.tex:3 [textit] Out-Of-Sample
+chapter6-Summary.tex:9 [textit] Expanding Window
+chapter6-Summary.tex:61 [textit] Expanding Window
+introduction.tex:10 [textit] Attention Mechanism
+introduction.tex:16 [textit] Transfer Learning
+introduction.tex:18 [textit] Event-Driven
+introduction.tex:18 [textit] lookahead bias
+introduction.tex:18 [textit] Free Margin
+summary.tex:14 [textit] Additive Attention
+summary.tex:14 [textit] Layer Normalization
+summary.tex:15 [textit] Gradient Drowning
+summary.tex:15 [textit] Asynchronous Overfitting
+summary.tex:17 [textit] Free Margin Limit
+summary.tex:22 [textit] Out-Of-Sample
+summary.tex:33 [textit] Spatial Self-Attention

@@ -4,7 +4,7 @@ Sercem projektowanego systemu jest architektura fuzji multimodalnej, integrując
 
 \section{Architektura Fuzji Późnej (Late Fusion)}
 
-W pracy zastosowano paradygmat fuzji późnej (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. W odróżnieniu od wczesnej fuzji (polegającej na próbie kodowania cech w surowych kanałach obrazu), fuzja późna pozwala wyspecjalizowanym modułom bazowym (CustomCandlestickCNN oraz LSTMBaseline) na niezależną ekstrakcję optymalnych cech reprezentatywnych dla swojej domeny. Dopiero wysokopoziomowe wektory reprezentacji są łączone i przekazywane do wspólnej głowy klasyfikatora decyzyjnego.
+W pracy zastosowano paradygmat fuzji późnej (\textit{Late Fusion})~\cite{baltrusaitis2018multimodal}. W odróżnieniu od wczesnej fuzji (polegającej na próbie kodowania cech w surowych kanałach obrazu), fuzja późna pozwala wyspecjalizowanym modułom bazowym (CustomCandlestickCNN oraz LSTMBaseline) na niezależną ekstrakcję optymalnych cech reprezentatywnych dla swojej domeny. Dopiero wysokopoziomowe wektory reprezentacji są łączone i przekazywane do wspólnej głowicy decyzyjnej.
 
 \section{Zjawisko utonięcia gradientu (Gradient Drowning) i CNN Bottleneck}
 
@@ -23,81 +23,93 @@ Warstwa ta skompresowała reprezentację wizualną do rozmiaru 256, dzięki czem
 \begin{equation}
     x_{\text{fused}} = [x_{\text{cnn\_bottleneck}} \,;\, x_{\text{lstm}}] \in \mathbb{R}^{512}
 \end{equation}
-Głowa fuzji składa się z warstwy gęstej (512 neuronów na 256), normalizacji partii, aktywacji ReLU, warstwy Dropout ($p=0{,}4$) oraz wyjściowej warstwy liniowej generującej prawdopodobieństwa a posteriori.
+Głowica fuzji składa się z warstwy gęstej (512 neuronów na 256), normalizacji wsadowej, aktywacji ReLU, warstwy Dropout ($p=0{,}4$) oraz wyjściowej warstwy liniowej generującej prawdopodobieństwa a posteriori.
 
 Kompletną architekturę dwustrumieniowej fuzji multimodalnej wraz z wyodrębnieniem modułu kompresującego CNN Bottleneck przedstawiono na Rysunku~\ref{fig:hybrid_multimodal_architecture}.
 
 \begin{figure}[htbp]
 \centering
-\resizebox{0.95\textwidth}{!}{%
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
     >=Latex,
-    node distance=0.8cm and 0.8cm,
     font=\small,
-    inp/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners, align=center, inner sep=5pt},
-    frozen/.style={draw=gray!70!black, fill=gray!12, thick, rounded corners, align=center, inner sep=5pt},
-    trainable/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners, align=center, inner sep=5pt},
-    fuse/.style={draw=purple!80!black, fill=purple!10, thick, rounded corners, align=center, inner sep=5pt}
+    inp/.style={draw=blue!80!black, fill=blue!5, thick, rounded corners=3pt, align=center, inner sep=5pt, text width=5.5cm},
+    frozen/.style={draw=gray!70!black, fill=gray!12, thick, rounded corners=3pt, align=center, inner sep=5pt, text width=5.5cm},
+    trainable/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners=3pt, align=center, inner sep=5pt, text width=5.5cm},
+    fuse/.style={draw=purple!80!black, fill=purple!10, thick, rounded corners=3pt, align=center, inner sep=6pt, text width=11.9cm},
+    head/.style={draw=teal!85!black, fill=teal!8, thick, rounded corners=3pt, align=center, inner sep=6pt, text width=11.9cm}
 ]
-    % Inputs
-    \node[inp] (img_in) {\textbf{Wykres Świecowy (2D)}\\Obraz RGB: $3 \times 224 \times 224$};
-    \node[inp, right=2.8cm of img_in] (tab_in) {\textbf{Szereg Czasowy (1D)}\\Tensor cech: $20 \times 11$};
+    % --- Column 1: Vision Stream (Left) ---
+    \node[inp] (img_in) at (0, 0) {
+        \textbf{Wejście Wizyjne (2D)}\\
+        \footnotesize Obraz świecowy RGB: $3 \times 224 \times 224$
+    };
 
-    % Frozen Backbones (Phase 1)
-    \node[frozen, below=1.0cm of img_in, text width=4.8cm] (cnn_bb) {
+    \node[frozen, below=0.6cm of img_in] (cnn_bb) {
         \textbf{CustomCandlestickCNN}\\
-        \footnotesize
-        4 bloki splotowe (Conv2d, BN, ReLU, MaxPool)\\
-        \textbf{Wagi zamrożone w Fazie 2}\\
-        Wyjście spłaszczone: \textbf{25\,088 cech}
+        \footnotesize 4 bloki splotowe (Conv2d, BN, MaxPool)\\
+        \textit{Wagi zamrożone po Fazie 1}\\
+        Wyjście cech: \textbf{25\,088} ($128 \times 14 \times 14$)
     };
 
-    \node[frozen, below=1.0cm of tab_in, text width=4.8cm] (lstm_bb) {
-        \textbf{LSTMBaseline}\\
-        \footnotesize
-        3x BiLSTM + Additive Attention + LayerNorm\\
-        \textbf{Wagi zamrożone w Fazie 2}\\
-        Wektor kontekstu: \textbf{256 cech}
-    };
-
-    % CNN Bottleneck (Trainable)
-    \node[trainable, below=1.0cm of cnn_bb, text width=4.8cm] (bottleneck) {
+    \node[trainable, below=0.6cm of cnn_bb] (bottleneck) {
         \textbf{CNN Bottleneck (Uczony)}\\
-        \footnotesize
-        Linear ($25\,088 \rightarrow 256$)\\
-        ReLU + BatchNorm1d(256)\\
-        \textbf{Wektor skompresowany: 256 cech}
+        \footnotesize Linear ($25\,088 \rightarrow 256$) + ReLU + BatchNorm1d\\
+        \textbf{Wektor wizyjny: $x_{\text{cnn}} \in \mathbb{R}^{256}$}
     };
 
-    % Connections from inputs to backbones
     \draw[->, thick] (img_in) -- (cnn_bb);
-    \draw[->, thick] (tab_in) -- (lstm_bb);
     \draw[->, thick] (cnn_bb) -- (bottleneck);
 
-    % Concatenation Node
-    \node[fuse, below right=1.2cm and -0.8cm of bottleneck, text width=8.5cm] (concat) {
-        \textbf{Konkatenacja Wektorów Cech (Late Fusion)}\\
-        $x_{\text{fused}} = [x_{\text{cnn\_bottleneck}} \,;\, x_{\text{lstm}}] \in \mathbb{R}^{256 + 256} = \mathbb{R}^{512}$
+    % --- Column 2: Sequential Stream (Right) ---
+    \node[inp] (tab_in) at (6.4, 0) {
+        \textbf{Wejście Numeryczne (1D)}\\
+        \footnotesize Tensor szeregu czasowego: $20 \times 11$
     };
 
-    \draw[->, thick] (bottleneck) |- (concat);
-    \draw[->, thick] (lstm_bb) |- (concat);
+    \node[frozen, below=0.6cm of tab_in] (lstm_bb) {
+        \textbf{LSTMBaseline (3x BiLSTM)}\\
+        \footnotesize Dwukierunkowa rekurencja w czasie\\
+        \textit{Wagi zamrożone po Fazie 1}\\
+        Stany ukryte: $20 \times 256$ ($128 \times 2$)
+    };
 
-    % Classification Head (Trainable)
-    \node[trainable, below=0.9cm of concat, text width=8.5cm] (fhead) {
+    \node[frozen, below=0.6cm of lstm_bb] (lstm_ctx) {
+        \textbf{Mechanizm Uwagi i LayerNorm}\\
+        \footnotesize Additive Attention + LayerNorm(256)\\
+        \textit{Wagi zamrożone po Fazie 1}\\
+        \textbf{Wektor kontekstu: $x_{\text{lstm}} \in \mathbb{R}^{256}$}
+    };
+
+    \draw[->, thick] (tab_in) -- (lstm_bb);
+    \draw[->, thick] (lstm_bb) -- (lstm_ctx);
+
+    % --- Symmetrical Fusion Junction ---
+    \path (bottleneck.south) -- (lstm_ctx.south) coordinate[midway] (streams_mid);
+
+    \node[fuse, below=0.8cm of streams_mid] (concat) {
+        \textbf{Konkatenacja Wektorów Cech (Fuzja Późna / Late Fusion)}\\
+        $x_{\text{fused}} = [x_{\text{cnn}} \,;\, x_{\text{lstm}}] \in \mathbb{R}^{256 + 256} = \mathbb{R}^{512}$
+    };
+
+    % Straight vertical parallel arrows dropping directly from both streams into concat!
+    \draw[->, thick] (bottleneck.south) -- (bottleneck.south |- concat.north);
+    \draw[->, thick] (lstm_ctx.south) -- (lstm_ctx.south |- concat.north);
+
+    % --- Fusion Classification Head (Placed safely BELOW concat) ---
+    \node[head, below=0.6cm of concat] (fhead) {
         \textbf{Głowica Decyzyjna Fuzji (Uczona w Fazie 2)}\\
         \footnotesize
         Linear ($512 \rightarrow 256$) $\rightarrow$ BatchNorm1d(256) $\rightarrow$ ReLU $\rightarrow$ Dropout ($p=0{,}4$)\\
         Linear ($256 \rightarrow 2$) $\rightarrow$ Softmax $\rightarrow$ $[P(\text{No-Buy}), \; P(\text{Buy})]$
     };
-
     \draw[->, thick] (concat) -- (fhead);
 
-    % Legend
-    \node[draw=gray!40, fill=white, rounded corners, font=\scriptsize, align=left, below=0.6cm of fhead] (leg) {
-        \textbf{Legenda:} \quad 
-        \tikz[baseline=-0.5ex]\node[frozen, scale=0.7]{Zamrożony szkielet (Faza 1)}; \quad
-        \tikz[baseline=-0.5ex]\node[trainable, scale=0.7]{Warstwy uczone w Fazie 2};
+    % --- Clean Legend (Placed safely BELOW fhead) ---
+    \node[draw=gray!40, fill=white, rounded corners=3pt, font=\scriptsize, align=center, inner sep=5pt, below=0.6cm of fhead] (legend) {
+        \textbf{Legenda:} \qquad
+        \tikz[baseline=-0.5ex]\node[draw=gray!70!black, fill=gray!15, rounded corners=2pt, inner sep=3pt, font=\scriptsize]{Zamrożone szkielety bazowe (Faza 1)}; \qquad
+        \tikz[baseline=-0.5ex]\node[draw=teal!80!black, fill=teal!15, rounded corners=2pt, inner sep=3pt, font=\scriptsize]{Warstwy uczone w procesie fuzji (Faza 2)};
     };
 
 \end{tikzpicture}%
@@ -118,14 +130,14 @@ Równoczesny trening prowadził do sytuacji, w której mechanizm wczesnego zatrz
 Rozwiązaniem tego problemu było wdrożenie procedury \textbf{Treningu Dwufazowego (Two-Step Training)}:
 \begin{enumerate}
     \item \textbf{Faza 1 (Niezależne uczenie modułów bazowych):} Sieć CustomCandlestickCNN oraz sieć LSTMBaseline były optymalizowane osobno na zadaniu klasyfikacji rynkowej, z indywidualnie dobranymi hiperparametrami i współczynnikami uczenia, aż do osiągnięcia minimum błędu walidacyjnego.
-    \item \textbf{Faza 2 (Zamrożenie wag i fuzja multimodalna):} Wyuczone wagi modułów bazowych zostały zamrożone (\textit{Freezing Backbones}), wyłączając obliczanie dla nich gradientów. W drugiej fazie trenowano wyłącznie moduł CNN Bottleneck oraz wspólną głowę decyzyjną. Pozwoliło to modelowi skupić się wyłącznie na odkrywaniu zależności synergicznych pomiędzy wyekstrahowanymi uprzednio cechami obrazu i szeregów czasowych.
+    \item \textbf{Faza 2 (Zamrożenie wag i fuzja multimodalna):} Wyuczone wagi modułów bazowych zostały zamrożone (\textit{Freezing Backbones}), wyłączając obliczanie dla nich gradientów. W drugiej fazie trenowano wyłącznie moduł CNN Bottleneck oraz wspólną głowicę decyzyjną. Pozwoliło to modelowi skupić się wyłącznie na odkrywaniu zależności synergicznych pomiędzy wyekstrahowanymi uprzednio cechami obrazu i szeregów czasowych.
 \end{enumerate}
 
 \section{Funkcja straty: Focal Loss ważona stopą zwrotu}
 
 Ze względu na naturalną asymetrię rynkową (gdzie silne wybicia cenowe występują rzadziej niż okresy konsolidacji), klasyczna funkcja straty Cross-Entropy faworyzuje pasywność modelu. W pracy zastosowano funkcję \textbf{Focal Loss}~\cite{lin2017focalloss} z dynamicznym ważeniem wartością bezwzględną zwrotu z transakcji:
 \begin{equation}
-    FL(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t) \times \left(1 + 3 \cdot \min\left(\left|\frac{\Delta P}{100}\right|, 1\right)\right)
+    \text{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t) \times \left(1 + 3 \cdot \min\left(\left|\frac{\Delta P}{100}\right|, 1\right)\right)
 \end{equation}
 gdzie parametr skupienia $\gamma=2{,}0$ obniża wagę łatwych do sklasyfikowania próbek szumowych, zmuszając sieć do koncentracji na trudnych i wysoce zyskownych momentach zwrotnych na rynku.
 
@@ -141,7 +153,7 @@ Szczegółowe zestawienie hiperparametrów treningowych, konfiguracji optymaliza
 \textbf{Hiperparametr / Cecha Treningu} & \textbf{CustomCandlestickCNN} & \textbf{LSTMBaseline} & \textbf{Hybrid\_CNN\_LSTM} \\
 \midrule
 Modalność Wejściowa & Obraz RGB ($3 \times 224 \times 224$) & Tensor ($20 \times 11$) & Obraz RGB + Tensor cech \\
-Optymalizator & Adam & Adam & Adam \\
+Optymalizator & Adam~\cite{kingma2014adam} & Adam~\cite{kingma2014adam} & Adam~\cite{kingma2014adam} \\
 Współczynnik Uczenia (Learning Rate) & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ & $5 \times 10^{-4}$ (Faza 2) \\
 Rozmiar Partii (Batch Size) & 32 & 32 & 32 \\
 Współczynnik Dropout & $0{,}3$ & $0{,}4$ & $0{,}4$ \\
