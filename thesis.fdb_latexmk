@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex thesis"] 1794418652.0699 "thesis.aux" "thesis.bbl" "thesis" 1794418758.4635 0
+["bibtex thesis"] 1797281460.43814 "thesis.aux" "thesis.bbl" "thesis" 1797281707.45258 0
   "./bibliography.bib" 1793826922 7806 826c5ae36d7340f2cea4cc9357eb15d0 ""
   "E:/Apps/Latex/MikTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "thesis.aux" 1794418757 19763 696f01bf189d602aae24a6f1827cd1eb "pdflatex"
+  "thesis.aux" 1797281706 19801 4898e82c6fa4a9148b22675943a501fd "pdflatex"
   (generated)
   "thesis.bbl"
   "thesis.blg"
   (rewritten before read)
-["pdflatex"] 1794418756.00343 "e:/Studia/Master_Thesis/thesis.tex" "thesis.pdf" "thesis" 1794418758.46403 0
+["pdflatex"] 1797281704.92963 "e:/Studia/Master_Thesis/thesis.tex" "thesis.pdf" "thesis" 1797281707.45313 0
   "C:/Users/hordy/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1793469078 127065 b7a934a19b3774f601e6e566ce19dad0 ""
   "C:/Users/hordy/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk" 1779653091 24152 192ee9a885587017404b8a8e51873980 ""
   "C:/Users/hordy/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1779652996 13321943 1902e52431fa7b876a5dc2f0f3372542 ""
@@ -251,24 +251,24 @@
   "E:/Apps/Latex/MikTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
   "Pisanie/First_page.pdf" 1792790420 218943 b1e70c79aa18d92cce57831e0a16dd24 ""
   "abstract.tex" 1794397906 4257 052d982c7638d3d90e74506dd3fda95b ""
-  "chapter2-theory.tex" 1793912984 22607 38563953814a3f446e1f10bde4482bf1 ""
-  "chapter3-Vision_model.tex" 1794418754 26818 a2a8a2dceb1ce50a97b846f477c2467f ""
+  "chapter2-theory.tex" 1797023354 22640 48df3822096a21f8ad308bf4a90cb121 ""
+  "chapter3-Vision_model.tex" 1797023354 26829 a38459382fe649b1ff9c2a3c837ae280 ""
   "chapter4-lstm.tex" 1793828226 9936 44026870aee22c77b8079277ecffe526 ""
-  "chapter5-hybrid.tex" 1793912984 12381 96cf856895da90d19be2c97729ecfed6 ""
-  "chapter6-Summary.tex" 1794072403 14499 0ea20fbaf466a405f64b1767c4f586e7 ""
+  "chapter5-hybrid.tex" 1797023354 12392 ae8458acaa8f8818490fdf78d092033a ""
+  "chapter6-Summary.tex" 1797281702 14507 9f1be7098a03d73063d2f43d4f918175 ""
   "dyplom.cls" 1793473143 8440 8ee9b52ffac594013d9a23562a6629f2 ""
   "e:/Studia/Master_Thesis/thesis.tex" 1794418649 2129 a1c21c3f9de17b379f04bc80cec26b17 ""
   "img/EURUSD_1d_w20_01460.png" 1787255728 20420 057041bcff81f671a21a17338fd47320 ""
   "img/wfo_transfer_eurusd_comparison.png" 1792434373 260420 2f906477566af0d5425edd754e15aa0d ""
   "introduction.tex" 1794397901 5231 8338c622f49705058009a3f8e957091a ""
   "summary.tex" 1793905067 7467 1ae048e1096557a85356df7a495431de ""
-  "thesis.aux" 1794418757 19763 696f01bf189d602aae24a6f1827cd1eb "pdflatex"
-  "thesis.bbl" 1794418652 5452 67499fac2297558827e45bcbe01a0fb5 "bibtex thesis"
-  "thesis.lof" 1794418757 1638 c3758059d05506edc0009d2fe5e7e0a0 "pdflatex"
-  "thesis.lot" 1794418757 1366 2a6f4bffd5578dd0c05b285bca840e28 "pdflatex"
-  "thesis.out" 1794418757 17834 169b9c35cf8d2f6a353271a00ae7dd10 "pdflatex"
+  "thesis.aux" 1797281706 19801 4898e82c6fa4a9148b22675943a501fd "pdflatex"
+  "thesis.bbl" 1797281460 5452 67499fac2297558827e45bcbe01a0fb5 "bibtex thesis"
+  "thesis.lof" 1797281706 1638 c34dcd31c0e43943146f2ffd3bab22e9 "pdflatex"
+  "thesis.lot" 1797281706 1366 cbfd0be1ca03d6a04e94886bd067f05d "pdflatex"
+  "thesis.out" 1797281706 17834 169b9c35cf8d2f6a353271a00ae7dd10 "pdflatex"
   "thesis.tex" 1794418649 2129 a1c21c3f9de17b379f04bc80cec26b17 ""
-  "thesis.toc" 1794418757 7300 95733438cecefeaf8677f8075f4e3035 "pdflatex"
+  "thesis.toc" 1797281706 7300 1d043e99a8a7fe8c690104416c5ca570 "pdflatex"
   (generated)
   "thesis.aux"
   "thesis.lof"

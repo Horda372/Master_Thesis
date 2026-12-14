@@ -98,7 +98,7 @@ Analiza dynamiki transakcyjnej w~poszczególnych fazach WFO ujawnia istotne ró�
 
 \section{Badanie ablacyjne (Ablation Study) i~weryfikacja hipotezy}
 
-W~celu precyzyjnego zweryfikowania hipotezy badawczej o~synergii cech multimodalnych, przeprowadzono formalne \textbf{badanie ablacyjne (Ablation Study)}. Porównano zachowanie trzech wariantów architektonicznych poddanych identycznym warunkom rynkowym:
+W~celu precyzyjnego zweryfikowania hipotezy badawczej o~synergii cech multimodalnych, przeprowadzono \textbf{badanie ablacyjne (Ablation Study)}. Porównano zachowanie trzech wariantów architektonicznych poddanych identycznym warunkom rynkowym:
 \begin{enumerate}
     \item \textbf{Grupa kontrolna 1 (model sekwencyjny: LSTMBaseline):} Podejście klasyczne oparte wyłącznie na 11-wymiarowych wektorach liczbowych.
     \item \textbf{Grupa kontrolna 2 (model wizyjny: CandlestickCNN):} Podejście oparte wyłącznie na analizie obrazów wykresów świecowych.
@@ -135,7 +135,8 @@ Zbiorcze zestawienie wyników badania ablacyjnego dla 4-letniego okresu testoweg
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{img/wfo_transfer_eurusd_comparison.png}
-\caption[Krzywe kapitału modeli w~badaniu Walk-Forward na EUR/USD (Out-of-Sample 2022--2026)]{Krzywe kapitału modeli w~badaniu Walk-Forward na EUR/USD (Out-of-Sample 2022--2026). Wykres wygenerowany bezpośrednio ze środowiska symulacyjnego; w~legendzie wartości zaokrąglono do jednego miejsca po przecinku.}
+\caption[Krzywe kapitału modeli w~badaniu Walk-Forward na EUR/USD (Out-of-Sample 2022--2026)]{Krzywe kapitału modeli w~badaniu Walk-Forward na EUR/USD (Out-of-Sample 2022--2026).
+\newline Wykres wygenerowany ze środowiska symulacyjnego. Krzywe kończą się z ostatnią wykonaną transajcją przez każdy z modeli. }
 \label{fig:wfo_eurusd_curve}
 \end{figure}
 
