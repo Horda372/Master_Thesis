@@ -3,28 +3,35 @@
 
 \chapter*{Wprowadzenie}
 
-Prognozowanie zachowań rynków finansowych to jedno z najbardziej wymagających zagadnień współczesnej informatyki stosowanej i analizy danych. Dynamiczny przepływ informacji, zjawisko mikrosekundowych transakcji algorytmicznych oraz wpływ nagłych komunikatów makroekonomicznych sprawiają, że rynki cechują się skrajną niestacjonarnością oraz wysokim poziomem szumu stochastycznego. W tych warunkach tradycyjne modele ekonometryczne oraz klasyczne sieci neuronowe zorientowane wyłącznie na jednowymiarowe szeregi czasowe wykazują tendencję do nadmiernego dopasowywania się do szumu losowego (ang. \textit{overfitting}), tracąc zdolność generalizacji w zmieniających się reżimach rynkowych.
+Prognozowanie zachowań rynków finansowych to jedno z~najbardziej wymagających zagadnień współczesnej informatyki stosowanej i~analizy danych. Dynamiczny przepływ informacji, zjawisko mikrosekundowych transakcji algorytmicznych oraz wpływ nagłych komunikatów makroekonomicznych sprawiają, że rynki cechują się skrajną niestacjonarnością oraz wysokim poziomem szumu. W~tych warunkach tradycyjne modele ekonometryczne oraz klasyczne sieci neuronowe przetwarzające wyłącznie jednowymiarowe szeregi czasowe wykazują tendencję do nadmiernego dopasowywania się do szumu losowego (ang. \textit{overfitting}), tracąc zdolność generalizacji w~zmieniających się reżimach rynkowych.
 
-Praktyka profesjonalnego handlu rynkowego wskazuje jednak na istotną rolę analizy technicznej i geometrycznej. Inwestorzy instytucjonalni oraz traderzy manualni operują na wykresach świecowych, oceniając wzrokowo formacje cenowe, relacje wsparć i oporów oraz dynamikę świec w szerszym kontekście historycznym. Wzrok ludzki potrafi w naturalny sposób odfiltrować chwilowe, drobne fluktuacje i zidentyfikować całościowe układy popytowo-podażowe. 
+Praktyka handlu rynkowego wskazuje na istotną rolę analizy geometrycznej. Inwestorzy operują na wykresach świecowych, oceniając wzrokowo formacje cenowe, relacje wsparć i~oporów oraz dynamikę trendu w~szerszym kontekście historycznym. Wzrok ludzki potrafi w~naturalny sposób odfiltrować szum i~zidentyfikować całościowe układy popytowo-podażowe. 
 
-W niniejszej pracy magisterskiej zaadaptowano to podejście, przekształcając klasyczny problem analizy numerycznej w zadanie widzenia komputerowego (ang. \textit{Computer Vision}) oraz fuzji multimodalnej. W pracy zaproponowano autorską architekturę konwolucyjną \textbf{CustomCandlestickCNN}, zoptymalizowaną pod kątem ekstrakcji cech z geometrycznych wykresów świecowych, a następnie zintegrowano ją z dwukierunkową pamięcią rekurencyjną \textbf{BiLSTM} wyposażoną w mechanizm uwagi (\textit{Attention Mechanism}).
+W~pracy zaadaptowano to podejście, przekształcając analizę numeryczną w~zadanie widzenia komputerowego (ang. \textit{Computer Vision}) oraz fuzji multimodalnej. Zaprojektowano autorską architekturę konwolucyjną \textbf{CandlestickCNN}, zoptymalizowaną pod kątem ekstrakcji cech z~wykresów świecowych, a~następnie zintegrowano ją z~dwukierunkową pamięcią rekurencyjną \textbf{BiLSTM} wyposażoną w~mechanizm uwagi (\textit{Attention Mechanism}).
 
-Głównym celem badawczym pracy jest weryfikacja hipotezy o synergii cech multimodalnych: wykazanie, że model łączący wzrokowe rozpoznawanie formacji geometrycznych z analityczną pamięcią sekwencyjną osiąga istotnie wyższą skuteczność inwestycyjną i odporność na wstrząsy rynkowe niż izolowane modele bazowe w ramach przeprowadzonego badania ablacyjnego. 
+\section*{Cel i~zakres pracy}
 
-W celu zapewnienia rygoru metodologicznego badania:
-\begin{enumerate}
-    \item Zastosowano podejście uczenia transferowego (\textit{Transfer Learning}): sieci uczyły się reprezentacji rynkowej na reprezentatywnym koszyku 10 najpłynniejszych par walutowych świata (\textbf{G10 Currency Universe})~\cite{bis2022survey}, obejmującym ponad 25 tysięcy próbek dziennych z lat 2016--2026.
-    \item Ostateczną ewaluację rynkową przeprowadzono ściśle na benchmarkowej, najbardziej płynnej parze walutowej świata: \textbf{EUR/USD}, w oparciu o procedurę kroczącej walidacji krzyżowej \textbf{Walk-Forward Optimization (WFO)}~\cite{pardo2008wfo, lopezdeprado2018}.
-    \item Opracowano autorski silnik symulacji giełdowej typu \textit{Event-Driven}, w pełni eliminujący błąd zaglądania w przyszłość (\textit{lookahead bias})~\cite{lopezdeprado2018} oraz uwzględniający realne tarcie rynkowe: spready Bid-Ask, ujemne punkty swapowe za przetrzymanie pozycji przez noc, prowizje ECN oraz wymóg utrzymania wolnych środków (\textit{Free Margin}).
+Głównym celem badawczym pracy jest weryfikacja hipotezy o~synergii cech multimodalnych: wykazanie, że model łączący wzrokowe rozpoznawanie formacji geometrycznych z~analityczną pamięcią sekwencyjną osiąga wyraźnie wyższą stopę zwrotu oraz korzystniejszy profil ryzyka inwestycyjnego niż izolowane modele bazowe w~badaniu ablacyjnym.
+
+Zakres pracy obejmuje:
+\begin{enumerate}[itemsep=1pt, parsep=0pt, topsep=2pt]
+    \item \textbf{Projekt i~implementację autorskiej architektury CandlestickCNN:} Opracowanie kompaktowej sieci splotowej dostosowanej do geometrii wykresów giełdowych (zastępującej nadmiernie złożone sieci ogólnego przeznaczenia, np. ResNet-18) wraz z~generatorem wielopanelowych obrazów ($224 \times 224$ px) pozbawionych osi i~napisów.
+    \newpage
+    \item \textbf{Zaprojektowanie modułu kompresji CNN Bottleneck:} Zdiagnozowanie zjawiska głodzenia gradientu (\textit{gradient starvation}) oraz dominacji modalności wizyjnej, a~następnie opracowanie warstwy redukującej 25\,088 cech splotowych do 256, co zapewniło symetrię informacyjną fuzji z~BiLSTM.
+    \item \textbf{Opracowanie metodyki Treningu Dwufazowego (\textit{Two-Step Training}):} Wyeliminowanie dysproporcji tempa zbieżności obu gałęzi poprzez procedurę wstępnego uczenia modeli bazowych i~zamrożenia ich wag przed wspólną optymalizacją warstw fuzji późnej.
+    \item \textbf{Przygotowanie 10-letniego korpusu danych G10 i~inżynierię cech:} Pozyskanie i~oczyszczenie notowań dziennych (OHLCV) dla 10 par walutowych (\textbf{G10 Currency Universe})~\cite{bis2022survey} z~lat 2016--2026 (ponad 25 tys. próbek) oraz ich transformację do tensorów ($20 \times 11$) ze standaryzacją Z-Score i~zmiennością ATR.
+    \item \textbf{Budowę realistycznego potoku weryfikacji rynkowej i~silnika transakcyjnego ECN:} Eliminację błędu zaglądania w~przyszłość (\textit{lookahead bias}) w~ramach etykietowania Triple-Barrier ATR z~konserwatywnym rozstrzyganiem niejednoznaczności, budowę zdarzeniowego silnika transakcyjnego symulującego warunki brokera ECN (spread, swap, prowizje, kontrola depozytu) oraz kroczącą walidację \textbf{Walk-Forward Optimization (WFO)}~\cite{pardo2008wfo, lopezdeprado2018} Out-of-Sample dla pary EUR/USD.
 \end{enumerate}
 
-Układ pracy przedstawia się następująco:
-\begin{itemize}
-    \item \textbf{Rozdział 1} omawia teoretyczne podstawy mikrostruktury rynku walutowego Forex, analizy technicznej, sieci konwolucyjnych i rekurencyjnych oraz fuzji multimodalnej.
-    \item \textbf{Rozdział 2} stanowi przegląd literatury naukowej i dotychczasowych badań z pogranicza widzenia komputerowego w finansach.
-    \item \textbf{Rozdział 3} prezentuje metodologię, inżynierię danych, konstrukcję wielopanelowych obrazów i tensorów oraz architekturę modelu wizyjnego CNN.
-    \item \textbf{Rozdział 4} szczegółowo opisuje architekturę modelu numerycznego BiLSTM z mechanizmem uwagi.
-    \item \textbf{Rozdział 5} przedstawia architekturę modelu hybrydowego, analizę zjawiska utonięcia gradientu, mechanizm kompresji Bottleneck oraz procedurę treningu dwufazowego.
-    \item \textbf{Rozdział 6} zawiera opis procedury Walk-Forward Optimization, analizę wyników badań eksperymentalnych dla pary EUR/USD oraz formalne badanie ablacyjne (\textit{Ablation Study}).
-    \item Pracę zamyka \textbf{Podsumowanie}, syntetyzujące zrealizowane zadania oraz wskazujące kierunki dalszego rozwoju systemów multimodalnych.
+\section*{Układ pracy}
+
+Układ pracy obejmuje dwie zasadnicze części: Część I~(teoretyczną) oraz Część II (badawczą):
+\begin{itemize}[itemsep=1pt, parsep=0pt, topsep=2pt]
+    \item \textbf{Rozdział 1} omawia teoretyczne podstawy mikrostruktury rynku Forex, analizy technicznej, sieci splotowych, rekurencyjnych oraz fuzji multimodalnej.
+    \item \textbf{Rozdział 2} zawiera przegląd literatury naukowej z~zakresu widzenia komputerowego i~sztucznej inteligencji w~finansach.
+    \item \textbf{Rozdział 3} prezentuje inżynierię danych, konstrukcję wielopanelowych obrazów i~tensorów oraz architekturę modelu wizyjnego CNN.
+    \item \textbf{Rozdział 4} szczegółowo opisuje architekturę modelu BiLSTM z~mechanizmem uwagi, normalizacją warstwową oraz parametryzacją.
+    \item \textbf{Rozdział 5} przedstawia model hybrydowy, zjawisko głodzenia gradientu (\textit{gradient starvation}), warstwę Bottleneck oraz trening dwufazowy.
+    \item \textbf{Rozdział 6} zawiera procedurę Walk-Forward Optimization, analizę wyników dla pary EUR/USD oraz formalne badanie ablacyjne.
+    \item \textbf{Podsumowanie} syntetyzuje osiągnięte rezultaty badawcze oraz wskazuje perspektywy dalszego rozwoju systemów multimodalnych.
 \end{itemize}

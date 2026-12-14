@@ -1,4 +1,4 @@
-﻿\NeedsTeXFormat{LaTeX2e} % dla pełnej jasności
+\NeedsTeXFormat{LaTeX2e} % dla pełnej jasności
 \ProvidesClass{dyplom} % jedyny niezbędny element klasy :-)
 %% Opcje
 % magister – strona tytułowa magisterska
@@ -226,21 +226,32 @@
 \addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
 \begingroup
 	\chapter*{\if@en Abstract \else Streszczenie \fi} % po polsku
+	\thispagestyle{empty}%
 	#1
-	% Abstract pojawił się na tej samej stronie co Streszczenie
-	\renewcommand{\cleardoublepage}{}
-	\renewcommand{\clearpage}{}
+	\clearpage
 	\chapter*{\if@en Streszczenie \else Abstract \fi} % ...i to samo po angielsku
+	\thispagestyle{empty}%
 	#2
 \endgroup
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 
 \clearpage
 \if@druk%
-\hbox{}
+\thispagestyle{empty}%
 \cleardoublepage
 \fi
-\pagenumbering{arabic}
+}
+
+\let\orig@tableofcontents\tableofcontents
+\renewcommand\tableofcontents{%
+  \begingroup
+  \pagestyle{empty}%
+  \addtocontents{toc}{\protect\thispagestyle{empty}}%
+  \orig@tableofcontents
+  \clearpage
+  \thispagestyle{empty}%
+  \cleardoublepage
+  \endgroup
 }
 
 % patch wyrównujący spis listingów do lewego marginesu 

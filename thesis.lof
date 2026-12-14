@@ -2,18 +2,18 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1.}{\ignorespaces Koncepcja etykietowania metodą potrójnej bariery (\textit {Triple-Barrier Method}) opartej na wskaźniku ATR z asymetrią zysku do ryzyka 2:1}}{7}{figure.1.1}%
+\contentsline {figure}{\numberline {1.1.}{\ignorespaces Koncepcja etykietowania metodą potrójnej bariery (\textit {Triple-Barrier Method}) opartej na zmienności ATR}}{11}{figure.1.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1.}{\ignorespaces Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary EUR/USD: panel świec z nałożonymi SMA-10 i SMA-20, panel wolumenu, panel oscylatora RSI-14 oraz panel oscylatora MACD}}{18}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2.}{\ignorespaces Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych}}{20}{figure.3.2}%
+\contentsline {figure}{\numberline {3.1.}{\ignorespaces Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary EUR/USD: panel świec z~nałożonymi SMA-10 i~SMA-20, panel wolumenu, panel oscylatora RSI-14 oraz panel oscylatora MACD}}{23}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2.}{\ignorespaces Schemat blokowy potoku inżynierii danych i~generowania reprezentacji wielomodalnych}}{24}{figure.3.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1.}{\ignorespaces Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi i normalizacją warstwową}}{23}{figure.4.1}%
+\contentsline {figure}{\numberline {4.1.}{\ignorespaces Architektura modelu LSTMBaseline z~3-warstwowym BiLSTM, mechanizmem uwagi i~normalizacją warstwową}}{28}{figure.4.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1.}{\ignorespaces Architektura dwustrumieniowej fuzji multimodalnej Hybrid\_CNN\_LSTM z warstwą kompresującą CNN Bottleneck i procedurą Treningu Dwufazowego}}{26}{figure.5.1}%
+\contentsline {figure}{\numberline {5.1.}{\ignorespaces Architektura dwustrumieniowej fuzji multimodalnej Hybrid\_CNN\_LSTM z~warstwą kompresującą CNN Bottleneck i~procedurą Treningu Dwufazowego}}{32}{figure.5.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1.}{\ignorespaces Harmonogram kroczącej walidacji Walk-Forward Optimization z oknem rozszerzającym się (\textit {Expanding Window}) na parze EUR/USD}}{30}{figure.6.1}%
-\contentsline {figure}{\numberline {6.2.}{\ignorespaces Krzywe kapitału modeli w badaniu Walk-Forward na EUR/USD (Out-Of-Sample 2022--2026)}}{31}{figure.6.2}%
+\contentsline {figure}{\numberline {6.1.}{\ignorespaces Harmonogram kroczącej walidacji Walk-Forward Optimization z~oknem rozszerzającym się (\textit {Expanding Window}) na parze EUR/USD}}{36}{figure.6.1}%
+\contentsline {figure}{\numberline {6.2.}{\ignorespaces Krzywe kapitału modeli w~badaniu Walk-Forward na EUR/USD (Out-of-Sample 2022--2026)}}{38}{figure.6.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

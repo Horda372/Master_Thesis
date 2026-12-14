@@ -1,28 +1,22 @@
-\chapter{Model Numeryczny (LSTM)}
+\chapter{Model numeryczny (LSTM)}
 
-Drugim kluczowym modułem bazowym w projektowanym systemie jest architektura odpowiedzialna za przetwarzanie wielowymiarowych szeregów czasowych. Celem tego modułu jest ekstrakcja dynamicznych relacji statystycznych, które uzupełniają cechy przestrzenne wyodrębniane przez moduł wizyjny.
+Drugim modułem bazowym w~projektowanym systemie jest sieć przetwarzająca wielowymiarowe szeregi czasowe. Odpowiada ona za ekstrakcję dynamicznych relacji statystycznych, które uzupełniają cechy przestrzenne wyodrębniane przez model wizyjny.
 
-\section{Architektura BiLSTM z Mechanizmem Uwagi (Attention Mechanism)}
+\section{Przetwarzanie sekwencyjne BiLSTM i~mechanizm uwagi}
 
-Do analizy 11-wymiarowych sekwencji numerycznych w oknach 20-dniowych zaprojektowano architekturę \textbf{LSTMBaseline}. W odróżnieniu od jednokierunkowych sieci rekurencyjnych zastosowano dwukierunkową sieć z pamięcią krótko- i długoterminową (\textbf{BiLSTM}, ang. \textit{Bidirectional LSTM})~\cite{schuster1997bilstm, hochreiter1997lstm} o 3 warstwach ukrytych i 128 jednostkach ukrytych w każdym kierunku:
+Do analizy 11-wymiarowych sekwencji numerycznych w~oknach 20-dniowych zaprojektowano architekturę \textbf{LSTMBaseline}. W~odróżnieniu od jednokierunkowych sieci rekurencyjnych zastosowano dwukierunkową sieć z~pamięcią krótko- i~długoterminową (\textbf{BiLSTM}, ang. \textit{Bidirectional LSTM})~\cite{schuster1997bilstm, hochreiter1997lstm} o~3 warstwach ukrytych i~128 jednostkach ukrytych w~każdym kierunku:
 \begin{equation}
     \overrightarrow{h_t} = \text{LSTM}(x_t, \overrightarrow{h_{t-1}}), \quad \overleftarrow{h_t} = \text{LSTM}(x_t, \overleftarrow{h_{t+1}}), \quad h_t = [\overrightarrow{h_t}; \overleftarrow{h_t}]
 \end{equation}
-Podejście dwukierunkowe pozwala sieci analizować zależności wewnątrz 20-dniowego okna zarówno z perspektywy narastającego trendu, jak i z perspektywy punktu docelowego w oknie.
+Podejście dwukierunkowe pozwala sieci analizować zależności wewnątrz 20-dniowego okna zarówno z~perspektywy narastającego trendu, jak i~z~perspektywy punktu docelowego w~oknie.
 
-Aby model nie traktował każdego dnia z jednakową wagą, architekturę rozbudowano o addytywny mechanizm uwagi (\textit{Additive Attention Mechanism})~\cite{bahdanau2014attention}:
+Aby model nie traktował każdego dnia z~jednakową wagą, architekturę rozbudowano o~addytywny mechanizm uwagi (\textit{Additive Attention Mechanism})~\cite{bahdanau2014attention}:
 \begin{equation}
     u_t = \tanh(W_a h_t + b_a), \quad \alpha_t = \frac{\exp(u_t^\top v_a)}{\sum_{k=1}^{T} \exp(u_k^\top v_a)}, \quad c = \sum_{t=1}^{T} \alpha_t h_t
 \end{equation}
-gdzie $\alpha_t$ to wagi uwagi przypisane poszczególnym dniom w oknie, a $c$ to wektor kontekstu. Mechanizm ten umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym i koncentrację na dniach charakteryzujących się nagłą zmianą wolumenu lub silnym impulsem zmienności.
+gdzie $W_a \in \mathbb{R}^{128 \times 256}$ oznacza macierz wag projekcji nieliniowej, $b_a \in \mathbb{R}^{128}$ wektor obciążeń, $v_a \in \mathbb{R}^{128}$ wektor wag punktacji uwagi, $T = 20$ określa liczbę kroków czasowych w~oknie obserwacji, $\alpha_t$ to wagi uwagi przypisane poszczególnym dniom, a~$c \in \mathbb{R}^{256}$ to zagregowany wektor kontekstu. Mechanizm ten umożliwia modelowi dynamiczne przypisywanie wag poszczególnym krokom czasowym i~koncentrację na dniach charakteryzujących się nagłą zmianą wolumenu lub silnym impulsem zmienności.
 
-Wektor kontekstu stabilizowany jest za pomocą normalizacji warstwowej (\textbf{Layer Normalization})~\cite{ba2016layernorm}:
-\begin{equation}
-    c_{\text{norm}} = \text{LayerNorm}(c)
-\end{equation}
-Wyjście modułu numerycznego stanowi zwarty wektor o rozmiarze \textbf{256 cech sekwencyjnych} ($128 \times 2$), przygotowany do integracji z modułem wizyjnym w procesie fuzji multimodalnej. W wariancie samodzielnego klasyfikatora wektor ten jest przekazywany do głowicy decyzyjnej: warstwy Dropout ($p=0{,}4$), warstwy gęstej Linear ($256 \rightarrow 64$), aktywacji ReLU oraz warstwy wyjściowej Linear ($64 \rightarrow 2$).
-
-Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi zilustrowano na Rysunku~\ref{fig:bilstm_attention_architecture}.
+Architekturę przepływu sygnału przez moduł BiLSTM wraz z~mechanizmem uwagi zilustrowano na Rysunku~\ref{fig:bilstm_attention_architecture}.
 
 \begin{figure}[htbp]
 \centering
@@ -92,7 +86,7 @@ Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi z
 
     % 5. Context Vector & Layer Normalization (safely ABOVE attention box)
     \node[boxwide=teal, above=0.6cm of attnbox] (normbox) {
-        \textbf{Agregacja Kontekstu i Normalizacja Warstwowa (Layer Normalization)}\\[2pt]
+        \textbf{Agregacja Kontekstu i~Normalizacja Warstwowa (Layer Normalization)}\\[2pt]
         \footnotesize
         Wektor kontekstu: $c = \sum_{t=1}^{20} \alpha_t h_t \in \mathbb{R}^{256} \quad \longrightarrow \quad 
         c_{\text{norm}} = \text{LayerNorm}(c) \in \mathbb{R}^{256}$
@@ -109,11 +103,21 @@ Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi z
 
 \end{tikzpicture}%
 }
-\caption{Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi i normalizacją warstwową}
+\caption{Architektura modelu LSTMBaseline z~3-warstwowym BiLSTM, mechanizmem uwagi i~normalizacją warstwową}
 \label{fig:bilstm_attention_architecture}
 \end{figure}
 
-Szczegółową topologię warstw oraz rozkład wag uczonych modelu \textbf{LSTMBaseline} zestawiono w Tabeli~\ref{tab:lstm_architecture_topology}.
+\section{Normalizacja warstwowa i~parametryzacja modelu LSTMBaseline}
+
+Wektor kontekstu $c$ uzyskany z~addytywnego mechanizmu uwagi stabilizowany jest za pomocą normalizacji warstwowej (\textbf{Layer Normalization})~\cite{ba2016layernorm}:
+\begin{equation}
+    c_{\text{norm}} = \text{LayerNorm}(c)
+\end{equation}
+Wyjście modułu numerycznego stanowi zwarty wektor o~rozmiarze \textbf{256 cech sekwencyjnych} ($128 \times 2$), przygotowany do integracji z~modułem wizyjnym w~procesie fuzji multimodalnej. 
+
+W~wariancie samodzielnego klasyfikatora wektor ten jest przekazywany do dedykowanej głowicy decyzyjnej: warstwy Dropout ($p=0{,}4$), warstwy gęstej Linear ($256 \rightarrow 64$), aktywacji ReLU oraz wyjściowej warstwy decyzyjnej Linear ($64 \rightarrow 2$) z~aktywacją Softmax.
+
+Szczegółową topologię warstw, wymiary tensorów pośrednich oraz rozkład wag uczonych modelu \textbf{LSTMBaseline} zestawiono w~Tabeli~\ref{tab:lstm_architecture_topology}.
 
 \begin{table}[htbp]
 \centering
@@ -122,23 +126,23 @@ Szczegółową topologię warstw oraz rozkład wag uczonych modelu \textbf{LSTMB
 \resizebox{\textwidth}{!}{
 \begin{tabular}{llccc}
 \toprule
-\textbf{Moduł / Warstwa} & \textbf{Operacje i Parametry Warstwy} & \textbf{Wymiar Wejściowy} & \textbf{Wymiar Wyjściowy} & \textbf{Liczba Parametrów} \\
+\textbf{Moduł / Warstwa} & \textbf{Operacje i~Parametry Warstwy} & \textbf{Wymiar Wejściowy} & \textbf{Wymiar Wyjściowy} & \textbf{Liczba Parametrów} \\
 \midrule
 Wejście & Tensor sekwencyjny cech & -- & $20 \times 11$ & 0 \\
 \midrule
 \multirow{3}{*}{\textbf{BiLSTM (3 warstwy)}} 
- & Warstwa 1: BiLSTM ($11 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 11$ & $20 \times 256$ & 145\,408 \\
- & Warstwa 2: BiLSTM ($256 \rightarrow 128 \times 2$, dropout 0,4) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
+ & Warstwa 1: BiLSTM ($11 \rightarrow 128 \times 2$, dropout $0{,}4$) & $20 \times 11$ & $20 \times 256$ & 144\,384 \\
+ & Warstwa 2: BiLSTM ($256 \rightarrow 128 \times 2$, dropout $0{,}4$) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
  & Warstwa 3: BiLSTM ($256 \rightarrow 128 \times 2$) & $20 \times 256$ & $20 \times 256$ & 395\,264 \\
 \midrule
-\multicolumn{2}{l}{\textbf{Suma Rdzenia Rekurencyjnego BiLSTM}} & \multicolumn{2}{c}{\textbf{Wyjście stanów: $20 \times 256$}} & \textbf{935\,936} \\
+\multicolumn{2}{l}{\textbf{Suma Rdzenia Rekurencyjnego BiLSTM}} & \multicolumn{2}{c}{\textbf{Wyjście stanów: $20 \times 256$}} & \textbf{934\,912} \\
 \midrule
 \multirow{2}{*}{\textbf{Mechanizm Uwagi}} & Linear ($256 \rightarrow 128$) + Tanh & $20 \times 256$ & $20 \times 128$ & 32\,896 \\
                                          & Linear ($128 \rightarrow 1$) + Softmax (oś czasu) & $20 \times 128$ & $20 \times 1$ & 129 \\
 \midrule
-\textbf{Agregacja i Norm.} & Suma ważona $\sum \alpha_t h_t$ + LayerNorm(256) & $20 \times 256$ & 256 & 512 \\
+\textbf{Agregacja i~Norm.} & Suma ważona $\sum \alpha_t h_t$ + LayerNorm(256) & $20 \times 256$ & 256 & 512 \\
 \midrule
-\multicolumn{2}{l}{\textbf{Suma Ekstrakcji Cech Numerycznych}} & \multicolumn{2}{c}{\textbf{Wektor wyjściowy: 256}} & \textbf{968\,473} \\
+\multicolumn{2}{l}{\textbf{Suma Ekstrakcji Cech Numerycznych}} & \multicolumn{2}{c}{\textbf{Wektor wyjściowy: 256}} & \textbf{968\,449} \\
 \midrule
 \multirow{3}{*}{\textbf{Głowica Klasyfikacyjna}} & Dropout ($p = 0{,}4$) & 256 & 256 & 0 \\
                                                 & Linear ($256 \rightarrow 64$) + ReLU & 256 & 64 & 16\,448 \\
@@ -148,6 +152,6 @@ Wejście & Tensor sekwencyjny cech & -- & $20 \times 11$ & 0 \\
 \bottomrule
 \end{tabular}
 }
-\caption{Topologia warstw, wymiary tensorów i parametryzacja modelu LSTMBaseline}
+\caption{Topologia warstw, wymiary tensorów i~parametryzacja modelu LSTMBaseline}
 \label{tab:lstm_architecture_topology}
 \end{table}

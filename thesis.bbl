@@ -3,29 +3,29 @@
 \bibitem{bis2022survey}
 {Bank for International Settlements}.
 \newblock Triennial central bank survey: {OTC} foreign exchange turnover in
-  april 2022.
+  {April} 2022.
 \newblock Technical report, Bank for International Settlements, Basel,
   Switzerland, October 2022.
 
 \bibitem{pardo2008wfo}
 Robert Pardo.
-\newblock {\em The Evaluation and Optimization of Trading Strategies}.
+\newblock {\em The {Evaluation} and {Optimization} of {Trading} {Strategies}}.
 \newblock John Wiley \& Sons, Hoboken, New Jersey, 2nd edition, 2008.
 
 \bibitem{lopezdeprado2018}
-Marcos~Lopez de~Prado.
+Marcos L{\'o}pez~de Prado.
 \newblock {\em Advances in Financial Machine Learning}.
 \newblock John Wiley \& Sons, Hoboken, New Jersey, 2018.
 
 \bibitem{murphy1999technical}
 John~J. Murphy.
-\newblock {\em Technical Analysis of the Financial Markets: A Comprehensive
-  Guide to Trading Methods and Applications}.
+\newblock {\em Technical {Analysis} of the {Financial} {Markets}: {A}
+  {Comprehensive} {Guide} to {Trading} {Methods} and {Applications}}.
 \newblock New York Institute of Finance, New York, 1999.
 
 \bibitem{wilder1978}
-J.~Welles Wilder.
-\newblock {\em New Concepts in Technical Trading Systems}.
+J.~Welles Wilder, Jr.
+\newblock {\em New {Concepts} in {Technical} {Trading} {Systems}}.
 \newblock Trend Research, Greensboro, North Carolina, 1978.
 
 \bibitem{sezer2020survey}
@@ -41,44 +41,44 @@ Mitja Steinbacher, Matej Steinbacher, and Matja{\v{z}} Steinbacher.
 
 \bibitem{he2016resnet}
 Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
-\newblock Deep residual learning for image recognition.
+\newblock Deep {Residual} {Learning} for {Image} {Recognition}.
 \newblock In {\em IEEE Conference on Computer Vision and Pattern Recognition
   (CVPR)}, pages 770--778, 2016.
 
 \bibitem{hochreiter1997lstm}
 Sepp Hochreiter and J{\"u}rgen Schmidhuber.
-\newblock Long short-term memory.
+\newblock Long {Short-Term} {Memory}.
 \newblock {\em Neural Computation}, 9(8):1735--1780, 1997.
 
 \bibitem{schuster1997bilstm}
 Mike Schuster and Kuldip~K. Paliwal.
-\newblock Bidirectional recurrent neural networks.
+\newblock Bidirectional {Recurrent} {Neural} {Networks}.
 \newblock {\em IEEE Transactions on Signal Processing}, 45(11):2673--2681,
   1997.
 
 \bibitem{bahdanau2014attention}
 Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.
-\newblock Neural machine translation by jointly learning to align and
-  translate.
+\newblock Neural {Machine} {Translation} by {Jointly} {Learning} to {Align} and
+  {Translate}.
 \newblock In {\em International Conference on Learning Representations (ICLR)},
   2015.
 
 \bibitem{ba2016layernorm}
 Jimmy~Lei Ba, Jamie~Ryan Kiros, and Geoffrey~E. Hinton.
-\newblock Layer normalization.
+\newblock {Layer} {Normalization}.
 \newblock {\em arXiv preprint arXiv:1607.06450}, 2016.
 
 \bibitem{baltrusaitis2018multimodal}
 Tadas Baltru{\v{s}}aitis, Chaitanya Ahuja, and Louis-Philippe Morency.
-\newblock Multimodal machine learning: A survey and taxonomy.
+\newblock Multimodal {Machine} {Learning}: {A} {Survey} and {Taxonomy}.
 \newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
   41(2):423--443, 2019.
 
-\bibitem{lin2017focalloss}
-Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
-\newblock Focal loss for dense object detection.
-\newblock In {\em IEEE International Conference on Computer Vision (ICCV)},
-  pages 2980--2988, 2017.
+\bibitem{nison1991candlestick}
+Steve Nison.
+\newblock {\em Japanese Candlestick Charting Techniques: {A} Contemporary Guide
+  to the Ancient Investment Techniques of the {Far} {East}}.
+\newblock New York Institute of Finance, New York, 1991.
 
 \bibitem{gudelek2017cnn}
 M.~Ugur Gudelek, S.~Arda Boluk, and A.~Murat Ozbayoglu.
@@ -93,7 +93,7 @@ Nam~Thanh Duong, Kien~Trung Hoang, Khanh~Quoc Duong, Dat~Quoc Dinh, Hoan~Duc
 \newblock Investigating market strength prediction with {CNN}s on candlestick
   chart images.
 \newblock In {\em Proceedings of the 2024 6th Asia Conference on Machine
-  Learning and Computing (ACMLC 2024)}, pages 105--111, New York, NY, USA,
+  Learning and Computing (ACMLC 2024)}, pages 120--127, New York, NY, USA,
   2024. Association for Computing Machinery.
 
 \bibitem{kim2019fusion}
@@ -108,9 +108,27 @@ Taegyeong Lee, Jiwon Park, Kyunga Bang, Seunghyun Hwang, and Ung-Jin Jang.
   charts.
 \newblock {\em arXiv preprint arXiv:2509.02308}, 2025.
 
+\bibitem{bailey2014pseudomathematics}
+David~H. Bailey, Jonathan~M. Borwein, Marcos~L{\'o}pez de~Prado, and Qiji~Jim
+  Zhu.
+\newblock Pseudo-mathematics and financial charlatanism: {The} effects of
+  backtest overfitting on out-of-sample performance.
+\newblock {\em Notices of the AMS}, 61(5):458--471, 2014.
+
+\bibitem{appel2005technical}
+Gerald Appel.
+\newblock {\em Technical Analysis: {Power} Tools for Active Investors}.
+\newblock FT Press, Upper Saddle River, New Jersey, 2005.
+
+\bibitem{lin2017focalloss}
+Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
+\newblock {Focal} {Loss} for {Dense} {Object} {Detection}.
+\newblock In {\em IEEE International Conference on Computer Vision (ICCV)},
+  pages 2999--3007, 2017.
+
 \bibitem{kingma2014adam}
 Diederik~P. Kingma and Jimmy Ba.
-\newblock Adam: A method for stochastic optimization.
+\newblock {Adam}: {A} {Method} for {Stochastic} {Optimization}.
 \newblock In {\em International Conference on Learning Representations (ICLR)},
   2015.
 

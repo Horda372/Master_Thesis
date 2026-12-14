@@ -1,0 +1,1409 @@
+=== PAGE 1 ===
+ 
+ 
+Wydział Finansów i Zarządzania 
+Kierunek: Informatyka 
+ 
+ 
+ 
+ 
+ 
+ 
+Jan Hordyński  
+(numer albumu: 107189) 
+ 
+ 
+Prognozowanie kursów walutowych z wykorzystaniem 
+modeli wizyjnych oraz hybrydowych  
+Praca magisterska 
+ 
+ 
+ 
+ 
+ 
+ 
+Promotor: 
+dr Piotr Ciskowski 
+ 
+ 
+ 
+Wrocław 2026 
+
+
+=== PAGE 2 ===
+STRESZCZENIE
+Głównym celem pracy jest zbadanie skuteczności wykorzystania metod widzenia kom-
+puterowego (ang.Computer Vision) oraz fuzji multimodalnej w prognozowaniu cen na
+rynku walutowym (Forex). Ze względu na wysoką niestacjonarność i szum informacyjny
+klasyczne modele oparte wyłącznie na jednowymiarowych szeregach czasowych bywają
+w tym środowisku zawodne. W pracy zaproponowano podejście polegające na przekształ-
+ceniu danych numerycznych w wielopanelowe wykresy świecowe (wzbogacone o średnie
+kroczące, wstęgi wolumenu oraz oscylatory RSI i MACD) i poddaniu ich analizie przez
+opracowaną specjalnie na potrzeby badania 4-warstwową konwolucyjną sieć neuronową
+(CandlestickCNN). Następnie opracowano model hybrydowy integrujący ekstrakcję cech
+przestrzennych z dwukierunkową pamięcią rekurencyjną BiLSTM wyposażoną w mecha-
+nizm uwagi (Attention Mechanism).
+Aby uniknąć problemu niedoboru danych treningowych, zastosowano mechanizm ucze-
+nia transferowego (Transfer Learning) na reprezentatywnym koszyku 10 najpłynniejszych
+par walutowych świata (G10 Currency Universe, ponad 25000 próbek), natomiast osta-
+teczną weryfikację rynkową przeprowadzono w procedurze kroczącej Walk-Forward Opti-
+mization (WFO) wyłącznie na danych testowych typu Out-of-Sample dla głównej pary
+walutowejEUR/USD.Środowiskosymulacyjnewiernieodwzorowywałowarunkirynkowe
+brokera ECN: spread Bid-Ask, ujemne punkty swapowe za rolowanie pozycji, prowizje
+oraz wymóg utrzymania wolnych środków (Free Margin). Przeprowadzone badanie abla-
+cyjnewykazałowyraźnąprzewagęarchitekturymultimodalnej:modelhybrydowyosiągnął
+stopę zwrotu na poziomie+51,54% przy maksymalnym obsunięciu kapitału−9,46%,
+przewyższając wyniki modelu wizyjnego CNN (+24,56%) oraz modelu sekwencyjnego
+LSTM (+14,59%). Uzyskane rezultaty dowodzą zjawiska synergii cech przestrzennych
+i numerycznych w handlu algorytmicznym.
+Słowa kluczowe:widzenie komputerowe, konwolucyjne sieci neuronowe, handel algoryt-
+miczny, prognozowanie finansowe, fuzja multimodalna, Walk-Forward Optimization.
+
+=== PAGE 3 ===
+ABSTRACT
+The main objective of this thesis is to investigate the effectiveness of Computer Vision
+methods and multimodal fusion for financial market forecasting, specifically in the foreign
+exchange (Forex) market. Due to high non-stationarity and statistical noise, traditional
+models relying solely on one-dimensional time series often fail to generalize. This research
+proposes an approach that transforms numerical market data into multi-panel candlestick
+chart representations (augmented with moving averages, volume, RSI, and MACD indi-
+cators) analyzed by a custom four-layer convolutional neural network (CandlestickCNN).
+Furthermore, a multimodal hybrid architecture was developed, integrating spatial visual fe-
+ature extraction with a bidirectional long short-term memory network (BiLSTM) enhanced
+by an attention mechanism.
+To mitigate data starvation and avoid overfitting, a cross-asset transfer learning strategy
+was implemented across the G10 Currency Universe (10 most liquid currency pairs, over
+25,000 daily samples), while rigorous out-of-sample market verification was executed via
+Walk-Forward Optimization (WFO) exclusively on the benchmark EUR/USD currency
+pair. The event-driven backtesting environment accurately simulated institutional ECN
+brokerconditions,incorporatingbid-askspreads,overnightrolloverswaps,transactionfees,
+and dynamic free margin constraints. The comprehensive ablation study demonstrated the
+clear superiority of the multimodal approach: the hybrid model attained a net return on
+investment (ROI) of +51.54% with a maximum drawdown of only -9.46%, outperforming
+the standalone CNN vision model (+24.56%) and the standalone LSTM sequential model
+(+14.59%). These empirical findings provide robust evidence of feature synergy between
+visual pattern recognition and sequential numerical modeling in quantitative algorithmic
+trading.
+Keywords:computer vision, convolutional neural networks, algorithmic trading, financial
+forecasting, multimodal fusion, Walk-Forward Optimization.
+
+=== PAGE 4 ===
+SPIS TREŚCI
+Wprowadzenie. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Cel i zakres pracy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Układ pracy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+I. Część teoretyczna
+1. Zagadnienia teoretyczne. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.1. Wstęp do rynków finansowych i handlu algorytmicznego . . . . . . . . . . . . . 9
+1.1.1. Specyfika rynku Forex . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.1.2. Analiza techniczna, normalizacja i wskaźniki zmienności . . . . . . . . 9
+1.1.3. Szum rynkowy, etykietowanie danych i eliminacja błędu przeszukiwania
+danych . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+1.2. Przetwarzanie obrazu w analizie giełdowej (Podejście wizyjne) . . . . . . . . . . 10
+1.2.1. Konwolucyjne sieci neuronowe (CNN) . . . . . . . . . . . . . . . . . . 10
+1.2.2. Ekstrakcja cech i regularyzacja . . . . . . . . . . . . . . . . . . . . . . . 11
+1.2.3. Architektury dedykowane a ogólne architektury splotowe w analizie
+technicznej . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+1.3. Analiza szeregów czasowych (Podejście numeryczne) . . . . . . . . . . . . . . . 11
+1.3.1. Rekurencyjne sieci neuronowe (RNN) . . . . . . . . . . . . . . . . . . . 11
+1.3.2. Architektura LSTM i jej wariant dwukierunkowy (BiLSTM) . . . . . . . 12
+1.3.3. Mechanizm uwagi i normalizacja warstwowa . . . . . . . . . . . . . . . 12
+1.4. Fuzja multimodalna i modele hybrydowe . . . . . . . . . . . . . . . . . . . . . 12
+1.4.1. Paradygmaty fuzji danych: Fuzja wczesna i późna (Late Fusion) . . . . . 12
+1.4.2. Problemy w uczeniu hybrydowym: asynchroniczne tempo optymalizacji
+i głodzenie gradientu . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+1.4.3. Techniki stabilizacji fuzji: Warstwy Bottleneck i trening etapowy . . . . 13
+1.5. Ewaluacja i optymalizacja systemów transakcyjnych . . . . . . . . . . . . . . . 13
+1.5.1. Ograniczenia tradycyjnych metryk klasyfikacyjnych . . . . . . . . . . . 13
+1.5.2. Metodologia testowania historycznego i specyfika mikrostruktury brokera
+ECN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+1.5.3. Walk-Forward Optimization . . . . . . . . . . . . . . . . . . . . . . . . 13
+2. Przegląd literatury i pokrewne badania. . . . . . . . . . . . . . . . . . . . . . . . 14
+2.1. Ewolucja modelowania szeregów czasowych w finansach . . . . . . . . . . . . . 14
+2.2. Widzenie komputerowe w analizie rynków finansowych . . . . . . . . . . . . . 14
+2.3. Fuzja multimodalna i rygor metodologiczny . . . . . . . . . . . . . . . . . . . . 15
+
+=== PAGE 5 ===
+II. Część badawcza
+3. Metodologia, Inżynieria Danych i Model Wizyjny (CNN). . . . . . . . . . . . . . 17
+3.1. Zarządzanie ryzykiem i symulacja mikrostruktury rynku (Event-Driven) . . . . . 17
+3.2. Pozyskiwanie danych: Koszyk Walutowy G10 i Uczenie Transferowe . . . . . . 18
+3.3. Inżynieria cech i reprezentacje wielomodalne . . . . . . . . . . . . . . . . . . . 19
+3.3.1. Reprezentacja wizualna: Wielopanelowy wykres świecowy (224×224 px) 19
+3.3.2. Reprezentacja tabelaryczna: Znormalizowany tensor cech (20×11) . . . . 21
+3.3.3. Etykietowanie metodą potrójnej bariery (Triple-Barrier Method) . . . . 22
+3.4. Architektura modelu wizyjnego CandlestickCNN . . . . . . . . . . . . . . . . . 24
+3.5. Implementacja programistyczna i powtarzalność eksperymentów . . . . . . . . . 25
+4. Model numeryczny (LSTM). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+4.1. Przetwarzanie sekwencyjne BiLSTM i mechanizm uwagi . . . . . . . . . . . . . 26
+4.2. Normalizacja warstwowa i parametryzacja modelu LSTMBaseline . . . . . . . . 27
+5. Model hybrydowy i fuzja multimodalna. . . . . . . . . . . . . . . . . . . . . . . . 29
+5.1. Architektura fuzji późnej (Late Fusion) . . . . . . . . . . . . . . . . . . . . . . 29
+5.2. Zjawisko głodzenia gradientu (Gradient Starvation) i CNN Bottleneck . . . . . . 29
+5.3. Asynchroniczne przeuczenie i trening dwufazowy (Two-Step Training) . . . . . 32
+5.4. Funkcja straty: Focal Loss ważona stopą zwrotu . . . . . . . . . . . . . . . . . . 32
+6. Ewaluacja rynkowa i badanie ablacyjne (Walk-Forward Optimization). . . . . . . 34
+6.1. Metodologia kroczącej walidacji Walk-Forward (Expanding Window) . . . . . . 34
+6.2. Wyniki symulacji funduszowej na parze EUR/USD . . . . . . . . . . . . . . . . 35
+6.3. Badanie ablacyjne (Ablation Study) i weryfikacja hipotezy . . . . . . . . . . . . 36
+6.4. Interpretacja wyników i wnioski jakościowe . . . . . . . . . . . . . . . . . . . . 37
+Podsumowanie i wnioski końcowe. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Synteza zrealizowanych prac inżynierskich . . . . . . . . . . . . . . . . . . . . . . . . 39
+Wnioski końcowe i implikacje aplikacyjne . . . . . . . . . . . . . . . . . . . . . . . . 40
+Rekomendacje i kierunki dalszych badań . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Bibliografia. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Spis rysunków. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Spis tabel. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+
+=== PAGE 6 ===
+WPROWADZENIE
+Prognozowanie zachowań rynków finansowych to jedno z najbardziej wymagających
+zagadnień współczesnej informatyki stosowanej i analizy danych. Dynamiczny przepływ
+informacji, zjawisko mikrosekundowych transakcji algorytmicznych oraz wpływ nagłych
+komunikatów makroekonomicznych sprawiają, że rynki cechują się skrajną niestacjonar-
+nością oraz wysokim poziomem szumu stochastycznego. W tych warunkach tradycyjne
+modele ekonometryczne oraz klasyczne sieci neuronowe przetwarzające wyłącznie jed-
+nowymiarowe szeregi czasowe wykazują tendencję do nadmiernego dopasowywania się
+do szumu losowego (ang.overfitting), tracąc zdolność generalizacji w zmieniających się
+reżimach rynkowych.
+Praktyka handlu rynkowego wskazuje na istotną rolę analizy geometrycznej. Inwe-
+storzy operują na wykresach świecowych, oceniając wzrokowo formacje cenowe, relacje
+wsparć i oporów oraz dynamikę trendu w szerszym kontekście historycznym. Wzrok
+ludzki potrafi w naturalny sposób odfiltrować szum i zidentyfikować całościowe układy
+popytowo-podażowe.
+W pracy zaadaptowano to podejście, przekształcając analizę numeryczną w zadanie
+widzenia komputerowego (ang.Computer Vision) oraz fuzji multimodalnej. Zaprojektowa-
+no autorską architekturę konwolucyjnąCandlestickCNN, zoptymalizowaną pod kątem
+ekstrakcji cech z wykresów świecowych, a następnie zintegrowano ją z dwukierunkową
+pamięcią rekurencyjnąBiLSTMwyposażoną w mechanizm uwagi (Attention Mechanism).
+CEL I ZAKRES PRACY
+Głównym celem badawczym pracy jest weryfikacja hipotezy o synergii cech multimo-
+dalnych: wykazanie, że model łączący wzrokowe rozpoznawanie formacji geometrycznych
+z analityczną pamięcią sekwencyjną osiąga wyraźnie wyższą stopę zwrotu oraz korzyst-
+niejszy profil ryzyka inwestycyjnego niż izolowane modele bazowe w badaniu ablacyjnym.
+Zakres pracy obejmuje:
+1. Projekt i implementację autorskiej architektury CandlestickCNN:Opracowanie
+kompaktowej sieci splotowej dostosowanej do geometrii wykresów giełdowych (za-
+stępującej nadmiernie złożone sieci ogólnego przeznaczenia, np. ResNet-18) wraz
+z generatorem wielopanelowych obrazów (224×224 px) pozbawionych osi i napisów.
+6
+
+=== PAGE 7 ===
+2. Zaprojektowanie modułu kompresji CNN Bottleneck:Zdiagnozowanie zjawiska
+głodzenia gradientu (gradient starvation) oraz dominacji modalności wizyjnej, a na-
+stępnieopracowaniewarstwyredukującej25088cechsplotowychdo256,cozapewniło
+symetrię informacyjną fuzji z BiLSTM.
+3. Opracowanie metodyki Treningu Dwufazowego (Two-Step Training):Wyelimino-
+wanie dysproporcji tempa zbieżności obu gałęzi poprzez procedurę wstępnego uczenia
+modeli bazowych i zamrożenia ich wag przed wspólną optymalizacją warstw fuzji
+późnej.
+4. Przygotowanie 10-letniego korpusu danych G10 i inżynierię cech:Pozyskanie
+i oczyszczenie notowań dziennych (OHLCV) dla 10 par walutowych (G10 Currency
+Universe)[1]zlat2016–2026(ponad25tys.próbek)orazichtransformacjędotensorów
+(20×11) ze standaryzacją Z-Score i zmiennością ATR.
+5. BudowęrealistycznegopotokuweryfikacjirynkowejisilnikatransakcyjnegoECN:
+Eliminację błędu zaglądania w przyszłość (lookahead bias) w ramach etykietowania
+Triple-Barrier ATR z konserwatywnym rozstrzyganiem niejednoznaczności, budowę
+zdarzeniowego silnika transakcyjnego symulującego warunki brokera ECN (spread,
+swap, prowizje, kontrola depozytu) oraz kroczącą walidacjęWalk-Forward Optimiza-
+tion (WFO)[2, 3] Out-of-Sample dla pary EUR/USD.
+UKŁAD PRACY
+Układ pracy obejmuje dwie zasadnicze części: Część I (teoretyczną) oraz Część II
+(badawczą):
+— Rozdział 1omawia teoretyczne podstawy mikrostruktury rynku Forex, analizy tech-
+nicznej, sieci splotowych, rekurencyjnych oraz fuzji multimodalnej.
+— Rozdział 2zawiera przegląd literatury naukowej z zakresu widzenia komputerowego
+i sztucznej inteligencji w finansach.
+— Rozdział 3prezentuje inżynierię danych, konstrukcję wielopanelowych obrazów i ten-
+sorów oraz architekturę modelu wizyjnego CNN.
+— Rozdział 4szczegółowo opisuje architekturę modelu BiLSTM z mechanizmem uwagi,
+normalizacją warstwową oraz parametryzacją.
+— Rozdział 5przedstawia model hybrydowy, zjawisko głodzenia gradientu (gradient
+starvation), warstwę Bottleneck oraz trening dwufazowy.
+— Rozdział 6zawiera procedurę Walk-Forward Optimization, analizę wyników dla pary
+EUR/USD oraz formalne badanie ablacyjne.
+— Podsumowaniesyntetyzuje osiągnięte rezultaty badawcze oraz wskazuje perspektywy
+dalszego rozwoju systemów multimodalnych.
+
+=== PAGE 8 ===
+Część I
+Część teoretyczna
+
+=== PAGE 9 ===
+1. ZAGADNIENIA TEORETYCZNE
+1.1. WSTĘP DO RYNKÓW FINANSOWYCH I HANDLU ALGORYTMICZNEGO
+1.1.1. Specyfika rynku Forex
+Rynek wymiany walut (Forex) pozbawiony jest centralnego parkietu transakcyjnego
+(rynek pozagiełdowy OTC, ang.Over-The-Counter), co gwarantuje najwyższą globalną
+płynność i handel w trybie ciągłym (24/5), z dziennym obrotem przekraczającym 7,5
+biliona dolarów według raportu Banku Rozrachunków Międzynarodowych [1]. W analizie
+rynków finansowych fundamentalne znaczenie ma zdefiniowanie pojęć, takich jak waluta
+bazowa i kwotowana, cena kupna (ang.ask), cena sprzedaży (ang.bid) oraz różnica
+między nimi (ang.spread). Ze względu na powszechne wykorzystanie dźwigni finansowej
+(ang.leverage) i depozytu zabezpieczającego (ang.margin), systemy transakcyjne obracają
+kapitałemwielokrotnieprzewyższającymzdeponowaneśrodki(np.dźwignia1:30lub1:50).
+Generuje to potencjał asymetrycznych zysków, ale jednocześnie wymusza rygorystyczne
+zarządzanie ryzykiem chroniące rachunek przed utratą płynności i wyzerowaniem kapitału
+(ang.stop-out).
+1.1.2. Analiza techniczna, normalizacja i wskaźniki zmienności
+Aby model sztucznej inteligencji otrzymał odpowiedni kontekst decyzyjny, konieczne
+jestwzbogaceniesurowychnotowańcenowychowskaźnikiamplitudoweioscylatoryanali-
+zy technicznej [4]. Wybór odpowiedniej metody normalizacji danych zależy bezpośrednio
+od charakteru przetwarzanej modalności:
+— Domena wizualna (obrazy wykresów):Powszechnie stosuje się lokalne skalowanie
+Min-Max do przedziału[0,1]. Podejście to pozwala modelom splotowym (CNN) na
+naukę uniwersalnych zależności geometrycznych i relatywnych formacji świecowych,
+uniezależniając wagi filtrów od bezwzględnego, nominalnego poziomu kursu waluto-
+wego.
+— Domena numeryczna (szeregi czasowe):Szeregi tabelaryczne poddaje się lokalnej
+standaryzacji statystycznej (np. Z-Score), opartej na średniej i odchyleniu standardo-
+wym w oknie obserwacji. Pozwala to sieciom rekurencyjnym zachować informację
+o dynamice trendu oraz wielkości odchyleń cenowych, unikając zniekształceń skali
+typowych dla prostego skalowania liniowego.
+9
+
+=== PAGE 10 ===
+Niezależnie od wybranej modalności, istotnym uzupełnieniem procesu normalizacji
+jest zachowanie informacji o bezwzględnej skali fluktuacji rynkowych. W tym celu do
+reprezentacji danych włącza się miary zmienności, w szczególności wskaźnik Average
+True Range (ATR) opracowany przez Wildera [5], który pozwala modelom kalibrować
+poziomy decyzyjne względem bieżącej dynamiki rynku.
+1.1.3. Szum rynkowy, etykietowanie danych i eliminacja błędu przeszukiwania danych
+Rynki finansowe mają naturę wysoce niestacjonarną, a surowe szeregi cenowe cechuje
+niski stosunek sygnału do szumu. Aby wyodrębnić jednoznaczne sygnały inwestycyjne
+i przygotować zbiór dla algorytmów uczenia maszynowego, w nowoczesnej literaturze
+stosujesięmetodępotrójnejbariery(Triple-BarrierMethod)zaproponowanąprzezMarcosa
+Lopeza de Prado [3]:
+— Okno obserwacji (Sliding Window):Przesuwne okno historyczne, stanowiące podsta-
+wę do ekstrakcji cech sekwencyjnych lub renderowania wykresu.
+— Bariera Górna (Take Profit):Poziom realizacji zysku kalibrowany dynamicznie
+miarą zmienności rynkowej (np. wielokrotnością wskaźnika ATR od ceny wejścia
+powiększonej o spread).
+— Bariera Dolna (Stop Loss):Poziom obronny cięcia strat, ustalany proporcjonalnie do
+zmienności, co pozwala na narzucenie asymetrycznego stosunku zysku do ryzyka.
+— BarieraCzasowa(Horyzonttransakcji):Maksymalnyczasprzetrzymywaniapozycji,
+po upływie którego następuje jej zamknięcie po bieżącym kursie rynkowym (timeout).
+— Eliminacja niejednoznaczności wewnątrzświecowej (Intrabar Ambiguity):W przy-
+padku jednoczesnego naruszenia bariery górnej i dolnej w obrębie pojedynczej świecy
+przyjęcie konserwatywnego rozstrzygnięcia na korzyść Stop Loss całkowicie eliminuje
+błąd zaglądania w przyszłość (lookahead bias) [3].
+Koncepcję geometryczną potrójnej bariery zilustrowano na Rysunku 1.1.
+1.2. PRZETWARZANIE OBRAZU W ANALIZIE GIEŁDOWEJ (PODEJŚCIE
+WIZYJNE)
+1.2.1. Konwolucyjne sieci neuronowe (CNN)
+Konwolucyjne sieci neuronowe (CNN) stanowią fundament współczesnego widzenia
+komputerowego. Ich główną zaletą w analizie giełdowej jest zdolność do automatycznej
+ekstrakcji lokalnych cech geometrycznych z dwuwymiarowych reprezentacji notowań za
+pomocą filtrów splotowych o współdzielonych wagach [6,7]. Kolejne warstwy splotowe
+(Conv2d), przeplatane funkcjami nieliniowej aktywacji (np. ReLU) oraz warstwami reduk-
+cji wymiarowości (MaxPooling), umożliwiają budowę hierarchicznych reprezentacji: od
+prostych krawędzi i cieni świec po złożone formacje cenowe i strefy konsolidacji.
+10
+
+=== PAGE 11 ===
+Czast(dni)
+Cena (P)
+t0 (Wejście) t0 +T(Horyzont)
+Pentry
+Bariera Górna (Take Profit)
+Pentry +k TP ×ATR− →Klasa 1 (Buy)
+Bariera Dolna (Stop Loss)
+Pentry −k SL ×ATR− →Klasa 0 (No-Buy)
+Bariera Czasowa
+Tkroków
++kTP ×ATR
+−kSL ×ATR
+Sukces (TP: klasa 1)
+Porażka (SL: klasa 0)
+Timeout (klasa 0)
+Konserwatywne rozstrzyganie niejednoznaczności wewnątrzświecowej (Intrabar Ambiguity):
+Osiągnięcie w ramach tej samej świecy poziomu TP oraz SL klasyfikowane jest jako Stop Loss, co eliminuje
+błąd zaglądania w przyszłość.
+Rys. 1.1. Koncepcja etykietowania metodą potrójnej bariery (Triple-Barrier Method) opartej na
+zmienności ATR
+1.2.2. Ekstrakcja cech i regularyzacja
+Syntetycznycharakterwykresówgiełdowychniesiezesobąryzykoszybkiegoprzeucze-
+nia (overfitting) na specyfice próbek historycznych. W celu ograniczenia ko-adaptacji cech
+i wymuszenia uogólniania wzorców stosuje się techniki regularyzacyjne, w szczególności
+warstwy Dropout (losowe zerowanie aktywacji neuronów w fazie treningu) oraz normaliza-
+cjęwsadową(BatchNormalization),którastabilizujerozkładaktywacjiwewnątrzgłębokiej
+sieci splotowej.
+1.2.3. Architektury dedykowane a ogólne architektury splotowe w analizie technicznej
+Wykorzystanie głębokich architektur trenowanych pierwotnie na zbiorze ImageNet (np.
+z rodziny ResNet [8]) w ramach standardowego uczenia transferowego bywa nieoptymalne
+dla syntetycznych obrazów geometrycznych. Modele ogólnego przeznaczenia zawierają
+miliony wag zoptymalizowanych pod kątem detekcji tekstur świata organicznego. W anali-
+zietechnicznejkorzystniejszympodejściemwskazywanymwliteraturzejestprojektowanie
+kompaktowych,dedykowanycharchitektursplotowychozbalansowanejliczbieparametrów,
+zapobiegających przeuczeniu na jednolitym tle wykresów.
+1.3. ANALIZA SZEREGÓW CZASOWYCH (PODEJŚCIE NUMERYCZNE)
+1.3.1. Rekurencyjne sieci neuronowe (RNN)
+Uzupełnieniem analizy geometrycznej jest przetwarzanie sekwencyjnych danych ta-
+belarycznych. Klasyczne sieci rekurencyjne (RNN) przetwarzają dane krok po kroku,
+przekazującstanukrytywzdłużosiczasu.Jednakprzydłuższychsekwencjachstandardowe
+sieci RNN ulegają degradacji z powodu niestabilności propagacji wstecznej w czasie
+(problem zanikającego lub eksplodującego gradientu).
+11
+
+=== PAGE 12 ===
+1.3.2. Architektura LSTM i jej wariant dwukierunkowy (BiLSTM)
+Architektura LSTM (Long Short-Term Memory) rozwiązuje problem zanikającego
+gradientu poprzez wprowadzenie wyspecjalizowanej komórki pamięci oraz bramek regulu-
+jących przepływ informacji: bramki zapominania, wejściowej oraz wyjściowej [9]. W celu
+pełniejszego modelowania zależności czasowych stosuje się architekturę dwukierunkową
+(BiLSTM) [10], w której sekwencja jest przetwarzana równolegle w przód oraz w tył osi
+czasu, integrując informację o narastającym trendzie z kontekstem punktu końcowego
+okna.
+1.3.3. Mechanizm uwagi i normalizacja warstwowa
+Wpływposzczególnychkrokówczasowychwoknieobserwacjinaprzyszłyruchcenowy
+jest niejednorodny. Zastosowanie mechanizmu uwagi (Attention Mechanism) [11] umożli-
+wiasiecidynamiczneprzypisywaniewagposzczególnymchwilomczasowymikoncentrację
+na okresach o nagłych skokach zmienności lub wolumenu. Stabilność procesu uczenia
+wektorów kontekstu wspiera z kolei normalizacja warstwowa (Layer Normalization) [12].
+1.4. FUZJA MULTIMODALNA I MODELE HYBRYDOWE
+1.4.1. Paradygmaty fuzji danych: Fuzja wczesna i późna (Late Fusion)
+Integracjazróżnicowanychdomendanych(obrazowychitabelarycznych)możeodbywać
+się na różnych etapach przepływu sygnału [13]. W odróżnieniu od fuzji wczesnej, paradyg-
+mat fuzji późnej (Late Fusion) zakłada niezależną ekstrakcję optymalnych reprezentacji
+przezwyspecjalizowanemodułybazowedlakażdejmodalności,poczymuzyskanewektory
+cech są łączone i przekazywane do wspólnej głowicy decyzyjnej.
+1.4.2. Problemy w uczeniu hybrydowym: asynchroniczne tempo optymalizacji i głodzenie
+gradientu
+Równoczesny trening modeli hybrydowych wiąże się ze specyficznymi wyzwaniami
+optymalizacyjnymi.Podstawowymproblememjestdysproporcjawymiarowościigłodzenie
+gradientu (gradient starvation): bezpośrednie połączenie wysokowymiarowego wektora
+cech wizualnych ze zwartym wektorem sekwencyjnym prowadzi do dominacji modalności
+obrazowej, marginalizując wpływ cech numerycznych na proces aktualizacji wag. Drugim
+wyzwaniemjestasynchronicznetempozbieżnościposzczególnychgałęzisieci;zbytszybka
+optymalizacjafiltrówsplotowychmożewywołaćprzedwczesnezatrzymanietreningu(early
+stopping), zanim moduł rekurencyjny osiągnie optymalny poziom generalizacji.
+12
+
+=== PAGE 13 ===
+1.4.3. Techniki stabilizacji fuzji: Warstwy Bottleneck i trening etapowy
+Przeciwdziałaniedominacjimodalnościwymagatechnikstabilizujących:wprowadzenia
+warstw kompresujących (projekcji liniowychBottleneck), wyrównujących wymiarowość
+reprezentacji,orazwdrożeniatreninguetapowego(Two-StepTraining).Polegaonnawstęp-
+nym,niezależnymwyuczeniumodułówbazowychizamrożeniuichwag(frozenbackbones)
+przed wspólną optymalizacją głowicy decyzyjnej.
+1.5. EWALUACJA I OPTYMALIZACJA SYSTEMÓW TRANSAKCYJNYCH
+1.5.1. Ograniczenia tradycyjnych metryk klasyfikacyjnych
+Ze względu na asymetrię stóp zwrotu na rynkach finansowych tradycyjna dokładność
+klasyfikacji (Accuracy) nie odzwierciedla wartości aplikacyjnej modelu. Ostateczną wery-
+fikacją systemu jest symulacja portfelowa śledząca krzywą kapitału (Equity Curve) oraz
+wskaźniki relacji zysku do ryzyka.
+1.5.2. Metodologia testowania historycznego i specyfika mikrostruktury brokera ECN
+Wiarygodny silnik symulacji giełdowej typu zdarzeniowego (Event-Driven) musi od-
+zwierciedlać rzeczywiste koszty i mechanizmy mikrostruktury rynku walutowego w wa-
+runkach brokera ECN (Electronic Communication Network):
+— Zarządzanie ryzykiem ułamkowym (Fixed Fractional Risk):Alokacja stałego ułam-
+ka kapitału na transakcję, z dynamicznym wyznaczaniem wielkości pozycji na podsta-
+wie odległości do zlecenia Stop Loss.
+— Kontrola depozytu (Margin Limit):Uwzględnienie dźwigni finansowej i ogranicze-
+nia zaangażowania środków w depozyt zabezpieczający w celu ochrony przed utratą
+płynności.
+— Tarcie rynkowe i spready Bid-Ask:Realizacja zleceń kupna po cenie Ask oraz zleceń
+sprzedaży po cenie Bid.
+— Kosztyfinansowaniaprzeznoc(RolloverSwap):Uwzględnieniepunktówswapowych
+wynikających z różnic stóp procentowych banków centralnych.
+—Prowizje transakcyjne:Opłaty maklerskie naliczane proporcjonalnie do obrotu.
+1.5.3. Walk-Forward Optimization
+Rzetelną ewaluację oraz eliminację błędu zaglądania w przyszłość (lookahead bias)
+ibłęduprzeszukiwaniadanych(datasnoopingbias)zapewniaprocedurakroczącejoptyma-
+lizacjiWalk-Forward Optimization[2,3]. Parametry modeli aktualizowane są na kolejnych
+oknachdanychhistorycznych(ExpandingWindow),natomiastpomiaryewaluacyjneprowa-
+dzisięwyłącznienanastępującychponich,nieznanychsegmentachrynku(Out-of-Sample).
+
+=== PAGE 14 ===
+2. PRZEGLĄD LITERATURY I POKREWNE BADANIA
+Zastosowanie metod sztucznej inteligencji w prognozowaniu rynków finansowych
+przeszło w ciągu ostatnich dwóch dekad głęboką transformację: od klasycznych modeli
+ekonometrycznychipłytkichsieciperceptronowych,przezwyspecjalizowanesiecirekuren-
+cyjne, aż po najnowsze paradygmaty widzenia komputerowego i fuzji multimodalnej [6].
+2.1. EWOLUCJA MODELOWANIA SZEREGÓW CZASOWYCH W FINANSACH
+Przez dziesięciolecia dominującym podejściem w analizie rynków finansowych były
+modele autoregresyjne (ARIMA, GARCH). Ze względu na założenie o stacjonarności
+iliniowościprocesówrynkowychmodeleteokazywałysiębezradnewobliczugwałtownych
+szoków płynnościowych i zjawiska grupowania zmienności (volatility clustering). Wpro-
+wadzenie sieci rekurencyjnych, a w szczególności architektury LSTM (Long Short-Term
+Memory) przez Hochreitera i Schmidhubera [9], umożliwiło modelowanie nieliniowych
+zależności długoterminowych. Istotnym postępem w modelowaniu sekwencyjnym było
+zastosowanie dwukierunkowości (BiLSTM) [10] oraz mechanizmów uwagi (Attention
+Mechanism) [11], które umożliwiły dynamiczne ważenie istotności historycznych zdarzeń
+rynkowych.
+2.2. WIDZENIE KOMPUTEROWE W ANALIZIE RYNKÓW FINANSOWYCH
+Równolegle rozwinął się nurt badawczy traktujący prognozowanie cen jako zadanie
+rozpoznawania wzorców wizualnych. Inwestorzy giełdowi od stuleci posługują się wy-
+kresami świecowymi (candlestick charts), spopularyzowanymi w literaturze zachodniej
+przezNisona[ 14],analizującformacjecenoweiukładygeometryczne.Nowymkierunkiem
+badawczym stała się adaptacja tej heurystyki za pomocą głębokich sieci konwolucyjnych
+(CNN) [15, 6].
+Badania Steinbachera i in. [7] wykazały, że reprezentacja notowań giełdowych w po-
+staci obrazów 2D pozwala sieciom CNN na skuteczną detekcję mikrostruktur rynkowych
+niewidocznych dla klasycznych wskaźników numerycznych. Podobne wnioski sformuło-
+wali Duong i in. [16], demonstrując przydatność głębokich splotów w ocenie siły trendu
+bezpośrednio z wykresów świecowych. Z kolei Kim i Kim [17] zaproponowali pionierski
+model fuzji cech LSTM-CNN integrujący wielowymiarowe szeregi czasowe z wykresami
+świecowymi, dowodząc empirycznie przewagi architektury hybrydowej nad modelami
+14
+
+=== PAGE 15 ===
+jednorodnymi. Najnowsze prace badawcze, takie jak publikacja Lee i in. [18], eksplorują
+nawetmodeledyfuzyjnedogeneratywnegoprognozowaniaewolucjiwykresówgiełdowych.
+2.3. FUZJA MULTIMODALNA I RYGOR METODOLOGICZNY
+Mimo obiecujących rezultatów modeli czysto wizyjnych podejście to niesie ze sobą
+ryzykoutraty precyzyjnych informacjiliczbowych(np. dokładnych wartościwolumenuczy
+relatywnej siły pędu). Odpowiedzią na to wyzwanie jest fuzja multimodalna (Multimodal
+DeepLearning)[ 13],integrującacechywyekstrahowanezgrafikizdanymitabelarycznymi.
+Równie istotny wkład do literatury wnieśli Bailey i in. [19] oraz Marcos Lopez de
+Prado [3], wykazując, że większość dotychczasowych sukcesów publikowanych w lite-
+raturze akademickiej stanowiła rezultat przeuczenia i błędów metodologicznych (błąd
+zaglądania w przyszłość, sztuczne etykietowanie oparte na stałym horyzoncie czasowym,
+brak uwzględnienia kosztów transakcyjnych). Zastosowanie metody potrójnej bariery
+(Triple-BarrierMethod)orazkroczącejoptymalizacjiWalk-ForwardOptimization[ 2,3]sta-
+nowi współcześnie uznaną metodykę referencyjną weryfikacji algorytmów inwestycyjnych.
+Podsumowaniekluczowychpraczzakresusztucznejinteligencji,widzeniakomputerowego
+i fuzji multimodalnej w finansach zestawiono w Tabeli 2.1.
+Autorzy i Źródło Tytuł Publikacji Główny Wkład i Wnioski
+Steinbacher i in.
+(2025) [7]
+Using CNN to Model Stock PricesWykazanie skuteczności modeli CNN
+w klasyfikacji ruchu cen na podstawie
+dwuwymiarowych obrazów wykresów
+giełdowych.
+Duongiin.(2024)[ 16] Investigating Market Strength
+Prediction with CNNs on
+Candlestick Chart Images
+Ewaluacja zdolności głębokich sieci splotowych
+do ekstrakcji sygnałów siły trendu bezpośrednio
+z geometrycznych formacji świecowych.
+Kim i Kim (2019) [17] Forecasting stock prices with
+a feature fusion LSTM-CNN model
+using different representations of
+the same data
+Pionierskie połączenie sieci splotowej (wykresy
+świecowe) z siecią LSTM (szeregi czasowe);
+wykazanie synergii fuzji cech nad modelami
+jednorodnymi.
+Lee i in. (2025) [18]Exploring Diffusion Models for
+Generative Forecasting of Financial
+Charts
+Zastosowanie modeli generatywnych do
+symulacji przyszłych trajektorii wykresów
+cenowych na rynkach kapitałowych.
+Sezer i in. (2020) [6]Financial time series forecasting
+with deep learning: A systematic
+literature review
+Usystematyzowany przegląd ponad 140 prac
+badawczych z lat 2005–2019, dokumentujący
+przewagę architektur głębokich nad klasyczną
+ekonometrią.
+Tabela 2.1. Przegląd publikacji z zakresu sztucznej inteligencji
+i widzenia komputerowego w finansach
+
+=== PAGE 16 ===
+Część II
+Część badawcza
+
+=== PAGE 17 ===
+3. METODOLOGIA, INŻYNIERIA DANYCH I MODEL
+WIZYJNY (CNN)
+W części badawczej pracy przedstawiono całościowy proces pozyskiwania danych,
+inżynierii cech, konstrukcji reprezentacji wielomodalnych oraz rygorystycznej ewaluacji
+systemówtransakcyjnychwśrodowiskusymulującymwarunkirzeczywistegobrokeraECN
+(ang.Electronic Communication Network).
+3.1. ZARZĄDZANIE RYZYKIEM I SYMULACJA MIKROSTRUKTURY RYNKU
+(EVENT-DRIVEN)
+Tradycyjne modele ekonometryczne często przyjmują uproszczone założenia o na-
+tychmiastowym księgowaniu zysków i pomijaniu kosztów transakcyjnych. Aby uzyskać
+realistyczne wyniki o wysokiej wartości aplikacyjnej, zaimplementowano w pełni zdarze-
+niowy silnik symulacji giełdowej (Event-Driven Backtester) odzwierciedlający strukturę
+mikrorynkową oraz rygorystyczne zasady zarządzania kapitałem [3]:
+1. Zarządzanie kapitałem (Fixed Fractional Risk):Zastosowano podejście ułamko-
+wego ryzyka portfela, alokując stałe 2% bieżącego kapitału na pojedynczą transakcję.
+Wielkość pozycji (Vpos) wyznaczano dynamicznie na podstawie odległości do zlecenia
+Stop Loss:
+Vpos = C·r risk
+dSL
+(3.1)
+gdzie C oznacza bieżący kapitał portfela,rrisk = 0,02 przyjętą frakcję ryzyka na
+transakcję (2%), adSL oznacza względną odległość do poziomu Stop Loss wyrażoną
+jako ułamek ceny wejścia (dSL =|P entry −P SL|/Pentry = 0,01). Dla pary EUR/USD
+przyjęto ustandaryzowany dystans Stop Loss równy 1% ceny (odpowiadający przecięt-
+nej 14-dniowej zmienności ATR dla tego instrumentu), co przy ryzyku 2% kapitału
+ustala bazową ekspozycję rynkową na poziomie dwukrotności dostępnych środków.
+2. Zarządzanie depozytem i kontrola wolnych środków (Free Margin Constraint):
+Przyjętostandardowądlarynkuwalutowegodźwignię1:50,cowymuszazamrożenie2%
+wartościnominalnejpozycjijakodepozytuzabezpieczającego(Margin).Wprowadzono
+twardą regułę bezpieczeństwa: jeśli suma zablokowanego depozytu we wszystkich
+otwartych transakcjach przekracza 80% dostępnego kapitału, kolejne sygnały kupna są
+17
+
+=== PAGE 18 ===
+automatycznie blokowane z powodu ograniczenia depozytu zabezpieczającego (Free
+Margin Constraint).
+3. Spread Bid-Ask:Symulacja wymusza realizację zleceń po gorszej cenie rynkowej.
+Otwarcie pozycji następuje po cenie Ask (Pentry =P close +Spread ), gdzie wielkość
+spreadu przyjęto na poziomie 1,5 pipsa (0,00015), co odsuwa poziom Take Profit
+i przybliża Stop Loss.
+4. Koszty przetrzymania pozycji (Rollover Swap):Zgodnie z realiami międzybankowy-
+mi za każdy dzień przetrzymania pozycji przez noc naliczano ujemne punkty swapowe
+w wysokości 0,005% dziennie, pomniejszając ostateczny zwrot netto z transakcji.
+5. Prowizja instytucjonalna:Przy każdej transakcji naliczana była prowizja maklerska
+w wysokości 0,007% wartości obrotu.
+6. Realistyczny wektor czasu:Zysk lub strata z transakcji trafia na saldo rachunku
+dopiero w dniu faktycznego wyjścia z pozycji (dotknięcie bariery TP, SL lub timeout),
+co całkowicie eliminuje błąd natychmiastowego reinwestowania niezrealizowanych
+zysków.
+3.2. POZYSKIWANIE DANYCH: KOSZYK WALUTOWY G10 I UCZENIE
+TRANSFEROWE
+Głębokie sieci konwolucyjne przetwarzające obrazy wymagają dziesiątek tysięcy pró-
+bek, aby uniknąć przeuczenia i posiąść zdolność generalizacji formacji geometrycznych.
+Pojedyncza para walutowa na interwale dziennym (1D) w okresie 10 lat dostarcza jedynie
+około 2500 świec, co stanowi zbyt mały zbiór dla sieci o dziesiątkach tysięcy parametrów.
+Aby zapobiec problemowi deficytu danych treningowych, w pracy zastosowano po-
+dejście uczenia transferowego pomiędzy aktywami (Cross-Asset Transfer Learning). Do
+budowy głównego korpusu wiedzy wykorzystano reprezentatywny koszyk 10 najbardziej
+płynnych par walutowych świata, sklasyfikowanych przez Bank Rozrachunków Między-
+narodowych (BIS, ang.Bank for International Settlements) [1] jako tzw.G10 Currency
+Universe:
+— 7pargłównych(TheMajors):EUR/USD,GBP/USD,USD/JPY,AUD/USD,USD/CAD,
+USD/CHF, NZD/USD.
+— 3 najpłynniejsze pary krzyżowe (Top Minor Crosses): EUR/GBP, EUR/JPY, GBP/JPY.
+Szczegółowącharakterystykęinstrumentówwchodzącychwskładkoszykabadawczego
+oraz strukturę wygenerowanych próbek zestawiono w Tabeli 3.1.
+18
+
+=== PAGE 19 ===
+Para Walutowa Typ Instrumentu Udział BIS 2022 Średni Spread [pipsy] Liczba Okien (20D) Próbki Zyskowne (TP: 1)
+EUR/USD Główna (Major) 22,7% 1,5 2542 802 (31,55%)
+USD/JPY Główna (Major) 13,5% 1,5 2542 902 (35,48%)
+GBP/USD Główna (Major) 9,5% 1,8 2542 795 (31,27%)
+AUD/USD Główna (Major) 6,4% 1,8 2542 781 (30,72%)
+USD/CAD Główna (Major) 5,5% 2,0 2542 886 (34,85%)
+USD/CHF Główna (Major) 3,9% 1,8 2542 762 (29,98%)
+NZD/USD Główna (Major) 1,7% 2,2 2542 809 (31,83%)
+EUR/GBP Krzyżowa (Cross) 2,0% 1,8 2543 775 (30,48%)
+EUR/JPY Krzyżowa (Cross) 1,9% 2,0 2543 836 (32,87%)
+GBP/JPY Krzyżowa (Cross) 1,4% 2,2 2543 829 (32,60%)
+Łącznie (Korpus G10)–68,5%–25423 8177 (32,16%)
+Tabela 3.1. Struktura koszyka badawczego G10 Currency Universe oraz rozkład klas w wygenero-
+wanym korpusie
+Surowe notowania dzienne w formacie OHLCV (Open, High, Low, Close, Volume)
+pozyskano za pomocą interfejsu API Yahoo Finance (bibliotekayfinance) dla 10-letniego
+okresuod2016do2026roku.DaneujednoliconodostrefyczasowejUTC,alukiwynikające
+ze świąt bankowych oraz weekendów oczyszczono z wartości pustych (NaN).
+Z perspektywy rygoru inżynierii danych decydująca była właściwa sekwencja obliczeń:
+wskaźniki analizy technicznej (SMA-10, SMA-20, RSI-14, MACD, ATR-14) wyznaczono
+na pełnych, ciągłych szeregach czasowych przed etapem podziału na okna. Pozwoliło to
+wyeliminować zjawisko braku danych początkowych (cold-start) dla oscylatorów o dłu-
+gich oknach rozbiegowych. Po usunięciu początkowych wierszy rozbiegowych szeregi
+pocięto z jednodniowym krokiem przesunięcia (stride= 1) na 20-dniowe okna obserwacji,
+uzyskującłączniespójnąbazę25423próbekdziennych.Takidobórdanychumożliwiłmo-
+delowiwizyjnemupoznanieuniwersalnejgeometriiświecowejwzróżnicowanychreżimach
+rynkowych (trendy, kryzysy, konsolidacje). Następnie ostateczną weryfikację rynkową
+przeprowadzono wyłącznie na danych niewidzianych (Out-of-Sample) dla głównej pary
+walutowejEUR/USD.
+3.3. INŻYNIERIA CECH I REPREZENTACJE WIELOMODALNE
+Dla każdego 20-dniowego okna obserwacji (Sliding Window) wygenerowano równo-
+legle dwie komplementarne reprezentacje wejściowe dopasowane do specyfiki modułów
+uczących:
+3.3.1. Reprezentacja wizualna: Wielopanelowy wykres świecowy (224×224 px)
+Wykresy generowano w trybie bezinterfejsowym (ang.headless) za pomocą biblioteki
+mplfinancena jednolitym, czarnym tle. Zgodnie z założeniami metodycznymi zrezygnowa-
+nozrenderowaniajakichkolwiekosiwspółrzędnych,siatekpodziałuorazetykiettekstowych
+19
+
+=== PAGE 20 ===
+(axisoff = True), eliminując ryzyko dopasowania wag filtrów splotowych do artefaktów
+numerycznych. Każdy obraz podzielono na 4 wyspecjalizowane panele w proporcjach
+wysokości4 : 1 : 1 : 1:
+1. Panel główny (Panel 0, udział wysokości: 4/7):Świece japońskie (zielone dla świec
+wzrostowych, czerwone dla spadkowych) oraz wygładzone linie prostych średnich
+kroczących (SMA, ang.Simple Moving Average) SMA-10 i SMA-20. Wartości cenowe
+w oknie poddano lokalnej normalizacji Min-Max do przedziału[0,1]:
+pnorm,t = pt −min k∈W (Lowk)maxk∈W (Highk)−min k∈W (Lowk) (3.2)
+dla pt ∈ {Opent,High t,Low t,Close t,SMA10 t,SMA20 t}. Dzięki wspólnemu skalo-
+waniu minimum i maksimum okna zachowano autentyczne proporcje korpusów i cieni
+świec oraz ich wzajemne relacje do średnich.
+2. Panel wolumenu (Panel 1, udział wysokości: 1/7):Wstęgi słupkowe wolumenu
+znormalizowane względem skrajnych wartości wolumenu w oknie:Vnorm,t = (V t −
+Vmin)/(Vmax −V min).
+3. Panel oscylatora RSI (Panel 2, udział wysokości: 1/7):14-okresowy wskaźnik Rela-
+tive Strength Index (żółta linia ciągła) przeskalowany liniowo do[0,1]jako RSIt/100.
+4. Panel wskaźnika MACD (Panel 3, udział wysokości: 1/7):Linia oscylatora MACD
+opracowanego przez Appela [20] (ang.Moving Average Convergence Divergence,
+wyznaczanajakoróżnicaśrednichEMA-12iEMA-26,kolorcyjan)orazliniasygnałowa
+(9-okresowa średnia wykładnicza EMA, kolor magenta), przeskalowane zakresem
+Min-Max do przedziału[0,1].
+WykresyzapisywanojakobezstratneplikigraficznePNG,anaetapieładowaniadanych
+przez klasęCandlestickDataset poddawano je deterministycznemu potokowi transfor-
+macji w bibliotecetorchvision:
+1. Konwersja RGB:Plik graficzny wczytywano za pomocą biblioteki PIL i rzutowano na
+3-kanałową przestrzeń barwną (convert("RGB")).
+2. Skalowanie wymiarów:Operacja transforms.Resize((224, 224)) sprowadzała
+siatkę pikseli do docelowego formatu wejściowego sieci splotowej.
+3. Normalizacja kanałowa:Wartości pikseli konwertowano do tensora zmiennoprze-
+cinkowego (transforms.ToTensor() ) w zakresie[0,1], a następnie standaryzowano
+kanałowo:
+xnorm = x−µ channel
+σchannel
+(3.3)
+z parametramiµ= [0,485,0,456,0,406] oraz σ= [0,229,0,224,0,225] . Parametry te,
+wywodzące się ze zbioru ImageNet, zachowano celowo jako standardową konwencję
+inicjalizacyjną wejścia w bibliotecetorchvision; pomimo syntetycznego charakteru
+20
+
+=== PAGE 21 ===
+wykresów renderowanych na jednolitym tle, przesunięcie wartości pikseli do zakresu
+o ujemnej średniej zapobiega nasyceniu początkowych filtrów splotowychConv2d(3,
+16)i stabilizuje proces optymalizacji wag od pierwszych epok uczenia.
+Wykluczenie augmentacji geometrycznej.W klasycznych zagadnieniach widzenia kom-
+puterowego (np. klasyfikacji obiektów świata rzeczywistego) powszechnym standardem
+jest augmentacja zbioru treningowego (Data Augmentation) poprzez losowe transformacje
+afiniczne, takie jak odbicia lustrzane (Horizontal Flip), losowe obroty (Rotation) czy przy-
+cinanie (Random Crop). W analizie wykresów finansowych zastosowanie takich heurystyk
+stanowi błąd metodyczny, ponieważ odbicie lustrzane w osi poziomej odwraca relacje
+przyczynowo-skutkowe w czasie, natomiast transformacje w osi pionowej zniekształcają
+kierunek trendu oraz relacje popytu i podaży. Z tego względu zrezygnowano ze sztucz-
+nej augmentacji geometrycznej, zachowując nienaruszoną strukturę danych rynkowych.
+Przykładową wygenerowaną próbkę wielopanelową przedstawiono na Rysunku 3.1.
+Rys. 3.1. Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary EUR/USD:
+panel świec z nałożonymi SMA-10 i SMA-20, panel wolumenu, panel oscylatora RSI-14 oraz panel
+oscylatora MACD
+3.3.2. Reprezentacja tabelaryczna: Znormalizowany tensor cech (20×11)
+Równolegle dla modułu rekurencyjnego przygotowano dwuwymiarowy tensor nume-
+ryczny o wymiarach 20 kroków czasowych na 11 cech technicznych. Zastosowano lokalną
+standaryzację statystyczną w oknie 20-dniowym względem średniejµClose i odchylenia
+standardowegoσ Close ceny zamknięcia:
+21
+
+=== PAGE 22 ===
+— Ceny i średnie kroczące (6 cech):Standaryzowane względem rozkładu ceny zamknię-
+cia w oknie:
+xprice,t = pt −µ Close
+σClose +ϵ (3.4)
+dlap∈ {Open,High,Low,Close,SMA 10,SMA 20}.
+— Wolumen transakcyjny (1 cecha):Standaryzowany średnią i odchyleniem wolumenu:
+Vnorm,t = (Vt −µ V )/(σV +ϵ).
+—Oscylator RSI (1 cecha):Znormalizowany liniowo: RSInorm,t =RSI t/100.
+— Dynamika MACD (2 cechy):Skalowane odchyleniem cenowym:MACDt/(σClose +ϵ)
+oraz Signalt/(σClose +ϵ).
+— Zmienność względna ATR (1 cecha):Udział procentowy zmienności True Range
+względem średniej ceny: ATRt/(µClose +ϵ).
+gdzie ϵ= 10 −8 jest numeryczną stałą stabilizującą, zapobiegającą dzieleniu przez zero
+w okresach zaniku zmienności rynkowej.
+3.3.3. Etykietowanie metodą potrójnej bariery (Triple-Barrier Method)
+Do każdego 20-dniowego okna przypisano etykietę decyzyjną na podstawie metody
+potrójnej bariery (Triple-Barrier Method) zaproponowanej przez Lopeza de Prado [3],
+skorelowaną ze wskaźnikiem zmiennościATR (Average True Range)o okresie 14 dni [5]
+wyznaczonym na ostatniej świecy okna dla ceny wejściaPentry =P close +Spread:
+— Bariera Take Profit (klasa 1: Buy):Wybicie w przód poziomuPentry + 2,0×ATR
+przed dotknięciem bariery Stop Loss w horyzoncie 20 dni.
+— Bariera Stop Loss (klasa 0: No-Buy):Dotknięcie poziomuPentry −1,0×ATR przed
+zrealizowaniem zysku lub upływ maksymalnego horyzontu 20 dni giełdowych (time-
+out).
+— Eliminacja Intrabar Ambiguity:W przypadku wystąpienia świecy o wysokiej zmien-
+ności, której cienie w tym samym dniu naruszyły zarówno poziom TP, jak i SL, trans-
+akcja była traktowana konserwatywnie jako Stop Loss, co zabezpieczyło zbiór przed
+błędem zaglądania w przyszłość.
+W całym korpusie 25423 próbek uzyskano 8177 próbek klasy pozytywnej (32,16%) oraz
+17246 próbek klasy negatywnej (67,84%), co wiernie odzwierciedla naturalną rynkową
+dysproporcję pomiędzy rzadkimi impulsami silnego trendu a fazami konsolidacji.
+Całościowy przepływ danych w potoku przetwarzania, od surowych notowań do zsyn-
+chronizowanych par modalności, przedstawiono na Rysunku 3.2.
+22
+
+=== PAGE 23 ===
+1. Pozyskanie Surowych Notowań OHLCV (2016–2026)
+Koszyk 10 najbardziej płynnych par walutowych
+G10 Universe (Yahoo Finance API, interwał 1D)
+2. Ciągłe Wyznaczanie Wskaźników Technicznych
+SMA-10, SMA-20, RSI-14, MACD (12, 26, 9), ATR-14
+na pełnych szeregach (eliminacja błędu cold-start)
+3. Segmentacja w Oknach Przesuwnych
+Długość okna obserwacji:W= 20 dni, krok przesunięcia:stride= 1 dzień
+Ścieżka Wizyjna (2D)
+•Silnik graficznymplfinance
+(headless)
+•4 panele: Świece+SMA, Vol, RSI,
+MACD
+•Usunięcie osi i siatek (axisoff)
+•Normalizacja Min-Max do
+przedziału[0,1]
+Wyjście: Tensor RGB3×224×224
+Ścieżka Numeryczna (1D)
+•Wektor 11 cech technicznych
+w oknie
+•Standaryzacja Z-Score cen
+i wolumenu
+•Normalizacja oscylatora: RSIt/100
+•Zmienność względna ATR/µClose
+Wyjście: Tensor cech20×11
+4. Etykietowanie: Metoda Potrójnej Bariery (Triple-Barrier Method)
+Bariera górna (+2,0×ATR ) − →Klasa 1 (Buy)
+Bariera dolna (−1,0×ATR) lub upływ horyzontu czasowego− →Klasa 0 (No-Buy)
+Zunifikowana Baza Danych: 25423 Próbki Wielomodalne
+Każda próbka: ⟨Obraz(3×224×224),Tensor(20×11),Etykietay∈ {0,1}⟩
+Rys. 3.2. Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych
+23
+
+=== PAGE 24 ===
+3.4. ARCHITEKTURA MODELU WIZYJNEGO CANDLESTICKCNN
+Pierwszym modułem bazowym w systemie multimodalnym jest sieć odpowiedzialna
+za przetwarzanie graficznych reprezentacji rynku. Zaprojektowano autorską architekturę
+CandlestickCNNzamiaststosowaniagotowycharchitekturogólnegoprzeznaczenia,takich
+jakResNet-18[ 8].ModeletrenowanenazbiorzeImageNetzawierająmilionywagwyspecja-
+lizowanych w detekcji faktur świata organicznego (np. sierść, liście). Wykresy giełdowe są
+natomiastsyntetycznymiobrazamigeometrycznymiowysokimstopniuregularności,gdzie
+nadmiernie sparametryzowane sieci prowadzą do szybkiego przeuczenia na jednolitym tle.
+Zaimplementowana sieć składa się z 4 bloków splotowych:
+— Blok 1:Conv2d (3→16 , jądro 3×3 , padding 1)→ BatchNorm2d → ReLU →
+MaxPool2d (2×2).
+— Blok 2:Conv2d (16→32 , jądro3×3 , padding 1)→ BatchNorm2d → ReLU →
+MaxPool2d (2×2).
+— Blok 3:Conv2d (32→64 , jądro3×3 , padding 1)→ BatchNorm2d → ReLU →
+MaxPool2d (2×2).
+— Blok 4:Conv2d (64→128 , jądro3×3 , padding 1)→ BatchNorm2d → ReLU →
+MaxPool2d (2×2).
+Wyjście z ostatniej warstwy splotowej jest spłaszczane do wektora o rozmiarze25088
+cech przestrzennych(128×14×14 ). W wariancie klasyfikacyjnym wektor ten trafia do
+warstwy liniowej o 64 neuronach, regularyzowanej warstwą Dropout (p= 0,3 ), a następnie
+do wyjściowej warstwy decyzyjnej z aktywacją Softmax.
+Szczegółową strukturę warstw, wymiary tensorów pośrednich oraz liczbę parametrów
+uczonych modeluCandlestickCNNprzedstawiono w Tabeli 3.2.
+24
+
+=== PAGE 25 ===
+Blok / Warstwa Operacje i Parametry Warstwy Wymiar Wejściowy Wymiar Wyjściowy Liczba Parametrów
+Wejście Tensor obrazu RGB –3×224×2240
+Blok Splotowy 1
+Conv2d (3→16, jądro3×3, pad 1)3×224×224 16×224×224448
+BatchNorm2d(16)16×224×224 16×224×22432
+Aktywacja ReLU16×224×224 16×224×2240
+MaxPool2d (okno2×2, krok 2)16×224×224 16×112×1120
+Blok Splotowy 2
+Conv2d (16→32, jądro3×3, pad 1)16×112×112 32×112×1124640
+BatchNorm2d(32)32×112×112 32×112×11264
+Aktywacja ReLU32×112×112 32×112×1120
+MaxPool2d (okno2×2, krok 2)32×112×112 32×56×560
+Blok Splotowy 3
+Conv2d (32→64, jądro3×3, pad 1)32×56×56 64×56×5618496
+BatchNorm2d(64)64×56×56 64×56×56128
+Aktywacja ReLU64×56×56 64×56×560
+MaxPool2d (okno2×2, krok 2)64×56×56 64×28×280
+Blok Splotowy 4
+Conv2d (64→128, jądro3×3, pad 1)64×28×28 128×28×2873856
+BatchNorm2d(128)128×28×28 128×28×28256
+Aktywacja ReLU128×28×28 128×28×280
+MaxPool2d (okno2×2, krok 2)128×28×28 128×14×140
+SpłaszczenieFlatten (128×14×14)128×14×1425088 0
+Suma Szkieletu Splotowego (Ekstrakcja Cech) Wyjście cech: 25088 97920
+Głowica Klasyfikacyjna
+Linear (25 088→64) + ReLU 25088 64 1605696
+Dropout (p= 0,3) 64 64 0
+Linear (64→2) 64 2 130
+Softmax 2 2 0
+Łącznie Model CandlestickCNN Klasyfikacja binarna 1703746
+Tabela 3.2. Topologia warstw, wymiary tensorów i parametryzacja modelu CandlestickCNN
+3.5. IMPLEMENTACJA PROGRAMISTYCZNA I POWTARZALNOŚĆ
+EKSPERYMENTÓW
+Wszystkie moduły projektowanego systemu zaimplementowano w języku Python (wer-
+sja 3.10+) z wykorzystaniem frameworka uczenia głębokiego PyTorch (ze wsparciem
+akceleracji sprzętowej CUDA). Do pobierania historycznych notowań rynkowych wykorzy-
+stano bibliotekęyfinance , przetwarzanie danych tabelarycznych oparto na bibliotekach
+numpy oraz pandas , natomiast bezinterfejsowe renderowanie 4-panelowych wykresów
+świecowych zrealizowano za pomocą bibliotekimplfinance.
+Kompletny kod źródłowy projektu — obejmujący potok inżynierii danych, definicje ar-
+chitektur sieciowych (w tym moduł implementacyjnyCustomCandlestickCNN ), autorski
+silnik symulacji giełdowej oraz procedurę kroczącej walidacji Walk-Forward Optimization
+— został uporządkowany w strukturze modułowej i udostępniony promotorowi w formie
+repozytorium kontroli wersji. Obliczenia treningowe oraz symulacje rynkowe przeprowa-
+dzono na stacji roboczej wyposażonej w procesor Intel Core i7-14700KF, 32 GB pamięci
+RAM (32549 MB) oraz kartę graficzną NVIDIA GeForce RTX 4070 SUPER z 12 GB
+pamięci VRAM (11997 MB).
+
+=== PAGE 26 ===
+4. MODEL NUMERYCZNY (LSTM)
+Drugim modułem bazowym w projektowanym systemie jest sieć przetwarzająca wie-
+lowymiarowe szeregi czasowe. Odpowiada ona za ekstrakcję dynamicznych relacji staty-
+stycznych, które uzupełniają cechy przestrzenne wyodrębniane przez model wizyjny.
+4.1. PRZETWARZANIE SEKWENCYJNE BILSTM I MECHANIZM UWAGI
+Do analizy 11-wymiarowych sekwencji numerycznych w oknach 20-dniowych za-
+projektowano architekturęLSTMBaseline. W odróżnieniu od jednokierunkowych sieci
+rekurencyjnych zastosowano dwukierunkową sieć z pamięcią krótko- i długoterminową
+(BiLSTM, ang.Bidirectional LSTM) [10, 9] o 3 warstwach ukrytych i 128 jednostkach
+ukrytych w każdym kierunku:
+− →ht =LSTM(x t, − − →ht−1), ← −ht =LSTM(x t, ← − −ht+1), h t = [− →ht ; ← −ht ](4.1)
+Podejście dwukierunkowe pozwala sieci analizować zależności wewnątrz 20-dniowego
+oknazarównozperspektywynarastającegotrendu,jakizperspektywypunktudocelowego
+w oknie.
+Aby model nie traktował każdego dnia z jednakową wagą, architekturę rozbudowano
+o addytywny mechanizm uwagi (Additive Attention Mechanism) [11]:
+ut = tanh(Waht +b a), α t = exp(u⊤t va)PT
+k=1 exp(u⊤k va) , c=
+TX
+t=1
+αtht (4.2)
+gdzie Wa ∈R 128×256 oznacza macierz wag projekcji nieliniowej,ba ∈R 128 wektor obcią-
+żeń, va ∈R 128 wektor wag punktacji uwagi,T= 20 określa liczbę kroków czasowych
+w oknie obserwacji,αt to wagi uwagi przypisane poszczególnym dniom, ac∈R 256 to
+zagregowanywektorkontekstu.Mechanizmtenumożliwiamodelowidynamiczneprzypisy-
+wanie wag poszczególnym krokom czasowym i koncentrację na dniach charakteryzujących
+się nagłą zmianą wolumenu lub silnym impulsem zmienności.
+Architekturę przepływu sygnału przez moduł BiLSTM wraz z mechanizmem uwagi
+zilustrowano na Rysunku 4.1.
+26
+
+=== PAGE 27 ===
+x1 ∈R 11 x2 ∈R 11 x3 ∈R 11 . . . x20 ∈R 11
+BiLSTM1 BiLSTM2 BiLSTM3 . . . BiLSTM20
+h1 ∈R 256 h2 ∈R 256 h3 ∈R 256
+. . . h20 ∈R 256
+Addytywny Mechanizm Uwagi (Additive Attention Mechanism)
+Projekcja nieliniowa: ut = tanh(W aht +b a)∈R 128
+Wagi uwagi: αt = exp(u⊤t va)P20
+k=1 exp(u⊤k va) , P20t=1 αt = 1,[α 1, α2, . . . , α20]∈R 20
+Agregacja Kontekstu i Normalizacja Warstwowa (Layer Normalization)
+Wektor kontekstu: c= P20t=1 αtht ∈R 256 − →cnorm =LayerNorm(c)∈R 256
+Głowica Klasyfikacyjna (Wariant Samodzielny)
+Dropout (p= 0,4) → Linear (256→64 ) → ReLU → Linear (64→2 ) → Softmax
+Rys. 4.1. Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi
+i normalizacją warstwową
+4.2. NORMALIZACJA WARSTWOWA I PARAMETRYZACJA MODELU
+LSTMBASELINE
+Wektor kontekstuc uzyskany z addytywnego mechanizmu uwagi stabilizowany jest za
+pomocą normalizacji warstwowej (Layer Normalization) [12]:
+cnorm =LayerNorm(c)(4.3)
+Wyjście modułu numerycznego stanowi zwarty wektor o rozmiarze256 cech sekwen-
+cyjnych( 128×2 ), przygotowany do integracji z modułem wizyjnym w procesie fuzji
+multimodalnej.
+W wariancie samodzielnego klasyfikatora wektor ten jest przekazywany do dedykowa-
+nej głowicy decyzyjnej: warstwy Dropout (p= 0,4 ), warstwy gęstej Linear (256→64 ),
+aktywacji ReLU oraz wyjściowej warstwy decyzyjnej Linear (64→2 ) z aktywacją Soft-
+max.
+Szczegółową topologię warstw, wymiary tensorów pośrednich oraz rozkład wag uczo-
+nych modeluLSTMBaselinezestawiono w Tabeli 4.1.
+
+=== PAGE 28 ===
+Moduł / Warstwa Operacje i Parametry Warstwy Wymiar Wejściowy Wymiar Wyjściowy Liczba Parametrów
+Wejście Tensor sekwencyjny cech –20×110
+BiLSTM (3 warstwy)
+Warstwa 1: BiLSTM (11→128×2, dropout0,4)20×11 20×256144384
+Warstwa 2: BiLSTM (256→128×2, dropout0,4)20×256 20×256395264
+Warstwa 3: BiLSTM (256→128×2)20×256 20×256395264
+Suma Rdzenia Rekurencyjnego BiLSTM Wyjście stanów:20×256934912
+Mechanizm Uwagi Linear (256→128) + Tanh20×256 20×12832896
+Linear (128→1) + Softmax (oś czasu)20×128 20×1129
+Agregacja i Norm.Suma ważona P αtht + LayerNorm(256)20×256256 512
+Suma Ekstrakcji Cech Numerycznych Wektor wyjściowy: 256 968449
+Głowica Klasyfikacyjna
+Dropout (p= 0,4) 256 256 0
+Linear (256→64) + ReLU 256 64 16448
+Linear (64→2) + Softmax 64 2 130
+Łącznie Model LSTMBaseline Klasyfikacja binarna 985027
+Tabela 4.1. Topologia warstw, wymiary tensorów i parametryzacja modelu LSTMBaseline
+28
+
+=== PAGE 29 ===
+5. MODEL HYBRYDOWY I FUZJA MULTIMODALNA
+Głównymodułdecyzyjnyprojektowanegosystemustanowiarchitekturadwustrumienio-
+wejfuzjimultimodalnej,integrującacechywyekstrahowaneniezależniezdomenywizualnej
+(wykresy świecowe) oraz domeny numerycznej (szeregi czasowe) [13]. W trakcie prac
+implementacyjnych zidentyfikowano i rozwiązano dwa istotne wyzwania architektoniczne
+związane ze stabilnością fuzji multimodalnej.
+5.1. ARCHITEKTURA FUZJI PÓŹNEJ (LATE FUSION)
+W pracy zastosowano paradygmat fuzji późnej (Late Fusion) [13]. W odróżnieniu od
+wczesnej fuzji (polegającej na próbie kodowania cech w surowych kanałach obrazu), fuzja
+późna pozwala wyspecjalizowanym modułom bazowym (CandlestickCNN oraz LSTMBa-
+seline) na niezależną ekstrakcję optymalnych cech reprezentatywnych dla swojej domeny.
+Dopiero wysokopoziomowe wektory reprezentacji są łączone i przekazywane do wspólnej
+głowicy decyzyjnej.
+5.2. ZJAWISKO GŁODZENIA GRADIENTU (GRADIENT STARVATION) I CNN
+BOTTLENECK
+Pierwszeeksperymentyopartena bezpośredniejkonkatenacjiwektorów cechwykazały
+krytyczny problem dysproporcji wymiarowości:
+— Moduł konwolucyjny (CNN) po spłaszczeniu map cech generował wektor o rozmiarze
+25088.
+— Moduł rekurencyjny (BiLSTM) po mechanizmie uwagi dostarczał wektor o rozmiarze
+256.
+W połączonym wektorze cechy wizualne stanowiły niemal 99% wszystkich wejść klasyfi-
+katora. W procesie wstecznej propagacji błędu gradienty z warstwy w pełni połączonej
+były niemal całkowicie zdominowane przez wagi powiązane z obrazem, marginalizując
+wpływ cech numerycznych. Zjawisko to w literaturze uczenia głębokiego definiowane jest
+jakogłodzeniegradientu(gradientstarvation;zbliżonemechanizmyokreślanesąrównież
+mianem zdominowania modalności).
+29
+
+=== PAGE 30 ===
+Aby przywrócić symetrię informacyjną, zaprojektowano warstwę redukującą wymiaro-
+wość wyjścia splotowego:CNN Bottleneck:
+xbottleneck =BN
+ 
+ReLU(Wbxcnn +b b)
+
+(5.1)
+gdzie Wb ∈R 256×25 088oznaczamacierzwagprojekcjiliniowej, bb ∈R 256wektorobciążeń,
+a BNoperację normalizacji wsadowej (BatchNorm1d). Warstwa ta redukuje reprezentację
+wizualną do rozmiaru 256 cech, dzięki czemu fuzja realizowana jest przez konkatenację
+równolicznych wektorów:
+xfused = [xbottleneck ;x lstm]∈R 512 (5.2)
+Głowica fuzji składa się z warstwy gęstej (512 neuronów na 256), normalizacji wsadowej,
+aktywacjiReLU,warstwyDropout( p= 0,4 )orazwyjściowejwarstwyliniowejgenerującej
+prawdopodobieństwa a posteriori.
+Kompletnąarchitekturędwustrumieniowejfuzjimultimodalnejwrazzwyodrębnieniem
+modułu kompresującego CNN Bottleneck przedstawiono na Rysunku 5.1.
+30
+
+=== PAGE 31 ===
+Wejście Wizyjne (2D)
+Obraz świecowy RGB:3×224×224
+CandlestickCNN
+4 bloki splotowe
+(Conv2d, BN, MaxPool)
+Wagi zamrożone po Fazie 1
+Wyjście cech:25088( 128×14×14 )
+CNN Bottleneck (Uczony)
+Linear (25 088→256 )
++ ReLU + BatchNorm1d
+Wektor wizyjny:xbottleneck ∈R 256
+Wejście Numeryczne (1D)
+Tensor szeregu czasowego:20×11
+LSTMBaseline (3× BiLSTM)
+Dwukierunkowa rekurencja w czasie
+Wagi zamrożone po Fazie 1
+Stany ukryte: 20×256 (128×2 )
+Mechanizm Uwagi i LayerNorm
+Additive Attention + LayerNorm(256)
+Wagi zamrożone po Fazie 1
+Wektor kontekstu: xlstm ∈R 256
+Konkatenacja Wektorów Cech (Fuzja Późna / Late Fusion)
+xfused = [x bottleneck ;x lstm]∈R 256+256 =R 512
+Głowica Decyzyjna Fuzji (Uczona w Fazie 2)
+Linear (512→256 ) → BatchNorm1d(256) → ReLU → Dropout (p= 0,4 )
+Linear (256→2 ) → Softmax →[P(No-Buy), P(Buy)]
+Legenda:
+Zamrożone szkielety bazowe (Faza 1) Warstwy uczone w procesie fuzji (Faza 2)
+Rys. 5.1. Architektura dwustrumieniowej fuzji multimodalnej Hybrid_CNN_LSTM z warstwą
+kompresującą CNN Bottleneck i procedurą Treningu Dwufazowego
+31
+
+=== PAGE 32 ===
+5.3. ASYNCHRONICZNE PRZEUCZENIE I TRENING DWUFAZOWY
+(TWO-STEP TRAINING)
+Drugim zdiagnozowanym wyzwaniem była wyraźna dysproporcja tempa zbieżności
+obu gałęzi sieci podczas równoczesnego treningu od podstaw (end-to-end):
+— Moduł wizyjny CNN ze względu na wyraziste krawędzie świec uczył się filtrów splo-
+towych bardzo szybko, osiągając optymalną dokładność po około 12–15 epokach, po
+czym zaczynał ulegać przeuczeniu na specyfice próbek treningowych.
+— Moduł BiLSTM z mechanizmem uwagi na zaszumionych szeregach liczbowych potrze-
+bował ponad 40 epok do znalezienia optymalnych wag kontekstu.
+Równoczesny trening prowadził do sytuacji, w której mechanizm wczesnego zatrzymania
+(Early Stopping) przerywał uczenie w momencie, gdy moduł numeryczny nie osiągnął
+jeszcze zbieżności.
+Rozwiązaniem tego problemu było wdrożenie proceduryTreningu Dwufazowego
+(Two-Step Training):
+1. Faza 1 (Niezależne uczenie modułów bazowych):Sieć CandlestickCNN oraz sieć
+LSTMBaseline były optymalizowane osobno na zadaniu klasyfikacji rynkowej, z indy-
+widualnie dobranymi hiperparametrami i współczynnikami uczenia, aż do osiągnięcia
+minimum błędu walidacyjnego.
+2. Faza2(Zamrożeniewagifuzjamultimodalna):Wyuczonewagimodułówbazowych
+zostały zamrożone (Freezing Backbones), wyłączając obliczanie dla nich gradientów.
+W drugiej fazie trenowano wyłącznie moduł CNN Bottleneck oraz wspólną głowicę
+decyzyjną. Pozwoliło to modelowi skupić się wyłącznie na odkrywaniu zależności
+synergicznych pomiędzy wyekstrahowanymi uprzednio cechami obrazu i szeregów
+czasowych.
+5.4. FUNKCJA STRATY: FOCAL LOSS WAŻONA STOPĄ ZWROTU
+Ze względu na naturalną asymetrię rynkową (gdzie silne wybicia cenowe występują
+rzadziej niż okresy konsolidacji), klasyczna funkcja straty Cross-Entropy faworyzuje pa-
+sywnośćmodelu.WpracyzastosowanofunkcjęFocalLoss[ 21]zdynamicznymważeniem
+wartością bezwzględną zwrotu z transakcji:
+FL(p, y) =−αy(1−p y)γ log(py)×
+
+1 + 3·min
+ ∆P100  ,1  (5.3)
+gdzie py =p dla klasy pozytywnej (y= 1 ) orazpy = 1−p dla klasy negatywnej (y= 0 ),
+p∈[0,1] oznacza modelowane prawdopodobieństwo a posteriori, parametrαy równo-
+waży dysproporcję klas w zbiorze, parametr skupieniaγ= 2,0 obniża wagę łatwych do
+32
+
+=== PAGE 33 ===
+sklasyfikowaniapróbekszumowych,zmuszającsiećdokoncentracjinapunktachzwrotnych
+o wysokiej dynamice cenowej (zarówno silnych falach trendowych, jak i gwałtownych
+fałszywych wybiciach generujących dotkliwe straty), natomiast∆P oznacza procentową
+stopę zwrotu z transakcji wyznaczaną jako:
+∆P= Pexit −P entry
+Pentry
+×100(5.4)
+gdzieP entry orazP exit oznaczają odpowiednio cenę otwarcia oraz zamknięcia pozycji.
+Szczegółowezestawieniehiperparametrówtreningowych,konfiguracjioptymalizatorów
+oraz rozkładu parametrów uczonych dla wszystkich analizowanych wariantów architekto-
+nicznych przedstawiono w Tabeli 5.1.
+Hiperparametr / Cecha Treningu CandlestickCNN LSTMBaseline Hybrid_CNN_LSTM
+Modalność Wejściowa Obraz RGB (3×224×224) Tensor (20×11) Obraz RGB + Tensor cech
+Optymalizator Adam [22] Adam [22] Adam [22]
+Współczynnik Uczenia (Learning Rate)1×10 −4 1×10 −3 5×10 −4 (Faza 2)
+Rozmiar Partii (Batch Size) 32 32 32
+Współczynnik Dropout0,3 0,4 0,4
+Metoda Normalizacji Batch Normalization Layer Normalization BatchNorm + LayerNorm
+Funkcja Straty Focal Loss (γ= 2,0) Focal Loss (γ= 2,0) Return-Weighted Focal Loss
+Wczesne Zatrzymanie (Patience) 4 epoki 4 epoki 4 epoki
+Procedura Uczenia Jednofazowa Jednofazowa Dwufazowa (Two-Step)
+Parametry Zamrożone (Backbones) 0 0 1066369
+Parametry Uczone (Aktywne) 1703746 985027 6555650
+Łączna Liczba Parametrów 1703746 985027 7622019
+Tabela 5.1. Zestawienie hiperparametrów treningowych i specyfikacji optymalizacyjnej badanych
+modeli
+
+=== PAGE 34 ===
+6. EWALUACJA RYNKOWA I BADANIE ABLACYJNE
+(WALK-FORWARD OPTIMIZATION)
+Wiarygodna ocena algorytmicznych systemów transakcyjnych w środowisku niesta-
+cjonarnym wymaga metodologii wykluczającej wszelkie formy błędu przeszukiwania
+danych (data snooping bias) [3]. W rozdziale tym przedstawiono wyniki eksperymentów
+rynkowych przeprowadzonych w procedurze kroczącej walidacji z oknem rozszerzającym
+się (Walk-Forward Optimization) [2] na danych całkowicie niewidzianych (Out-of-Sample)
+dla benchmarkowej pary walutowejEUR/USD.
+6.1. METODOLOGIA KROCZĄCEJ WALIDACJI WALK-FORWARD
+(EXPANDING WINDOW)
+Klasycznawalidacjakrzyżowa( k-foldcross-validation),powszechniestosowanawzada-
+niachwidzeniakomputerowego,wanalizieszeregówfinansowychprowadzidokrytycznego
+błędu metodologicznego (przecieku informacji z przyszłości, ang.lookahead bias): losowe
+mieszanie próbek powoduje, że model uczy się na danych z przyszłości, aby prognozować
+przeszłość [3].
+Aby zagwarantować pełną zgodność z wektorem czasu, zaimplementowano proce-
+duręWalk-Forward Optimization (WFO)z oknem rozszerzającym się (Expanding
+Window) [2]. Całość 10-letniego korpusu danych (2016–2026) podzielono na 3 kolejne,
+nienakładające się na siebie fazy ewaluacyjne:
+— Fold 1:Zbiór treningowy: 2016–2022 (60% historii z koszyka G10)→ Ewaluacja
+OOS: sierpień 2022 – listopad 2023 (330 dni transakcyjnych EUR/USD).
+— Fold 2:Zbiór treningowy: 2016–2023 (73% historii z koszyka G10)→ Ewaluacja
+OOS: listopad 2023 – marzec 2025 (331 dni transakcyjnych EUR/USD).
+— Fold 3:Zbiór treningowy: 2016–2025 (86% historii z koszyka G10)→ Ewaluacja
+OOS: marzec 2025 – lipiec 2026 (356 dni transakcyjnych EUR/USD).
+Łącznyhoryzonttestowyobejmujeponad1000dnitransakcyjnych(4latanieprzerwanej
+symulacji rynkowej na danych niewidzianych). W każdym foldzie modele były trenowane
+od podstaw, a następnie poddawane testowi na danych z kolejnego, przyszłego okresu.
+Chronologiczny podział zbioru danych na kolejne rozszerzające się okna treningowe
+oraz testowe segmenty walidacji rynkowej zilustrowano na Rysunku 6.1.
+34
+
+=== PAGE 35 ===
+Oś Czasu (Lata)
+2016 2018 2020 2022 2024 2026
+Fold 1: Trening: 2016–2022 (60% G10) OOS 1 330 dni EUR/USD (VIII 2022 – XI 2023)
+Fold 2: Trening: 2016–2023 (73% G10) OOS 2 331 dni EUR/USD (XI 2023 – III 2025)
+Fold 3: Trening: 2016–2025 (86% G10) OOS 3 356 dni EUR/USD (III 2025 – VII 2026)
+Legenda: Okno treningowe In-Sample (G10 Universe) Ewaluacja rynkowa Out-of-Sample (EUR/USD)
+Rys. 6.1. Harmonogram kroczącej walidacji Walk-Forward Optimization z oknem rozszerzającym
+się (Expanding Window) na parze EUR/USD
+6.2. WYNIKI SYMULACJI FUNDUSZOWEJ NA PARZE EUR/USD
+EwaluacjęprzeprowadzonowwarunkachbrokerskichECNprzykapitalepoczątkowym
+10 000,00USD,zuwzględnieniemstałegoryzyka2%napozycję,wymoguutrzymaniawol-
+nychśrodków(blokadanowychzleceńprzyzaangażowaniuponad80%kapitałuwdepozyt),
+spreadu 1,5 pipsa, dziennych punktów swapowych oraz prowizji maklerskiej 0,007%.
+Otwarcie pozycji uzależniono od przekroczenia skalibrowanego progu prawdopodo-
+bieństwa klasy wzrostowej: 0,60 dla modelu LSTM, 0,70 dla CNN oraz 0,75 dla modelu
+hybrydowego. Progi te zostały dobranea priorina zbiorze walidacyjnymIn-Samplekaż-
+dego foldu w celu maksymalizacji wskaźnika precyzji (Precision), co wyklucza błąd
+przeszukiwania danych i dopasowywania hiperparametrów do zbioru testowego. Wyższy
+próg decyzyjny dla architektury hybrydowej wymusza zgodność sygnałów z obu gałęzi
+sieci przed realizacją zlecenia, co eliminuje pozycje o niskiej pewności. Dynamikę nara-
+stania kapitału oraz liczbę zrealizowanych transakcji w poszczególnych oknach testowych
+Out-of-Sample zestawiono w Tabeli 6.1.
+Model / Okres Fold 1 (2022–2023) Fold 2 (2023–2025) Fold 3 (2025–2026) Skumulowany Zwrot (ROI)
+LSTM12 409,57USD (53 tr.)11 459,07USD (24 tr.)11 459,07USD (0 tr.)+14,59%(+1 459,07USD)
+CNN10 000,00USD (0 tr.)11 419,86USD (31 tr.)12 456,46USD (13 tr.)+24,56%(+2 456,46USD)
+Hybrid13 056,68USD (34 tr.)14 735,43USD (34 tr.)15 153,90USD (13 tr.)+51,54%(+5 153,90USD)
+*Liczby w nawiasach oznaczają liczbę zrealizowanych transakcji (tr.) w danym oknie testowym OOS.
+Tabela 6.1. Przebieg kapitału w kolejnych oknach Out-of-Sample dla pary EUR/USD
+AnalizadynamikitransakcyjnejwposzczególnychfazachWFOujawniaistotneróżnice
+w adaptacji architektur do zmieniających się reżimów makroekonomicznych:
+— Fold 1 (2022–2023):Okres ten charakteryzował się gwałtownym, jednostronnym
+trendem aprecjacji dolara amerykańskiego wywołanym cyklem podwyżek stóp pro-
+centowych przez Rezerwę Federalną. W tych warunkach sieć CNN nie zawarła ani
+jednej transakcji (0 tr., kapitał nienaruszony10 000,00USD). Konserwatywny próg
+prawdopodobieństwa (0,70) w połączeniu z brakiem czytelnych formacji odwrócenia
+35
+
+=== PAGE 36 ===
+trendu uchronił model wizyjny przed stratami na fałszywych sygnałach. Z kolei model
+LSTM zrealizował 53 transakcje, osiągając zysk12 409,57USD.
+— Fold 2 (2023–2025):W fazie przejścia do szerokiej konsolidacji rynkowej wszystkie
+trzymodelewykazałyaktywność.JednakżemodelLSTMzanotowałobsunięciekapitału
+(spadek do11 459,07USD), podczas gdy CNN zwiększył kapitał do11 419,86USD,
+a hybryda osiągnęła dynamiczny wzrost salda do14 735,43USD.
+— Fold 3 (2025–2026):W trzecim oknie model numeryczny LSTM nie wygenerował
+żadnychsygnałówwejściawpozycję(0tr.,kapitałniezmieniony 11 459,07USD),gdyż
+w nowym reżimie zmienności znormalizowane wektory cech nie przekraczały progu
+0,60. W tym samym czasie model wizyjny CNN zrealizował 13 wysoce zyskownych
+transakcji, zamykając symulację z wynikiem12 456,46USD.
+— Ciągłość operacyjna hybrydy:Model hybrydowy jako jedyna architektura aktywnie
+izyskowniehandlowałwewszystkichtrzechkolejnychoknachczasowych(odpowiednio
+34, 34 i 13 transakcji). Dowodzi to, że integracja cech wizualnych z sekwencyjnymi
+kompensuje okresy obniżonej czułości predykcyjnej poszczególnych modalności skła-
+dowych.
+6.3. BADANIE ABLACYJNE (ABLATION STUDY) I WERYFIKACJA HIPOTEZY
+W celu precyzyjnego zweryfikowania hipotezy badawczej o synergii cech multimo-
+dalnych, przeprowadzono formalnebadanie ablacyjne (Ablation Study). Porównano
+zachowanie trzech wariantów architektonicznych poddanych identycznym warunkom ryn-
+kowym:
+1. Grupa kontrolna 1 (model sekwencyjny: LSTMBaseline):Podejście klasyczne
+oparte wyłącznie na 11-wymiarowych wektorach liczbowych.
+2. Grupa kontrolna 2 (model wizyjny: CandlestickCNN):Podejście oparte wyłącznie
+na analizie obrazów wykresów świecowych.
+3. Model docelowy (hybryda multimodalna: Hybrid_CNN_LSTM):Zintegrowana
+architektura fuzji późnej z modułem CNN Bottleneck i mechanizmem uwagi.
+Jako syntetyczną miarę relacji zysku do ryzyka inwestycyjnego zastosowanowskaźnik
+Calmara(Calmar Ratio), definiowany jako stosunek skumulowanej stopy zwrotu netto
+(ROI)dowartościbezwzględnejmaksymalnegoobsunięciakapitału(MaximumDrawdown,
+|MaxDD|):
+Calmar Ratio= ROInet
+|MaxDD| (6.1)
+W ilościowej analizie finansowej wskaźnik Calmara stanowi miarę znacznie bardziej mia-
+rodajną od tradycyjnego wskaźnika Sharpe’a, ponieważ nie opiera się na nierealistycznym
+założeniu o normalności rozkładu stóp zwrotu (które na rynku Forex wykazują asymetrię
+i grube ogony) oraz bezpośrednio karze strategie dopuszczające do głębokich obsunięć
+36
+
+=== PAGE 37 ===
+kapitału. W analizie przyjęto powszechny w badaniach symulacyjnych wariant wskaźnika
+oparty na całkowitej stopie zwrotu netto w oknie testowym OOS; w ujęciu zannualizo-
+wanym (średnioroczna stopa zwrotu CAGR na poziomie ok.10,9%) wskaźnik Calmara
+wynosi 1,15dlamodeluhybrydowegowobec 0,57dlaCNNoraz 0,18dlaLSTM,cowpełni
+podtrzymuje relację wyraźnej przewagi architektury multimodalnej.
+Zbiorcze zestawienie wyników badania ablacyjnego dla 4-letniego okresu testowego
+OOS (2022–2026) zestawiono w Tabeli 6.2.
+Model Badawczy Kapitał Końcowy Zwrot Netto (ROI) Transakcje Win Rate MaxDD Wskaźnik Calmara
+LSTM11 459,07USD+14,59%7736,4%−19,31%0,76
+CNN12 456,46USD+24,56%4447,7%−9,95%2,47
+Hybrid15 153,90USD+51,54%8144,4%−9,46%5,45
+Tabela 6.2. Zbiorcze zestawienie wyników badania ablacyjnego i wskaźników ryzyka na parze
+EUR/USD (2022–2026)
+Rys. 6.2. Krzywe kapitału modeli w badaniu Walk-Forward na EUR/USD (Out-of-Sample
+2022–2026). Wykres wygenerowany bezpośrednio ze środowiska symulacyjnego; w legendzie
+wartości zaokrąglono do jednego miejsca po przecinku.
+6.4. INTERPRETACJA WYNIKÓW I WNIOSKI JAKOŚCIOWE
+Krzywe kapitału na Rysunku 6.2 przedstawiono w ujęciu transakcyjnym (sekwencja
+kolejnozamykanychpozycjiwkolejnychfoldachOOS),copozwalabezpośrednioporównać
+dynamikęzyskownościposzczególnychdecyzjibezzaburzeńwynikającychzróżnejczęsto-
+tliwości zawierania transakcji. Szczegółowa analiza krzywych kapitału oraz wskaźników
+statystycznych (Tabela 6.2) w procedurze kroczącej WFO prowadzi do następujących
+wniosków:
+37
+
+=== PAGE 38 ===
+1. Weryfikacjahipotezyosynergiimultimodalnej:Modelhybrydowywygenerowałsto-
+pę zwrotu+51,54%, przewyższając wynik modelu czysto wizyjnego CNN (+24,56%)
+oraz modelu sekwencyjnego LSTM (+14,59%). Zbieżność sygnałów z obu gałęzi sieci
+(wizyjnejitabelarycznej)pozwalanawzajemnąkompensacjęograniczeńpojedynczych
+modalności i skuteczną eliminację fałszywych wejść w pozycję.
+2. Kontrola obsunięcia kapitału (Drawdown) dzięki filtrowi geometrycznemu:Mo-
+del sekwencyjny LSTM bez wsparcia wizualnego zanotował dotkliwe maksymalne
+obsunięcie kapitału (−19,31%). Standaryzowane lokalnie szeregi liczbowe są podatne
+na generowanie błędnych sygnałów w okresach nagłych skoków zmienności i bocz-
+nych konsolidacji. Włączenie reprezentacji wizualnej CNN ograniczyło maksymalny
+Drawdownhybrydydo −9,46%,coprzełożyłosięnaponad7-krotnywzrostwskaźnika
+Calmara (5,45 vs 0,76).
+3. Odporność na tarcie brokerskie ECN przy asymetrii 2:1:Zastosowanie dynamicz-
+nychbarieropartychnawskaźnikuATRzestosunkiemzyskudoryzyka2:1(TakeProfit
+2,0×ATR , Stop Loss1,0×ATR ) ustala teoretyczny próg rentowności na poziomie
+33,33%. Wszystkie badane modele przekroczyły ten próg na danych Out-of-Sample
+(36,4%–47,7%), jednak to model hybrydowy wykazał najwyższą selektywność trans-
+akcyjną i stabilny przyrost kapitału pomimo obciążenia spreadem, prowizjami makler-
+skimi i punktami swapowymi.
+
+=== PAGE 39 ===
+PODSUMOWANIE I WNIOSKI KOŃCOWE
+Praca poświęcona została badaniu efektywności metod widzenia komputerowego (ang.
+Computer Vision) oraz fuzji multimodalnej w zadaniu prognozowania cen na globalnym
+rynku walutowym (Forex). Zrealizowano pełny łańcuch inżynierii uczenia maszynowego:
+od pozyskania surowych kwotowań, przez konstrukcję wielopanelowych reprezentacji
+graficznych i tensorowych, aż po budowę autorskich architektur sieci głębokich i ich
+rygorystyczną weryfikację rynkową.
+SYNTEZA ZREALIZOWANYCH PRAC INŻYNIERSKICH
+W toku przeprowadzonych prac badawczo-rozwojowych zrealizowano następujące
+zadania inżynierskie:
+1. Projekt i implementacja reprezentacji wielomodalnych:Opracowano algorytm
+automatycznej konwersji surowych danych rynkowych do 4-panelowych wykresów
+świecowych( 224×224 px)zawierającychświecejapońskie,średniekroczące(SMA-10,
+SMA-20), wstęgi wolumenu oraz oscylatory RSI i MACD. Równolegle skonstruowano
+znormalizowane tensory tablicowe (20×11 ) oparte na lokalnej standaryzacji Z-Score
+w oknie i zmienności względnej ATR.
+2. Opracowanie autorskiej architektury wizyjnej CandlestickCNN:Zamiast stoso-
+wania gotowych, nadmiernie sparametryzowanych modeli uczenia transferowego (np.
+ResNet-18), zaprojektowano kompaktową, 4-warstwową sieć splotową dostosowaną do
+abstrakcyjnej geometrii wykresów giełdowych, wyodrębniającą 25088 cech przestrzen-
+nych.
+3. Konstrukcja modelu sekwencyjnego BiLSTM z mechanizmem uwagi:Zaimple-
+mentowano 3-warstwową dwukierunkową sieć rekurencyjną z mechanizmem uwagi
+(Additive Attention) oraz normalizacją warstwową (Layer Normalization), generującą
+skompresowany 256-wymiarowy wektor kontekstu.
+4. Rozwiązanie problemów fuzji multimodalnej:Zdiagnozowano i wyeliminowano
+zjawiskogłodzenia gradientu(gradient starvation) oraz dominacji modalności wi-
+zyjnej poprzez zaprojektowanie warstwy kompresującejCNN Bottleneck(redukcja
+z 25088 do 256 cech). Rozwiązano również problemasynchronicznego przeuczenia
+(Asynchronous Overfitting) poprzez wdrożenie proceduryTreningu Dwufazowego
+(Two-Step Training)z zamrażaniem wag wyuczonych modułów bazowych.
+39
+
+=== PAGE 40 ===
+5. Kompilacja zbioru G10 i Transfer Learning:Aby wyeliminować deficyt danych
+treningowych, przygotowano korpus 25423 próbek z 10 najpłynniejszych par waluto-
+wych świata (G10 Currency Universe) z lat 2016–2026, umożliwiając sieciom naukę
+uniwersalnej dynamiki rynkowej.
+6. Autorski silnik symulacji giełdowej (Event-Driven):Stworzono realistyczne śro-
+dowisko brokera ECN uwzględniające spready Bid-Ask, ujemne punkty swapowe,
+prowizje maklerskie, wymóg utrzymania wolnych środków (Free Margin Limit) oraz
+rygorystyczną eliminację błędu zaglądania w przyszłość.
+WNIOSKI KOŃCOWE I IMPLIKACJE APLIKACYJNE
+Przeprowadzone badania eksperymentalne w procedurze kroczącejWalk-Forward
+Optimizationna danych niewidzianych (Out-of-Sample) dla pary EUR/USD pozwoliły
+sformułować następujące syntetyczne wnioski badawcze:
+1. Synergia modalności jako mechanizm komplementarny:Połączenie wzrokowej
+detekcji formacji świecowych z pamięcią sekwencyjną BiLSTM kompensuje okresy
+obniżonej czułości predykcyjnej pojedynczych gałęzi sieci. Model hybrydowy osiągnął
+skumulowaną stopę zwrotu+51,54% przy wskaźniku Calmara5,45, co dowodzi, że
+fuzja informacji geometrycznej i tabelarycznej zapewnia stabilniejszy profil decyzyjny
+niż jakakolwiek pojedyncza reprezentacja rynkowa.
+2. Widzenie komputerowe jako geometryczny filtr ryzyka:Moduł wizyjny CNN ce-
+chował się najwyższą precyzją sygnałów (Win Rate:47,7%). Włączenie reprezentacji
+obrazowej do modelu hybrydowego obniżyło maksymalne obsunięcie kapitału (Ma-
+ximum Drawdown) z−19,31% (dla LSTM) do zaledwie−9,46%, co potwierdza rolę
+filtrów splotowych w eliminacji fałszywych sygnałów w strefach konsolidacji.
+3. Weryfikacja rynkowa w warunkach instytucjonalnych:Pomyślne przejście rygory-
+stycznych testów WFO uwzględniających spread (1,5 pipsa), prowizje (0,007%) oraz
+dzienne ujemne punkty swapowe dowodzi, że wysoka skuteczność strategii głębokich
+nie wynika z uproszczeń symulacyjnych. Decydującym czynnikiem stabilności okazała
+się asymetria zysku do ryzyka 2:1 (Take Profit2,0×ATR , Stop Loss1,0×ATR ) oraz
+mechanizm kontroli wolnych środków (Free Margin Limit).
+4. Ograniczenia aplikacyjne metody:Głównym kosztem wdrożenia proponowanego pa-
+radygmatufuzjijestnarzutobliczeniowygenerowaniaobrazówwysokiejrozdzielczości
+wtrybiebezinterfejsowymorazkoniecznośćzastosowaniaprocedurytreningudwufazo-
+wego.Wsystemachtransakcyjnychwysokichczęstotliwości(HFT,ang.High-Frequency
+Trading) rozwiązanie to wymagałoby wyspecjalizowanej akceleracji sprzętowej potoku
+graficznego na kartach GPU.
+40
+
+=== PAGE 41 ===
+REKOMENDACJE I KIERUNKI DALSZYCH BADAŃ
+Na podstawie doświadczeń zdobytych podczas realizacji projektu rekomenduje się
+następujące kierunki dalszych prac badawczo-rozwojowych:
+— Dwukierunkowy handel i pozycje krótkie (Short Selling):Obecna architektura
+systemukoncentrujesięnaklasyfikacjibinarnejsygnałówkupna(Long:Buy/No-Buy),
+cowokresachdługoterminowychtrendówspadkowychwymuszapasywnośćkapitałową.
+Naturalnym kierunkiem rozwoju jest rozszerzenie potoku decyzyjnego o predykcję
+pozycji krótkich (Short Selling) z symetrycznym etykietowaniem metodą potrójnej
+bariery(Triple-Barrier)wdół.Wymagatouwzględnieniaasymetriikosztowejpożyczki
+walut (różnicowepunktyswapoweShort Swap) orazprzystosowaniamodelu wizyjnego
+do detekcji geometrycznych formacji dystrybucji i załamania trendu.
+— Wieloskalowaanalizaczasowa(Multi-TimeframeFusion):Rozszerzeniearchitektury
+multimodalnejorównoległeprzetwarzaniewykresówitensorówzróżnychhoryzontów
+czasowych (np. wykresy dzienne 1D do identyfikacji nadrzędnego reżimu rynkowego
+orazwykresy4Hlub1Hdoprecyzyjnegotiminguwejściawpozycję).Zastosowanieme-
+chanizmów uwagi krzyżowej (Cross-Attention) pomiędzy różnymi skalami czasowymi
+pozwoliłoby na filtrację lokalnych szumów bez opóźniania sygnału transakcyjnego.
+— Uczenie ze wzmocnieniem i adaptacyjne zarządzanie kapitałem (Reinforcement
+Learning):Zastąpienie statycznego modułu alokacji kapitału (Fixed Fractional Risk
+z ryzykiem 2%) w pełni adaptacyjnym agentem decyzyjnym (np. algorytmyProximal
+PolicyOptimization–PPOlubSoftActor-Critic–SAC).Takiagentmógłbydynamicznie
+sterować wielkością dźwigni i dystansem do zleceń Stop Loss w zależności od nie-
+pewności predykcji modelu hybrydowego oraz bieżącej mikrostruktury płynnościowej
+rynku.
+
+=== PAGE 42 ===
+BIBLIOGRAFIA
+[1] Bank for International Settlements. Triennial central bank survey: OTC foreign exchange tur-
+nover in April 2022. Technical report, Bank for International Settlements, Basel, Switzerland,
+October 2022.
+[2] Robert Pardo.The Evaluation and Optimization of Trading Strategies. John Wiley & Sons,
+Hoboken, New Jersey, 2nd edition, 2008.
+[3] Marcos López de Prado.Advances in Financial Machine Learning. John Wiley & Sons,
+Hoboken, New Jersey, 2018.
+[4] John J. Murphy.Technical Analysis of the Financial Markets: A Comprehensive Guide to
+Trading Methods and Applications. New York Institute of Finance, New York, 1999.
+[5] J.WellesWilder,Jr.NewConceptsinTechnicalTradingSystems. TrendResearch,Greensboro,
+North Carolina, 1978.
+[6] Omer Berat Sezer, Mehmet Ugur Gudelek, and Ahmet Murat Ozbayoglu. Financial time
+series forecasting with deep learning: A systematic literature review: 2005–2019.Applied
+Soft Computing, 90:106181, 2020.
+[7] Mitja Steinbacher, Matej Steinbacher, and Matjaž Steinbacher. Using CNN to model stock
+prices.Computational Economics, 66(6):5299–5340, 2025.
+[8] KaimingHe,XiangyuZhang,ShaoqingRen,andJianSun. DeepResidualLearningforImage
+Recognition. InIEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+pages 770–778, 2016.
+[9] Sepp Hochreiter and Jürgen Schmidhuber. Long Short-Term Memory.Neural Computation,
+9(8):1735–1780, 1997.
+[10] Mike Schuster and Kuldip K. Paliwal. Bidirectional Recurrent Neural Networks.IEEE
+Transactions on Signal Processing, 45(11):2673–2681, 1997.
+[11] DzmitryBahdanau,KyunghyunCho,andYoshuaBengio. NeuralMachineTranslationbyJoin-
+tlyLearningtoAlignandTranslate. InInternationalConferenceonLearningRepresentations
+(ICLR), 2015.
+[12] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E. Hinton. Layer Normalization.arXiv
+preprint arXiv:1607.06450, 2016.
+[13] Tadas Baltrušaitis, Chaitanya Ahuja, and Louis-Philippe Morency. Multimodal Machine
+Learning: A Survey and Taxonomy.IEEE Transactions on Pattern Analysis and Machine
+Intelligence, 41(2):423–443, 2019.
+[14] Steve Nison.Japanese Candlestick Charting Techniques: A Contemporary Guide to the
+Ancient Investment Techniques of the Far East. New York Institute of Finance, New York,
+1991.
+[15] M. Ugur Gudelek, S. Arda Boluk, and A. Murat Ozbayoglu. A deep learning based stock
+42
+
+=== PAGE 43 ===
+trading model with 2-D CNN trend detection. InIEEE Symposium Series on Computational
+Intelligence (SSCI), pages 1–8. IEEE, 2017.
+[16] Nam Thanh Duong, Kien Trung Hoang, Khanh Quoc Duong, Dat Quoc Dinh, Hoan Duc
+Le, Tuan Huy Nguyen, Bach Xuan Duong, Ban Quy Tran, and Anh Ngoc Bui. Investigating
+marketstrengthpredictionwithCNNsoncandlestickchartimages. InProceedingsofthe2024
+6th Asia Conference on Machine Learning and Computing (ACMLC 2024), pages 120–127,
+New York, NY, USA, 2024. Association for Computing Machinery.
+[17] TaewookKimandHaYoungKim. ForecastingstockpriceswithafeaturefusionLSTM-CNN
+model using different representations of the same data.PLOS ONE, 14(2):e0212320, 2019.
+[18] Taegyeong Lee, Jiwon Park, Kyunga Bang, Seunghyun Hwang, and Ung-Jin Jang. Explo-
+ring diffusion models for generative forecasting of financial charts.arXiv preprint
+arXiv:2509.02308, 2025.
+[19] David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, and Qiji Jim Zhu.
+Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on
+out-of-sample performance.Notices of the AMS, 61(5):458–471, 2014.
+[20] Gerald Appel.Technical Analysis: Power Tools for Active Investors. FT Press, Upper Saddle
+River, New Jersey, 2005.
+[21] Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Dollár. Focal Loss for
+Dense Object Detection. InIEEE International Conference on Computer Vision (ICCV),
+pages 2999–3007, 2017.
+[22] Diederik P. Kingma and Jimmy Ba. Adam: A Method for Stochastic Optimization. In
+International Conference on Learning Representations (ICLR), 2015.
+
+=== PAGE 44 ===
+SPIS RYSUNKÓW
+1.1. Koncepcja etykietowania metodą potrójnej bariery (Triple-Barrier Method) opartej na
+zmienności ATR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.1. Przykładowa reprezentacja wizualna 20-dniowego okna rynkowego dla pary
+EUR/USD: panel świec z nałożonymi SMA-10 i SMA-20, panel wolumenu, panel
+oscylatora RSI-14 oraz panel oscylatora MACD . . . . . . . . . . . . . . . . . . . . . 21
+3.2. Schemat blokowy potoku inżynierii danych i generowania reprezentacji wielomodalnych23
+4.1. Architektura modelu LSTMBaseline z 3-warstwowym BiLSTM, mechanizmem uwagi
+i normalizacją warstwową . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+5.1. Architektura dwustrumieniowej fuzji multimodalnej Hybrid_CNN_LSTM z warstwą
+kompresującą CNN Bottleneck i procedurą Treningu Dwufazowego . . . . . . . . . . 31
+6.1. Harmonogram kroczącej walidacji Walk-Forward Optimization z oknem
+rozszerzającym się (Expanding Window) na parze EUR/USD . . . . . . . . . . . . . 35
+6.2. Krzywe kapitału modeli w badaniu Walk-Forward na EUR/USD (Out-of-Sample
+2022–2026) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+44
+
+=== PAGE 45 ===
+SPIS TABEL
+2.1. Przegląd publikacji z zakresu sztucznej inteligencji i widzenia komputerowego
+w finansach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+3.1. Struktura koszyka badawczego G10 Currency Universe oraz rozkład klas
+w wygenerowanym korpusie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+3.2. Topologia warstw, wymiary tensorów i parametryzacja modelu CandlestickCNN . . 25
+4.1. Topologia warstw, wymiary tensorów i parametryzacja modelu LSTMBaseline . . . 28
+5.1. Zestawienie hiperparametrów treningowych i specyfikacji optymalizacyjnej badanych
+modeli . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+6.1. Przebieg kapitału w kolejnych oknach Out-of-Sample dla pary EUR/USD . . . . . . 35
+6.2. Zbiorcze zestawienie wyników badania ablacyjnego i wskaźników ryzyka na parze
+EUR/USD (2022–2026) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+45
+
